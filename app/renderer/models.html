@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' blob: mediastream:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title data-i18n="workspace.models"></title>
+<link rel="stylesheet" href="./night-lamp.css">
+<link rel="stylesheet" href="./fonts.css">
+<link rel="preload" href="fonts/LXGWWenKai-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./page-tokens.css">
+<link rel="stylesheet" href="./page-components.css">
+<link rel="stylesheet" href="./ui-dropdown.css">
+<link rel="stylesheet" href="./models.css">
+<link rel="stylesheet" href="./workspace-scrollbar.css">
+<link rel="stylesheet" href="./appearance.css">
+<link rel="stylesheet" href="./appearance-workspace.css">
+<script src="./appearance.js"></script>
+</head>
+<body class="window-page paper-page models-page" data-settings-page="models">
+<div class="page">
+<main class="sheet">
+<header class="hero">
+  <h1 class="title" data-i18n="workspace.models"></h1>
+  <div class="settings-search models-search">
+    <span class="models-search-icon" aria-hidden="true"></span>
+    <input id="settings-search" class="models-search-field" type="search" data-i18n-aria-label="settings.search" data-i18n-placeholder="settings.search_placeholder" autocomplete="off">
+    <ul id="settings-search-results" class="models-search-popover" data-i18n-aria-label="settings.search_results" hidden></ul>
+  </div>
+</header>
+<div class="body">
+<div class="column">
+  <div class="page-notices">
+    <p id="pet-display-status" class="notice display-notice" role="status" hidden></p>
+    <p id="status" class="notice page-status" role="status" hidden></p>
+  </div>
+
+  <div id="settings-overview">
+  <div class="models-stack">
+  <section class="group models-card" data-locate-group aria-labelledby="models-active">
+    <div class="models-card-head">
+      <span class="models-card-icon models-tone-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+      <h2 class="models-card-title" id="models-active" data-i18n="models.active"></h2>
+      <span id="active-connection-badge" class="models-conn-badge" data-tone="neutral" hidden></span>
+    </div>
+    <div class="models-card-body">
+      <div class="row">
+        <p id="active-model" class="current models-active-line"></p>
+      </div>
+      <div class="row">
+        <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="models.enabled"></span></span><input id="deepseekEnabled" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="group models-card" data-locate-group aria-labelledby="models-connection">
+    <div class="models-card-head">
+      <span class="models-card-icon models-tone-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></span>
+      <h2 class="models-card-title" id="models-connection" data-i18n="models.connection"></h2>
+    </div>
+    <div id="model-editor" class="models-card-body">
+      <div class="row models-provider-row">
+        <label class="field" data-locate-field for="modelProvider"><span class="label" data-i18n="settings.field.provider"></span><span class="resource-select"><select class="pet-dd-native" id="modelProvider"></select></span></label>
+        <a id="provider-key-page" class="text-action models-provider-key-link" data-i18n="models.get_key" hidden></a>
+      </div>
+      <div id="modelRegion-row" class="row" hidden>
+        <label class="field" data-locate-field for="modelRegion"><span class="label" data-i18n="models.region"></span><span class="resource-select"><select class="pet-dd-native" id="modelRegion"></select></span></label>
+      </div>
+      <div class="row">
+        <label class="field" data-locate-field for="deepseekApiKey"><span class="label" data-i18n="models.key"></span><input id="deepseekApiKey" class="text-field" autocomplete="off" spellcheck="false" type="password" maxlength="512"></label>
+        <div class="help-line"><p id="keyHint" class="help"></p><button id="clearApiKey" type="button" class="text-action models-danger-link" data-i18n="models.clear_key"></button></div>
+      </div>
+      <div class="row">
+        <div class="field" data-locate-field>
+          <label class="label" id="deepseekModel-label" for="deepseekModel" data-i18n="models.text_model"></label>
+          <div class="pet-dd-edit"><input id="deepseekModel" class="text-field" autocomplete="off" spellcheck="false" maxlength="128"></div>
+        </div>
+        <div class="help-line"><button id="connection-open" type="button" class="text-action models-pill-link" data-i18n="models.more_open"></button></div>
+      </div>
+      <div class="row">
+        <div class="actions">
+          <button id="save-model" type="button" class="btn primary" data-i18n="models.save"></button>
+          <button id="discard-model" type="button" class="btn quiet" hidden data-i18n="models.discard"></button>
+          <button id="activate-model" type="button" class="btn" data-i18n="models.activate"></button>
+          <button id="test-model" type="button" class="btn" data-i18n="models.test"></button>
+          <button id="cancel-test-model" type="button" class="btn quiet" data-i18n="models.cancel_test"></button>
+        </div>
+        <p id="connection-status" class="status models-conn-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="group models-card" data-locate-group aria-labelledby="models-vision">
+    <div class="models-card-head">
+      <span class="models-card-icon models-tone-info" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <h2 class="models-card-title" id="models-vision" data-i18n="models.vision"></h2>
+    </div>
+    <div class="models-card-body">
+      <div class="row">
+        <div class="field" data-locate-field>
+          <label class="label" id="visionModel-label" for="visionModel" data-i18n="models.vision_model"></label>
+          <div class="pet-dd-edit"><input id="visionModel" class="text-field" autocomplete="off" spellcheck="false" maxlength="128"></div>
+        </div>
+        <p class="help" data-i18n="models.vision_hint"></p>
+        <div class="help-line"><button id="vision-permission" type="button" class="text-action models-pill-link" data-i18n="models.screen_permission"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group models-card" data-locate-group aria-labelledby="models-voice">
+    <div class="models-card-head">
+      <span class="models-card-icon models-tone-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
+      <h2 class="models-card-title" id="models-voice" data-i18n="menu.voice"></h2>
+    </div>
+    <div class="models-card-body">
+      <div class="row">
+        <label class="field" data-locate-field for="audioInputDeviceId"><span class="label" data-i18n="models.audio.device"></span><span class="resource-select"><select class="pet-dd-native" id="audioInputDeviceId"><option value="" data-i18n="models.audio.default"></option></select></span></label>
+        <div class="actions">
+          <button type="button" id="audio-devices-refresh" class="btn quiet" data-i18n="models.audio.refresh"></button>
+          <button type="button" id="audio-test" class="btn" data-i18n="models.audio.trial"></button>
+        </div>
+        <meter id="audio-level" min="0" max="1" value="0" data-i18n-aria-label="models.audio.level_aria"></meter>
+        <p id="audio-status" class="status" role="status" aria-live="polite" data-i18n="models.audio.idle"></p>
+      </div>
+      <div class="row">
+        <p class="help first" data-i18n="models.audio.draft_hint"></p>
+        <div class="help-line"><button id="voice-shortcut" type="button" class="text-action models-pill-link" data-i18n="models.audio.shortcut"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group models-card" data-locate-group aria-labelledby="models-usage">
+    <div class="models-card-head">
+      <span class="models-card-icon models-tone-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>
+      <h2 class="models-card-title" id="models-usage" data-i18n="models.usage.title"></h2>
+    </div>
+    <div class="models-card-body">
+      <div class="row">
+        <div class="models-usage-panel">
+          <div id="usage-summary" class="current models-usage-summary"></div>
+          <p id="usage-status" class="help models-usage-detail" role="status"></p>
+        </div>
+        <p class="help" data-i18n="models.usage.hint"></p>
+        <div class="actions">
+          <button id="usage-refresh" type="button" class="btn quiet" data-i18n="models.usage.refresh"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+  </div>
+
+  <div id="connection" class="subpage" hidden>
+    <div class="subpage-head models-subpage-head">
+      <button id="connection-back" type="button" class="text-action back models-back-btn" data-i18n="settings.back"></button>
+      <h2 class="subpage-title" tabindex="-1" data-i18n="models.more_title"></h2>
+    </div>
+    <div class="models-stack">
+    <section class="group models-card" data-locate-group aria-labelledby="models-parameters">
+      <div class="models-card-head">
+        <span class="models-card-icon models-tone-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <h2 class="models-card-title" id="models-parameters" data-i18n="models.parameters"></h2>
+      </div>
+      <div class="models-card-body">
+        <div id="modelProtocol-row" class="row">
+          <label class="field" data-locate-field for="modelProtocol"><span class="label" data-i18n="models.protocol"></span><span class="resource-select"><select class="pet-dd-native" id="modelProtocol"></select></span></label>
+        </div>
+        <div id="customBaseUrl-row" class="row">
+          <label class="field" data-locate-field for="customBaseUrl"><span class="label" data-i18n="models.address"></span><input id="customBaseUrl" class="text-field" autocomplete="off" spellcheck="false" maxlength="300" placeholder="https://api.example.com/v1"></label>
+        </div>
+        <div id="modelToolCapability-row" class="row" hidden>
+          <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="models.tools_unsupported"></span></span><input id="modelToolCapability" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+        </div>
+        <div id="modelWorkspaceId-row" class="row">
+          <label class="field" data-locate-field for="modelWorkspaceId"><span class="label" data-i18n="models.workspace"></span><input id="modelWorkspaceId" class="text-field" autocomplete="off" spellcheck="false" maxlength="128"></label>
+        </div>
+        <div id="modelOrganization-row" class="row">
+          <label class="field" data-locate-field for="modelOrganization"><span class="label" data-i18n="models.organization"></span><input id="modelOrganization" class="text-field" autocomplete="off" spellcheck="false" maxlength="128"></label>
+        </div>
+        <div id="modelProject-row" class="row">
+          <label class="field" data-locate-field for="modelProject"><span class="label" data-i18n="models.project"></span><input id="modelProject" class="text-field" autocomplete="off" spellcheck="false" maxlength="128"></label>
+        </div>
+        <div id="modelAppId-row" class="row">
+          <label class="field" data-locate-field for="modelAppId"><span class="label" data-i18n="models.app_id"></span><input id="modelAppId" class="text-field" autocomplete="off" spellcheck="false" maxlength="128"></label>
+        </div>
+        <div class="row">
+          <p id="connection-endpoint" class="help first endpoint models-endpoint-box"></p>
+          <div class="actions">
+            <button id="save-connection-details" type="button" class="btn primary" data-i18n="models.save"></button>
+            <button id="discard-connection-details" type="button" class="btn quiet" hidden data-i18n="models.discard"></button>
+          </div>
+          <p id="connection-details-status" class="status models-conn-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="group models-card" data-locate-group aria-labelledby="models-chatgpt">
+      <div class="models-card-head">
+        <span class="models-card-icon models-tone-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <h2 class="models-card-title" id="models-chatgpt" data-i18n="models.provider.chatgpt"></h2>
+      </div>
+      <div class="models-card-body">
+        <div class="row">
+          <p class="help first" data-i18n="models.oauth_hint"></p>
+        </div>
+      </div>
+    </section>
+    </div>
+  </div>
+</div>
+</div>
+</main>
+</div>
+
+<script src="error-report.js"></script>
+<script src="../lib/user-errors.js"></script>
+<script src="../lib/i18n.js"></script>
+<script src="../locales/zh.js"></script>
+<script src="./chrome.js"></script>
+<script src="./settings-shared.js"></script>
+<script src="./pet-display-notice.js"></script>
+<script src="../lib/model-providers.js"></script>
+<script src="./settings-audio.js"></script>
+<script src="./ui-dropdown.js"></script>
+<script src="./models.js"></script>
+</body>
+</html>

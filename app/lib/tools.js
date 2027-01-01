@@ -1,35 +1,25 @@
-const ACTION_LABELS = {
-  idle: "待机",
-  blink: "眨眼",
-  sleep: "睡觉",
-  stretch: "伸懒腰",
-  meow: "挥手/喵",
-  wave: "挥手",
-  happy: "开心",
-  walk: "走",
-  run: "跑",
-};
+const { t } = require("./i18n");
+const promptConfig = require("./prompt-config");
+const { availableActions, behaviorIds, emotionIds, MOVE_DIRECTIONS, surfaceCapabilities, validateMovement, resolveBehavior } = require("./capability-catalog");
+
+const { destinationSchema } = require("./model-position");
+const [NEST_TOOL] = require("./feature-registry").features.nest.model.tools;
 
 const TRAY_ACTIONS = ["sleep", "stretch", "meow", "wave", "happy", "walk", "run"];
-
-function availableActions(pack) {
-  return Object.keys(pack?.states || {}).filter((k) => k !== "blink");
-}
-
-function toolDefs({ memoryEnabled, visionEnabled, actions }) {
+function toolDefs({ memoryEnabled, indexedMemory, visionEnabled, actions, tarotEnabled = false,
+  replyOptionsEnabled = false, dailyTarotEnabled = false, tarotAvailable = true, capabilities = { directions: [], rests: [] }, position, spaceTravel, nestEnabled }) {
   const tools = [
     {
       type: "function",
       function: {
         name: "play_action",
-        description:
-          "播放桌宠动画。只能使用当前角色包里有的动作 id。",
+        description: promptConfig.loadJson("tools-general.json").playAction,
         parameters: {
           type: "object",
           properties: {
             action: {
               type: "string",
-              description: "动作 id，例如 happy、sleep、meow、stretch、walk、run",
+              description: promptConfig.loadJson("tools-general.json").playActionId,
               enum: actions.length ? actions : ["idle"],
             },
           },
@@ -40,62 +30,80 @@ function toolDefs({ memoryEnabled, visionEnabled, actions }) {
     {
       type: "function",
       function: {
-        name: "move_pet",
-        description:
-          "让桌宠在屏幕工作区内边播行走动画边平移。用户说左走/右走/走开/过来时必须调用；不要只 play_action walk。distance 为像素，默认 220。",
+        name: "pet_move_to",
+        description: "Move to a horizontal target in the current space. Returns the actual position on arrival or interruption.",
         parameters: {
           type: "object",
           properties: {
-            direction: {
-              type: "string",
-              enum: ["left", "right", "up", "down"],
-            },
-            distance: { type: "number" },
+            to: destinationSchema(position?.space),
+            run: { type: "boolean", default: false },
           },
-          required: ["direction"],
+          required: ["to"],
         },
       },
     },
   ];
+  if (!capabilities.directions.length) tools.pop();
+  if (!actions.length) tools.shift();
+  if (spaceTravel) tools.push({ type: "function", function: {
+    name: "move_to_space", description: "Choose a space to move to: the wallpaper or the desktop.",
+    parameters: { type: "object", properties: { to: { type: "string", enum: ["desktop", "wallpaper"] } }, required: ["to"] },
+  } });
+  if (nestEnabled) tools.push({ type: "function", function: {
+    name: NEST_TOOL, description: t("pet.nest.tool", undefined, "en"),
+    parameters: { type: "object", properties: { to: { type: "string", enum: ["inside", "outside"] } }, required: ["to"], additionalProperties: false },
+  } });
+  if (capabilities.rests.length) tools.push({ type: "function", function: {
+    name: "set_pet_rest", description: promptConfig.loadJson("tools-general.json").setPetRest,
+    parameters: { type: "object", properties: { posture: { type: "string", enum: capabilities.rests } }, required: ["posture"] },
+  } });
   if (memoryEnabled) {
-    tools.push(
-      {
-        type: "function",
-        function: {
-          name: "remember",
-          description: "把一条关于用户的短事实写入本机长期记忆。",
-          parameters: {
-            type: "object",
-            properties: { fact: { type: "string" } },
-            required: ["fact"],
-          },
+    if (indexedMemory) {
+      const { description, parameters } = promptConfig.loadJson("tools-memory.json");
+      tools.push({ type: "function", function: { name: "memory", description, parameters } });
+    } else {
+      tools.push({
+      type: "function",
+      function: {
+        name: "remember",
+        description: promptConfig.loadJson("tools-general.json").remember,
+        parameters: {
+          type: "object",
+          properties: { fact: { type: "string" }, displayText: {
+            type: "string", maxLength: require("./memory-display").MAX_TEXT,
+            description: promptConfig.loadJson("tools-general.json").memoryDisplayText,
+          } },
+          required: ["fact"],
         },
       },
-      {
+    });
+    }
+    tools.push({
         type: "function",
         function: {
           name: "forget",
-          description: "按关键词删除本机记忆中的匹配条目。",
+          description: promptConfig.loadJson("tools-general.json").forget,
           parameters: {
             type: "object",
             properties: { query: { type: "string" } },
             required: ["query"],
           },
         },
-      }
-    );
+    });
   }
   if (visionEnabled) {
     tools.push({
       type: "function",
       function: {
         name: "glance_screen",
-        description:
-          "看一眼用户桌面截屏（用户已开启截屏感知）。用于回答「我在干什么/看看屏幕」。",
+        description: promptConfig.loadJson("tools-general.json").glanceScreen,
         parameters: { type: "object", properties: {} },
       },
     });
   }
+  if (tarotEnabled) tools.push(require("./tarot-reading").tarotTool());
+  if (replyOptionsEnabled) tools.push(require("./reply-options").replyOptionsTool({ tarotAvailable }));
+  if (dailyTarotEnabled) tools.push(require("./tarot-reading").dailyTarotTool());
   return tools;
 }
 
@@ -113,42 +121,52 @@ function normalizeToolName(name) {
   return String(name || "").trim();
 }
 
-function allowedToolNames({ memoryEnabled, visionEnabled }) {
-  const names = new Set(["play_action", "move_pet"]);
+function allowedToolNames({ memoryEnabled, indexedMemory, visionEnabled, tarotEnabled = false,
+  replyOptionsEnabled = false, dailyTarotEnabled = false, nestEnabled }) {
+  const names = new Set(["play_action", "pet_move_to", "move_to_space", "set_pet_rest"]);
+  if (nestEnabled) names.add(NEST_TOOL);
   if (memoryEnabled) {
-    names.add("remember");
+    names.add(indexedMemory ? "memory" : "remember");
     names.add("forget");
   }
   if (visionEnabled) names.add("glance_screen");
+  if (tarotEnabled) names.add("request_tarot_reading");
+  if (replyOptionsEnabled) names.add("show_reply_options");
+  if (dailyTarotEnabled) names.add("request_daily_tarot_reading");
   return names;
 }
 
-function validatePlayAction(pack, action) {
-  const key = String(action || "").trim();
-  if (!key) return { ok: false, error: "missing action" };
-  if (!pack?.states?.[key]) return { ok: false, error: `unknown action ${key}` };
+function validatePlayAction(pack, action, settings = {}) {
+  const key = typeof action === "string" ? action.trim() : "";
+  if (!key) return { ok: false, error: promptConfig.loadJson("tools-responses.json").missingAction };
+  if (!availableActions(pack, settings).includes(key)) return { ok: false, error: promptConfig.loadText("tools-unknown-action.md", { action: key }) };
   return { ok: true, action: key };
 }
-
-function validateMove(args) {
-  const dir = String(args.direction || "").toLowerCase();
-  if (!["left", "right", "up", "down"].includes(dir)) {
-    return { ok: false, error: "bad direction" };
-  }
-  let distance = Number(args.distance);
-  if (!Number.isFinite(distance)) distance = 220;
-  distance = Math.max(40, Math.min(900, Math.round(distance)));
-  return { ok: true, direction: dir, distance };
+function validateMove(args, capabilities) {
+  if (!MOVE_DIRECTIONS.includes(args?.direction)) return { ok: false, error: promptConfig.loadJson("tools-responses.json").badDirection };
+  return validateMovement(args, capabilities?.directions, { language: "en" });
+}
+function validateRest(pack, posture, settings) {
+  return resolveBehavior({ type: "rest", posture }, surfaceCapabilities(pack, settings), { language: "en" });
 }
 
+const diaryTools = require("./diary-tools");
+
 module.exports = {
-  ACTION_LABELS,
   TRAY_ACTIONS,
+  NEST_TOOL,
   availableActions,
+  behaviorIds,
+  emotionIds,
   toolDefs,
   parseToolArgs,
   normalizeToolName,
   allowedToolNames,
   validatePlayAction,
   validateMove,
+  validateRest,
+  diaryUserChatTools: diaryTools.diaryUserChatTools,
+  diaryAutonomyTools: diaryTools.diaryAutonomyTools,
+  diaryComposeTools: diaryTools.diaryComposeTools,
+  diaryAllowedNamesForMode: diaryTools.allowedNamesForMode,
 };

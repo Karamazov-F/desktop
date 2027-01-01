@@ -1,0 +1,1 @@
+No verifiable screenshot this turn. Don't infer the user's current activity or surroundings.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' file:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title data-i18n="chat.wallpaper.title"></title><link rel="preload" href="fonts/LXGWWenKai-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./night-lamp.css">
+    <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="wallpaper-input.css"><link rel="stylesheet" href="reply-extras.css"><link rel="stylesheet" href="speech-bubble.css"><link rel="stylesheet" href="./compose-controls.css" /><link rel="stylesheet" href="food-dock.css"><link rel="stylesheet" href="./appearance.css">
+<script src="./appearance.js"></script>
+</head>
+<body>
+  <section id="bubble" class="speech-bubble" data-tail="false" hidden data-i18n-aria-label="chat.reply.aria"><button id="dismiss" class="speech-close" hidden type="button" data-i18n-aria-label="chat.reply.dismiss">×</button><div id="bubble-content" class="speech-content"><div id="reply" class="speech-text" aria-live="polite"></div>
+    <div id="reply-extras" class="reply-extras" hidden></div><div id="wallpaper-tool-confirmation" class="reply-extras" hidden></div></div>
+  </section>
+  <div id="tip" hidden role="status"></div>
+    <div id="quick-actions" class="compose-dock" hidden>
+      <div id="food-dock" class="food-dock" data-surface="wallpaper" hidden></div>
+      <button id="launcher" class="compose-launch" type="button" data-i18n-aria-label="chat.compose.open" data-i18n-title="chat.compose.open"><span class="compose-icon icon-message-circle" aria-hidden="true"></span></button>
+    </div>
+  <div id="entry">
+    <form id="composer" class="compose-field" hidden>
+      <div id="model-entry" class="compose-model-entry" hidden>
+        <span id="model-reason" dir="auto" role="status"></span>
+        <button id="model-action" dir="auto" type="button"></button>
+      </div>
+      <button id="mic" class="compose-action" type="button" data-i18n-aria-label="voice.hold.speak" aria-pressed="false"><span class="compose-icon icon-mic" aria-hidden="true"></span></button>
+      <input id="input" class="compose-input" dir="auto" data-i18n-placeholder="chat.compose.placeholder" data-i18n-aria-label="chat.compose.open" autocomplete="off">
+      <button id="open-chat" class="compose-action" type="button" data-i18n-aria-label="chat.compose.open_chat" data-i18n-title="chat.compose.open_chat"><span class="compose-icon icon-external-link" aria-hidden="true"></span></button>
+      <button id="send" class="compose-send" type="submit" data-i18n-aria-label="chat.input.send" data-i18n-title="chat.input.send"><span class="compose-icon icon-send" aria-hidden="true"></span></button>
+      <button id="collapse" class="compose-action" type="button" data-i18n-aria-label="chat.compose.collapse_field" data-i18n-title="chat.compose.collapse_field">×</button>
+    </form>
+  </div>
+  <script src="error-report.js"></script>
+  <script src="../lib/i18n.js"></script><script src="../locales/zh.js"></script>
+  <script src="../lib/capability-catalog.js"></script>
+  <script src="../lib/control-tags.js"></script><script src="../lib/note-typewriter.js"></script><script src="../lib/attached-anchor.js"></script><script src="../lib/speech-bubble.js"></script><script src="../lib/bubble-activity.js"></script><script src="./autonomy-display-lifecycle.js"></script>
+  <script src="model-entry.js"></script><script src="compose-controls.js"></script>
+  <script src="tarot-art-view.js"></script><script src="reply-extras.js"></script>
+  <script src="hold-talk.js"></script><script src="./chat-presentation.js"></script><script src="../lib/pet-motion.js"></script><script src="../lib/food-rarity.js"></script><script src="../lib/bag-return.js"></script><script src="food-dock.js"></script><script src="wallpaper-input.js"></script>
+</body></html>

@@ -1,0 +1,1 @@
+Available animations: {{actions}}. Use play_action when your mood changes. For requests to go left, right, away, or over to the user, use pet_move_to with a horizontal target in the current space. Wait for the actual arrival or interruption position before continuing.

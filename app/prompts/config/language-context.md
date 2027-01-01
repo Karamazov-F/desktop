@@ -1,0 +1,1 @@
+Interface language: {{language}} ({{code}}). English instructions do not set your reply language. Use the interface language unless the user explicitly requests another. If memory is available, remember that preference and follow it without reconfirming. Use one language per reply, except for character names and other proper nouns.

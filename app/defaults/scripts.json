@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "lines": [],
+  "scripts": [
+    {
+      "id": "generic_greet",
+      "when": {"event":"greet","space":["desktop","wallpaper"]},
+      "weight": 1,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"emote","expression":"melody"},{"op":"say","pool":"@greeting"}]
+    },
+    {
+      "id": "generic_idle_return",
+      "when": {"event":"idle","space":["desktop","wallpaper"],"returned":true},
+      "weight": 1,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"emote","expression":"melody"}]
+    },
+    {
+      "id": "generic_idle_walk_left",
+      "when": {"event":"idle","space":["desktop","wallpaper"]},
+      "weight": 10,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"walk","dir":"left","distance":350}]
+    },
+    {
+      "id": "generic_idle_walk_right",
+      "when": {"event":"idle","space":["desktop","wallpaper"]},
+      "weight": 10,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"walk","dir":"right","distance":350}]
+    },
+    {
+      "id": "generic_idle_perform",
+      "when": {"event":"idle","space":["desktop","wallpaper"]},
+      "weight": 20,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"act","performance":"@any"},{"op":"say","pool":"@onAction:*"}]
+    },
+    {
+      "id": "generic_idle_sit",
+      "when": {"event":"idle","space":["desktop","wallpaper"]},
+      "weight": 18,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"pose","posture":"sit"},{"op":"wait","seconds":12,"secondsMax":20},{"op":"pose","posture":"idle"}]
+    },
+    {
+      "id": "generic_idle_lie",
+      "when": {"event":"idle","space":["desktop","wallpaper"]},
+      "weight": 22,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"pose","posture":"lie"},{"op":"wait","seconds":12,"secondsMax":20},{"op":"pose","posture":"idle"}]
+    },
+    {
+      "id": "generic_idle_look",
+      "when": {"event":"idle","space":["desktop","wallpaper"]},
+      "weight": 20,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"emote","expression":"curious"},{"op":"wait","seconds":8,"secondsMax":15}]
+    },
+    {
+      "id": "generic_idle_wait",
+      "when": {"event":"idle","space":["desktop","wallpaper"]},
+      "weight": 20,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"wait","seconds":0.5}]
+    },
+    {
+      "id": "generic_poke_perform",
+      "when": {"event":"poke","space":["desktop","wallpaper"]},
+      "weight": 3,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"act","performance":"@any"},{"op":"say","pool":"@onAction:*"}]
+    },
+    {
+      "id": "generic_poke",
+      "when": {"event":"poke","space":["desktop","wallpaper"]},
+      "weight": 1,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"emote","expression":"curious"}]
+    },
+    {
+      "id": "generic_petted",
+      "when": {"event":"petted","space":["desktop"]},
+      "weight": 1,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"emote","expression":"melody"}]
+    },
+    {
+      "id": "generic_fed",
+      "when": {"event":"fed","space":["desktop"]},
+      "weight": 1,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"emote","expression":"celebrate"}]
+    },
+    {
+      "id": "generic_dropped",
+      "when": {"event":"dropped","space":["desktop"]},
+      "weight": 1,
+      "cooldownMinutes": 0,
+      "once": "none",
+      "tags": [],
+      "author": "pack",
+      "steps": [{"op":"emote","expression":"curious"}]
+    }
+  ]
+}

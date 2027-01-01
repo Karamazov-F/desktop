@@ -1,0 +1,467 @@
+/* Food Backpack Dock — Wave 4A Warm Porcelain Craftsmanship.
+   Shared by stage.html (desktop pet) and wallpaper-input.html (wallpaper mode).
+   Preserves exact anchor/position variables (--dock-x/y, --bag-x/y), click/drag
+   hit-testing, and --food-rarity-color slot accents. */
+
+.food-dock {
+  --fd-surface: rgba(255, 253, 249, 0.96);
+  --fd-surface-strong: #FFFFFF;
+  --fd-tile: linear-gradient(180deg, #FFFFFF 0%, #FAF7F1 100%);
+  --fd-tile-hover: linear-gradient(180deg, #FFFFFF 0%, #FDF0E8 100%);
+  --fd-off: #F4F1EB;
+  --fd-ink: #1F1D1A;
+  --fd-ink-2: #57514B;
+  --fd-ink-3: #6E675F;
+  --fd-line: rgba(40, 34, 28, 0.12);
+  --fd-line-soft: rgba(40, 34, 28, 0.08);
+  --fd-accent: #D96832;
+  --fd-accent-ink: #B34B1B;
+  --fd-accent-wash: #FDF0E8;
+  --fd-badge-bg: #F5EFE6;
+  --fd-ui-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --fd-display-font: "LXGW WenKai", "Microsoft YaHei UI", serif;
+  position: fixed;
+  z-index: 4;
+  left: var(--dock-x);
+  top: var(--dock-y);
+  display: grid;
+  gap: 8px;
+  font: 13.5px/1.4 var(--fd-ui-font);
+  color: var(--fd-ink);
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.food-dock [hidden],
+.food-dock[hidden],
+.food-drag-image[hidden] {
+  display: none !important;
+}
+
+.food-dock button {
+  font: inherit;
+  color: inherit;
+}
+
+.food-dock button:focus-visible {
+  outline: 2px solid var(--fd-accent);
+  outline-offset: 2px;
+}
+
+/* ── Circular dock trigger ── */
+.food-control, .play-stop {
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(40, 34, 28, 0.13);
+  border-radius: 50%;
+  background: var(--fd-surface);
+  box-shadow:
+    0 3px 10px rgba(24, 20, 16, 0.08),
+    0 8px 20px rgba(24, 20, 16, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.food-control[aria-expanded="true"] {
+  background: var(--fd-accent-wash);
+  border-color: var(--fd-accent);
+  box-shadow:
+    0 4px 12px rgba(217, 104, 50, 0.20),
+    0 0 0 2px rgba(217, 104, 50, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Select All in an inactive Chromium window otherwise paints a grey
+   rectangle across the transparent parts of the backpack. */
+.food-control, .food-control > img {
+  user-select: none;
+}
+
+.food-control > img {
+  -webkit-user-drag: none;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(40, 34, 28, 0.10));
+}
+
+.food-dock[data-nest-return] .food-control {
+  border-color: #C77C32;
+  background: #FFF6DF;
+  box-shadow: 0 0 0 2px rgba(242, 201, 126, 0.9), 0 6px 16px rgba(24, 20, 16, 0.14);
+}
+
+.food-dock[data-nest-return="ready"] .food-control::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid #F2C97E;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: nest-return-breathe 1.35s ease-out infinite;
+}
+
+.food-dock[data-nest-return="over"] .food-control {
+  background: #FFE8B5;
+  box-shadow: 0 0 0 4px #F2C97E, 0 8px 20px rgba(24, 20, 16, 0.16);
+}
+
+/* Keep confirmation visible beyond the item under the pointer. */
+.food-dock[data-backpack][data-nest-return="over"] .food-control::after {
+  position: absolute;
+  right: -8px;
+  bottom: -5px;
+  width: 21px;
+  height: 21px;
+  pointer-events: none;
+  background: #326551;
+  border-radius: 50%;
+  color: white;
+  content: "✓";
+  font: bold 15px/21px "Segoe UI", sans-serif;
+  text-align: center;
+}
+.food-dock[data-backpack="mochi"][data-nest-return="over"] .food-control::after {
+  content: "";
+  background: url(./mochi-return.svg) center / contain no-repeat;
+}
+
+@keyframes nest-return-breathe {
+  from { opacity: .9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.32); }
+}
+
+.food-control[aria-disabled="true"] {
+  background: rgba(242, 239, 233, 0.94);
+  border-color: rgba(40, 34, 28, 0.11);
+  box-shadow: 0 2px 8px rgba(24, 20, 16, 0.08);
+  cursor: default;
+}
+
+.food-control[aria-disabled="true"] > img {
+  filter: grayscale(0.88);
+  opacity: 0.48;
+}
+
+.food-dot {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fd-accent);
+  box-shadow: 0 0 0 2px #FFFDF9;
+}
+
+/* ── Drop gain pill ── */
+.food-gain {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 7px;
+  border: 1px solid rgba(217, 104, 50, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.97);
+  box-shadow:
+    0 3px 10px rgba(24, 20, 16, 0.09),
+    0 8px 20px rgba(24, 20, 16, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: var(--fd-accent-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.food-gain img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* ── Warm porcelain frosted tray ── */
+.food-bag {
+  position: fixed;
+  inset: var(--bag-y) auto auto var(--bag-x);
+  box-sizing: border-box;
+  max-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 13px 13px;
+  border: 1px solid var(--fd-line);
+  border-radius: 18px;
+  background: var(--fd-surface);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 14px rgba(24, 20, 16, 0.08),
+    0 14px 36px rgba(24, 20, 16, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  animation: food-bag-in 130ms ease both;
+}
+
+@keyframes food-bag-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.food-bag h2 {
+  margin: 0 0 10px;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid var(--fd-line-soft);
+  font: 400 15px/1.3 var(--fd-display-font);
+  letter-spacing: 0.02em;
+  color: var(--fd-ink);
+}
+
+.food-items {
+  display: grid;
+  grid-template-columns: repeat(4, min(58px, calc((100vw - 112px) / 4)));
+  gap: 8px;
+  padding: 3px;
+  margin: -3px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.food-items::-webkit-scrollbar { width: 6px; }
+.food-items::-webkit-scrollbar-track { background: transparent; }
+.food-items::-webkit-scrollbar-thumb { background: rgba(124, 116, 106, 0.24); border-radius: 999px; }
+.food-items::-webkit-scrollbar-thumb:hover { background: rgba(110, 102, 92, 0.42); }
+
+/* ── Tactile soft-rounded food tiles ── */
+.food-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border: 1.5px solid color-mix(in srgb, var(--food-rarity-color, #e6d7c1) 78%, rgba(40, 34, 28, 0.12));
+  border-radius: 12px;
+  background: var(--fd-tile);
+  box-shadow:
+    0 1px 3px rgba(40, 34, 28, 0.045),
+    inset 0 -2px 0 color-mix(in srgb, var(--food-rarity-color, #e6d7c1) 40%, transparent);
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.food-slot:not([aria-disabled="true"]):hover,
+.food-slot:not([aria-disabled="true"]):focus-visible {
+  background: var(--fd-tile-hover);
+  border-color: color-mix(in srgb, var(--food-rarity-color, #D96832) 85%, #D96832);
+  box-shadow:
+    0 4px 10px rgba(40, 34, 28, 0.09),
+    0 0 0 1px color-mix(in srgb, var(--food-rarity-color, #D96832) 28%, transparent);
+  transform: translateY(-2px);
+}
+
+.food-slot:not([aria-disabled="true"]):active {
+  transform: translateY(0) scale(0.97);
+}
+
+.food-slot img {
+  width: min(36px, 100%);
+  height: 36px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(40, 34, 28, 0.08));
+}
+
+/* Quantity counter (boxless outlined digits) */
+.food-slot small {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+  color: #2B2520;
+  font: 700 11px/1 var(--fd-ui-font);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2.5px rgba(255, 253, 249, 0.96);
+  text-shadow: 0 1px 2px rgba(255, 253, 249, 0.85);
+  transition: color 140ms ease, -webkit-text-stroke-color 140ms ease;
+}
+
+.food-slot:not([aria-disabled="true"]):hover small,
+.food-slot:not([aria-disabled="true"]):focus-visible small {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--fd-accent-ink);
+  -webkit-text-stroke: 2.5px rgba(255, 250, 244, 0.98);
+  text-shadow: 0 1px 2px rgba(253, 240, 232, 0.9);
+}
+
+/* Empty / cooldown / unavailable state */
+.food-slot[aria-disabled="true"] {
+  border-color: rgba(40, 34, 28, 0.09);
+  background: var(--fd-off);
+  box-shadow: none;
+  cursor: default;
+}
+
+.food-slot[aria-disabled="true"] img {
+  filter: grayscale(0.88) contrast(0.92);
+  opacity: 0.42;
+}
+
+.food-slot[aria-disabled="true"] small {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: #8A8279;
+  -webkit-text-stroke: 2.5px #F4F1EB;
+  text-shadow: none;
+}
+
+/* ── Floating item tooltip ── */
+.food-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  box-sizing: border-box;
+  width: min(252px, 100%);
+  padding: 9px 12px;
+  border: 1px solid var(--fd-line);
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.98);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 4px 12px rgba(24, 20, 16, 0.08),
+    0 10px 26px rgba(24, 20, 16, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  color: var(--fd-ink-2);
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.food-tooltip strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--fd-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.food-bag[data-tip-below] .food-tooltip {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+
+.food-drag-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(24, 20, 16, 0.22));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .food-dock[data-nest-return="ready"] .food-control::after,
+  .food-bag {
+    animation: none;
+  }
+  .food-control,
+  .food-slot,
+  .food-slot small {
+    transition: none;
+  }
+}
+
+/* One fixed footprint keeps the three pages and their hit boxes aligned. */
+[data-backpack="mochi"] .food-control > img { width: 37px; height: 37px; }
+[data-backpack] .food-dot { right: 3px; top: 3px; }
+[data-backpack] .food-bag {
+  width: min(356px, calc(100vw - 24px));
+  --panel-height: min(392px, calc(100vh - 24px));
+  height: var(--panel-height);
+  user-select: none;
+}
+/* Keep long hover text inside short work areas without moving the drag target. */
+[data-backpack] .food-tooltip {
+  width: 100%;
+  transform: translateY(max(0px, calc(100% + 16px - var(--bag-y))));
+}
+[data-backpack] .food-bag[data-tip-below] .food-tooltip {
+  transform: translateY(min(0px, calc(100vh - var(--bag-y) - var(--panel-height) - 100% - 16px)));
+}
+.bag-tabs {
+  flex: none;
+  display: flex;
+  margin: 0 0 12px;
+  margin-inline-end: 36px;
+  border-radius: 12px;
+  padding: 3px;
+  background: #f4eee6;
+}
+.food-dock .bag-tabs button, .food-dock .bag-close {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  color: var(--fd-ink-2);
+  padding: 4px;
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+}
+.food-dock .bag-tabs button:hover, .food-dock .bag-close:hover { color: var(--fd-accent-ink); background: #fff7ef; }
+.food-dock .bag-tabs button[aria-selected="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #4c2d1321;
+  color: var(--fd-accent-ink);
+}
+.food-dock .bag-close { position: absolute; inset-inline-end: 11px; top: 12px; width: 32px; font: 20px/24px "Segoe UI", sans-serif; }
+[data-backpack] .food-slot { aspect-ratio: auto; }
+.bag-source {
+  flex: none;
+  margin-top: auto;
+  padding: 9px 4px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fd-ink-2);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.bag-source::before {
+  display: block;
+  content: "";
+  height: 1px;
+  background: var(--fd-line);
+  margin-bottom: 7px;
+}
+[data-backpack] .food-items { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 58px; }
+[data-backpack] [role="tabpanel"]:not(.food-items) {
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  color: var(--fd-ink-2);
+  padding: 3px;
+  margin: -3px;
+}

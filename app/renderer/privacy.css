@@ -1,0 +1,187 @@
+/* Privacy Notice Window — Wave 4A Warm Cloud-White Paper + Porcelain Card.
+   Uses page-tokens.css variables on body.paper-page and workspace-scrollbar.css
+   (never sets scrollbar-width or scrollbar-color). */
+
+.privacy-page .privacy-card,
+.privacy-page .privacy-card * {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body.paper-page.privacy-page {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 12px;
+  background: var(--paper);
+}
+
+.privacy-page .privacy-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #FFFDF9;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-lift);
+  overflow: hidden;
+}
+
+.privacy-page .privacy-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px 11px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(250, 248, 244, 0.72);
+}
+
+.privacy-page .privacy-badge {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--info-soft);
+  border: 1px solid rgba(58, 98, 128, 0.14);
+  color: var(--info);
+}
+
+.privacy-page .privacy-badge svg {
+  width: 15px;
+  height: 15px;
+}
+
+.privacy-page .privacy-title {
+  flex: 1;
+  min-width: 0;
+  font: 400 19px/1.3 var(--display);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.privacy-page .privacy-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 13px calc(18px - var(--sb-size, 10px)) 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* Terracotta left-accent summary callout */
+.privacy-page .privacy-callout {
+  position: relative;
+  padding: 10px 14px 10px 18px;
+  border-radius: 12px;
+  background: rgba(253, 240, 232, 0.56);
+  border: 1px solid rgba(217, 104, 50, 0.18);
+}
+
+.privacy-page .privacy-callout::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.privacy-page .privacy-callout h2 {
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.privacy-page .privacy-callout p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* Data disclosure prose */
+.privacy-page .privacy-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.privacy-page .privacy-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 12px/1.2 var(--font);
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.privacy-page .privacy-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.privacy-page .privacy-section p {
+  font-size: 13px;
+  line-height: 1.66;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.privacy-page .privacy-section p:empty {
+  display: none;
+}
+
+/* Footer primary CTA */
+.privacy-page .privacy-footer {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+  background: rgba(250, 248, 244, 0.72);
+}
+
+.privacy-page .privacy-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font: 600 13px/1 var(--font);
+  box-shadow: 0 2px 6px rgba(40, 34, 28, 0.15);
+  cursor: pointer;
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+.privacy-page .privacy-cta:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 3px 8px rgba(40, 34, 28, 0.20);
+}
+
+.privacy-page .privacy-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-page .privacy-cta {
+    transition: none;
+  }
+}

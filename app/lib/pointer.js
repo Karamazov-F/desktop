@@ -14,6 +14,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const SM_CXDRAG = 4;
   const SM_CYDRAG = 4;
+  // Task W3 sets 10 CSS px for pickup, taking Android touch slop as a reference: a false grab interrupts the pet.
+  const PET_PICKUP_SLOP = 10;
   const DOUBLECLICK_MS = 500;
   const SM_CXDOUBLECLK = 4;
   const SM_CYDOUBLECLK = 4;
@@ -32,13 +34,31 @@
     );
   }
 
+  function createDragBatch({ send, requestFrame, cancelFrame }) {
+    let frame = null, dx = 0, dy = 0;
+    function reset() {
+      if (frame !== null) cancelFrame(frame);
+      frame = null; dx = 0; dy = 0;
+    }
+    function flush() {
+      const delta = { dx, dy }; reset();
+      if (delta.dx || delta.dy) send(delta);
+    }
+    return { flush, reset, add(x, y) {
+      dx += x; dy += y;
+      if (frame === null) frame = requestFrame(flush);
+    } };
+  }
+
   return {
     SM_CXDRAG,
     SM_CYDRAG,
+    PET_PICKUP_SLOP,
     DOUBLECLICK_MS,
     SM_CXDOUBLECLK,
     SM_CYDOUBLECLK,
     shouldStartDrag,
     isDoubleClick,
+    createDragBatch,
   };
 });

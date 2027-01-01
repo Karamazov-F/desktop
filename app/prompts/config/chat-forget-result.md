@@ -1,0 +1,1 @@
+The host confirmed the deletion. Acknowledge it briefly without repeating or guessing what was forgotten.

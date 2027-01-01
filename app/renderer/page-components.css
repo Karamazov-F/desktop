@@ -1,0 +1,120 @@
+/* 白纸页面共用组件：记住的事、习惯、模型与语音、设置。需要先引入 page-tokens.css，页面 <body> 带 class="paper-page"。
+   页面样式表在本文件之后引入，只写本页独有的东西：可以给这些组件加本页的属性，但不改写这里已经定下的属性
+   （npm test 检查）。要改共用组件的样子就改本文件，所有页面一起变。 */
+.paper-page * { box-sizing:border-box; margin:0; }
+.paper-page [hidden] { display:none !important; }
+.paper-page button, .paper-page input, .paper-page select, .paper-page textarea { font:inherit; color:inherit; }
+.paper-page button { cursor:default; background:none; border:0; padding:0; }
+.paper-page :focus { outline:none; }
+.paper-page :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+/* 查找设置或别的页面定位到某项设置：落到的行或分组显示焦点在哪里。 */
+.paper-page [data-locate-field]:focus, .paper-page [data-locate-group]:focus { outline:2px solid var(--accent); outline-offset:4px; border-radius:var(--r-sm, 8px); }
+
+/* ── 页面：温石底上浮一张云白纸，标题区在上，内容区滚动 ── */
+.paper-page .page { height:100%; padding:4px 12px 12px 4px; min-height:0; display:flex; }
+.paper-page .sheet { flex:1; background:var(--paper, var(--sheet)); border-radius:var(--r-lg, 16px); box-shadow:var(--sh-lift); display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; }
+.paper-page .hero { display:flex; align-items:center; gap:14px; padding:20px 32px 16px; border-bottom:1px solid var(--line); background:rgba(250,248,244,.88); }
+.paper-page .title { flex:1; min-width:0; font:400 24px/1.3 var(--display); letter-spacing:.02em; overflow-wrap:anywhere; }
+.paper-page .body { flex:1; min-height:0; overflow:auto; scrollbar-gutter:stable; padding:6px calc(32px - var(--sb-size)) 32px 32px; }
+.paper-page .column { max-width:680px; }
+
+/* ── 查找设置：标题右侧，结果浮在页面上 ── */
+.paper-page .settings-search { position:relative; flex:0 1 240px; min-width:0; }
+.paper-page #settings-search { display:block; width:100%; height:34px; padding:0 14px; border-radius:var(--r-pill, 999px); }
+.paper-page #settings-search::-webkit-search-cancel-button { display:none; }
+.paper-page #settings-search-results { position:absolute; z-index:5; inset-inline-end:0; top:calc(100% + 6px); width:max(100%, 280px); max-height:min(360px, 60vh); overflow:auto;
+ list-style:none; padding:6px; background:var(--sheet); border-radius:var(--r-md, 12px); box-shadow:var(--sh-pop); }
+.paper-page #settings-search-results button { display:block; width:100%; text-align:start; padding:8px 10px; border-radius:var(--r-sm, 8px); font-size:13.5px; line-height:1.45; color:var(--ink); transition:background .12s ease; }
+.paper-page #settings-search-results button:hover { background:var(--hover); }
+/* Keyboard position: the shared dropdown's outline (ui-dropdown.css), so arrow keys and Tab show where they are. */
+.paper-page #settings-search-results button:focus-visible { background:var(--hover); outline:2px solid var(--accent); outline-offset:-2px; }
+.paper-page #settings-search-results small { display:block; font-size:12px; color:var(--ink-3); }
+.paper-page #settings-search-results .no-result { padding:8px 10px; font-size:13px; color:var(--ink-3); }
+
+/* ── 提示条与文字链接 ── */
+.paper-page .notice { margin:14px 0 0; padding:10px 14px; border-radius:var(--r-md, 10px); background:var(--tip); border:1px solid var(--line); font-size:12.5px; line-height:1.55; color:var(--ink-2); overflow-wrap:anywhere; white-space:pre-line; }
+.paper-page .page-notices { position:sticky; top:8px; z-index:4; display:flow-root; }
+.paper-page .page-notices .notice { box-shadow:0 4px 14px rgba(40, 34, 28, .08); }
+.paper-page .text-action { font-size:12.5px; font-weight:600; line-height:1.55; color:var(--accent-ink, var(--accent)); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; white-space:nowrap; }
+.paper-page .text-action:hover:not(:disabled) { text-decoration-thickness:2px; }
+.paper-page .text-action:disabled { opacity:.45; cursor:not-allowed; text-decoration:none; }
+
+/* ── 分组与行：同一容器里的行之间一条细线，被隐藏的行不留线（结构不同的页面可再加本页的线，如习惯页） ── */
+.paper-page .group-title { font:600 12px/1 var(--font); letter-spacing:.08em; color:var(--ink-3); margin:26px 0 4px; display:flex; align-items:center; gap:12px; }
+.paper-page .group-title::after { content:""; flex:1; height:1px; background:var(--line); }
+.paper-page .row { padding:14px 0; }
+.paper-page .row:not([hidden]) ~ .row { border-top:1px solid var(--line); }
+.paper-page .field { display:block; }
+.paper-page .field:has(:disabled), .paper-page .field:has(:disabled) * { cursor:not-allowed; }
+.paper-page .label { display:flex; align-items:baseline; gap:8px; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px; }
+.paper-page .label output { font-weight:400; font-size:12.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+.paper-page .help { display:block; font-size:12.5px; line-height:1.55; color:var(--ink-3); margin-top:6px; overflow-wrap:anywhere; white-space:pre-line; }
+.paper-page .help:empty { display:none; }
+.paper-page .help.first { margin-top:0; }
+.paper-page .help-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 14px; margin-top:6px; }
+.paper-page .help-line .help { margin-top:0; }
+/* 每组要说的那一行（当前连接、当前版本……）；按钮下面的结果，空时不占位。
+   结果只认行里和对话框里的 .status：记住的事页的 .status 是页面顶部的保存状态，另有样子。 */
+.paper-page .current { font-size:14px; line-height:1.6; color:var(--ink); overflow-wrap:anywhere; }
+.paper-page .current:empty { display:none; }
+.paper-page :is(.row, .modal-card) .status { font-size:12.5px; line-height:1.55; color:var(--ink-2); margin-top:8px; overflow-wrap:anywhere; white-space:pre-line; }
+.paper-page :is(.row, .modal-card) .status:empty { display:none; }
+
+/* ── 开关：文字在左，开关在右，整行可点 ── */
+.paper-page .switch { position:relative; display:flex; align-items:center; gap:16px; min-height:24px; }
+.paper-page .switch .text { flex:1; min-width:0; }
+.paper-page .switch .name { display:block; font-size:14px; color:var(--ink); overflow-wrap:anywhere; }
+.paper-page .switch .help { margin-top:2px; }
+.paper-page .switch input { position:absolute; inset-inline-end:0; top:50%; width:40px; height:22px; margin:-11px 0 0; opacity:0; }
+.paper-page .switch i { position:relative; flex:none; width:40px; height:22px; border-radius:999px; background:rgba(40,34,28,.14); box-shadow:inset 0 0 0 1px rgba(40,34,28,.08); transition:background .15s ease, box-shadow .15s ease; }
+.paper-page .switch i::after { content:""; position:absolute; left:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(40,34,28,.18); transition:transform .15s ease, background .15s ease; }
+.paper-page .switch:hover i { background:rgba(40,34,28,.20); }
+.paper-page .switch input:checked + i { background:var(--accent); box-shadow:none; }
+.paper-page .switch input:checked + i::after { transform:translateX(18px); background:#fff; }
+.paper-page .switch input:focus-visible + i { outline:2px solid var(--accent); outline-offset:2px; }
+.paper-page .switch input:disabled + i { opacity:.45; }
+.paper-page .switch:has(input:disabled) .name { color:var(--ink-3); }
+.paper-page .switch:has(input:disabled), .paper-page .switch:has(input:disabled) * { cursor:not-allowed; }
+@media (prefers-reduced-motion: reduce) { .paper-page .switch i, .paper-page .switch i::after { transition:none; } }
+
+/* ── 输入框、下拉：白底细框，悬停清亮，聚焦暖陶光晕，禁用浅灰 ── */
+.paper-page :is(input:not([type]), input[type="text"], input[type="password"], input[type="search"], select, textarea) {
+ border:1px solid var(--line-2); border-radius:var(--r-md, 10px); background:var(--field); box-shadow:0 1px 2px rgba(40,34,28,.025); transition:border-color .12s ease, background .12s ease, box-shadow .12s ease; }
+.paper-page :is(input, textarea)::placeholder { color:var(--ink-3); }
+.paper-page :is(input:not([type]), input[type="text"], input[type="password"], input[type="search"], select, textarea):hover:not(:disabled):not(:focus) { border-color:var(--field-edge); background:var(--sheet); }
+.paper-page :is(input:not([type]), input[type="text"], input[type="password"], input[type="search"], select, textarea):focus { outline:none; background:var(--sheet); border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.paper-page :is(input:not([type]), input[type="text"], input[type="password"], input[type="search"], select, textarea):disabled { color:var(--ink-3); background:var(--off); border-color:var(--line); box-shadow:none; }
+/* 下拉的宽度：页面可用 --field-width 改 */
+.paper-page .text-field { display:block; width:100%; height:36px; padding:0 12px; }
+.paper-page .resource-select { position:relative; display:block; width:var(--field-width, 280px); max-width:100%; }
+.paper-page .resource-select select { display:flex; width:100%; height:36px; padding:0 12px; }
+
+/* ── 按钮：普通、安静、主要；禁用时浅灰，不响应悬停 ── */
+.paper-page .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; height:32px; padding:0 14px; border-radius:8px; font-size:13px; font-weight:500; white-space:nowrap;
+ background:var(--sheet); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line-2),0 1px 2px rgba(40,34,28,.04); flex:none; transition:box-shadow .12s ease; }
+.paper-page .btn:hover:not(:disabled) { background:#F4F1EB; box-shadow:inset 0 0 0 1px rgba(40,34,28,.20),0 1px 3px rgba(40,34,28,.06); }
+.paper-page .btn.quiet { background:transparent; box-shadow:inset 0 0 0 1px var(--line-2); padding:0 12px; }
+.paper-page .btn.quiet:hover:not(:disabled) { background:var(--hover); box-shadow:inset 0 0 0 1px rgba(40,34,28,.20); }
+.paper-page .btn.primary { background:var(--primary); color:#fff; box-shadow:0 2px 6px rgba(40,34,28,.16); font-weight:600; }
+.paper-page .btn.primary:hover:not(:disabled) { background:var(--primary-hover); }
+.paper-page .btn:disabled { color:var(--ink-3); background:transparent; box-shadow:inset 0 0 0 1px var(--line); }
+.paper-page .btn.primary:disabled { color:var(--ink-3); background:var(--off); box-shadow:none; }
+.paper-page .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.paper-page .row > .actions:first-child { margin-top:0; }
+
+/* ── 子页（版本记录、更多连接选项）：返回在上，标题与页面标题同一字体 ── */
+.paper-page .subpage-head { padding-top:18px; }
+.paper-page .back { font-size:13px; }
+.paper-page .subpage-title { margin-top:8px; font:400 19px/1.35 var(--display); color:var(--ink); }
+
+/* ── 最窄窗口 740×560（页面宽 = 窗口 − 侧栏 208） ── */
+@media (max-width:692px) {
+ .paper-page .page { padding-right:10px; padding-bottom:10px; }
+ .paper-page .hero { padding:16px 20px 14px; gap:12px; }
+ .paper-page .title { font-size:21px; }
+ .paper-page .settings-search { flex-basis:200px; }
+ .paper-page .body { padding:2px calc(20px - var(--sb-size)) 24px 20px; }
+ .paper-page .group-title { margin-top:22px; }
+ .paper-page .row { padding:12px 0; }
+ .paper-page .subpage-head { padding-top:14px; }
+}

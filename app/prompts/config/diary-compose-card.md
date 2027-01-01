@@ -1,0 +1,1 @@
+Role card: you are {{name}}. Write only this character's private diary, in their own voice.

@@ -1,0 +1,222 @@
+/* 记住的事（回忆）— Wave 2B 改版（2026-12-03）：轻盈温润的个人纪念手帐卡片 + 留白插画空状态。
+   色板、页面骨架和按钮在 page-tokens.css、page-components.css；这里只放本页独有的。The workspace shell
+   draws the titlebar and rail, so the design's 900px breakpoint is 900 - 208 = 692px here. */
+body.memories-page {
+  --role-tile: #F7E4D3;
+  --mem-col-max: 840px;
+  --mem-card-bg: rgba(255, 255, 255, 0.92);
+  --mem-card-plain-bg: rgba(255, 255, 255, 0.66);
+  --mem-card-line: rgba(40, 34, 28, 0.07);
+  --mem-card-line-hover: rgba(40, 34, 28, 0.13);
+  --mem-card-shadow: 0 1px 2px rgba(40, 34, 28, 0.03), 0 2px 6px rgba(40, 34, 28, 0.015);
+  --mem-card-lift: 0 4px 14px rgba(40, 34, 28, 0.055), 0 1px 3px rgba(40, 34, 28, 0.035);
+}
+.memories-page i[data-icon] { display:inline-flex; width:16px; height:16px; flex:none; }
+.memories-page i[data-icon] svg { width:100%; height:100%; }
+
+/* ── 页面与页头 ── */
+.memories-page .sheet { position:relative; }
+
+.memories-page .tile {
+  flex:none; width:44px; height:44px; border-radius:13px; overflow:hidden;
+  background:var(--tile-bg, var(--role-tile));
+  box-shadow:inset 0 0 0 1px rgba(40,34,28,.08), 0 1px 3px rgba(40,34,28,.06);
+}
+.memories-page .tile img { width:100%; height:100%; object-fit:contain; padding:2px; display:block; }
+.memories-page .tile.letter {
+  display:grid; place-items:center;
+  background:linear-gradient(145deg, #FBF1E6 0%, #F2E2CE 100%);
+  color:var(--accent-ink);
+  box-shadow:inset 0 0 0 1px rgba(217,104,50,.18), 0 1px 3px rgba(40,34,28,.05);
+  font:20px/1 var(--display);
+}
+.memories-page .tile.letter i[data-icon] { width:20px; height:20px; }
+
+.memories-page .hero-txt { flex:1; min-width:0; }
+.memories-page .status {
+  display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink-3);
+  min-height:20px; margin-top:2px; transition:opacity .2s ease;
+}
+.memories-page .status:has(.okc) { color:var(--ok); }
+.memories-page .status:not(:has(.okc)):not(:has(.spin)) { color:var(--danger); }
+.memories-page .status.fading { opacity:0; }
+.memories-page .status svg { width:13px; height:13px; }
+.memories-page .status .okc { display:inline-flex; color:var(--ok); }
+.memories-page .spin {
+  width:12px; height:12px; border-radius:50%;
+  border:1.5px solid var(--line-2); border-top-color:var(--accent);
+  flex:none; animation:memories-spin .9s linear infinite;
+}
+@keyframes memories-spin { to { transform:rotate(360deg); } }
+
+/* ── 页头日记按钮与按钮图标 ── */
+.memories-page .btn i[data-icon] { width:15px; height:15px; }
+.memories-page #diary {
+  height:34px; padding:0 15px; border-radius:var(--r-pill);
+  background:var(--sheet); color:var(--ink);
+  box-shadow:inset 0 0 0 1px var(--line-2), 0 1px 3px rgba(40,34,28,.05);
+  transition:background-color .14s ease, box-shadow .14s ease, color .14s ease;
+}
+.memories-page #diary i[data-icon] { color:var(--accent-ink); }
+.memories-page #diary:hover:not(:disabled) {
+  background:var(--accent-wash);
+  box-shadow:inset 0 0 0 1px rgba(217,104,50,.28), 0 2px 8px rgba(217,104,50,.08);
+}
+
+/* ── 缺模型提示条 ── */
+.memories-page .tip {
+  max-width:var(--mem-col-max); margin:16px 0 2px; padding:11px 16px; border-radius:12px;
+  background:rgba(228,236,242,.58); border:1px solid rgba(58,98,128,.14);
+  font-size:13px; line-height:1.6; color:var(--ink-2);
+  display:flex; align-items:baseline; gap:4px 12px; flex-wrap:wrap;
+}
+.memories-page .tip .link {
+  color:var(--info); font-weight:600; font-size:13px; padding:0;
+  text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;
+}
+.memories-page .tip .link:hover { text-decoration-thickness:2px; }
+
+/* ── 记忆卡片列表 ── */
+.memories-page .facts {
+  list-style:none; padding:0; margin:16px 0 4px; max-width:var(--mem-col-max);
+  display:flex; flex-direction:column; gap:10px;
+}
+.memories-page .tip + .facts { margin-top:12px; }
+
+.memories-page .fact {
+  position:relative;
+  display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:start; gap:0 12px;
+  padding:15px 18px 15px 22px; border-radius:14px;
+  background:var(--mem-card-bg); border:1px solid var(--mem-card-line);
+  box-shadow:var(--mem-card-shadow);
+  transition:background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.memories-page .fact::before {
+  content:""; position:absolute; left:8px; top:15px; bottom:15px; width:2.5px; border-radius:999px;
+  background:rgba(217,104,50,.36); transition:background-color .16s ease;
+}
+.memories-page .fact:has(> .plain) { background:var(--mem-card-plain-bg); }
+.memories-page .fact:has(> .plain)::before { background:rgba(58,98,128,.28); }
+
+.memories-page .fact:hover {
+  background:var(--sheet); border-color:var(--mem-card-line-hover); box-shadow:var(--mem-card-lift);
+}
+.memories-page .fact:hover::before,
+.memories-page .fact.editing::before { background:var(--accent); }
+.memories-page .fact:has(> .plain):hover::before,
+.memories-page .fact.editing:has(> .plain)::before { background:var(--info); }
+
+.memories-page .say {
+  font:15.5px/1.82 var(--display); letter-spacing:.015em; color:var(--ink); overflow-wrap:anywhere;
+}
+.memories-page .plain {
+  font:14px/1.72 var(--font); color:var(--ink-2); overflow-wrap:anywhere; padding-top:1px;
+}
+
+/* 纠正按钮：静默时 opacity:0 保留布局占位，悬停/聚焦即刻清晰显现 */
+.memories-page .fix {
+  white-space:nowrap; justify-self:end; align-self:start;
+  display:inline-flex; align-items:center; gap:4px;
+  height:28px; padding:0 10px; margin-top:1px; border-radius:var(--r-pill);
+  border:1px solid var(--line); background:var(--paper);
+  font-size:12.5px; font-weight:500; color:var(--ink-2); opacity:0;
+  transition:background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+.memories-page .fix i[data-icon] { width:13px; height:13px; }
+.memories-page .fact:hover .fix, .memories-page .fix:focus-visible { opacity:1; }
+.memories-page .fix:hover {
+  background:var(--accent-wash); border-color:rgba(217,104,50,.28); color:var(--accent-ink);
+}
+
+/* 纠正：卡片内联展开，属于系统编辑区 */
+.memories-page .fact.editing {
+  background:var(--sheet);
+  border-color:rgba(217,104,50,.34);
+  box-shadow:0 6px 20px rgba(40,34,28,.075), 0 0 0 3px var(--accent-soft);
+}
+.memories-page .fact.editing .say, .memories-page .fact.editing .plain { color:var(--ink-3); }
+.memories-page .fact.editing .fix { display:none; }
+.memories-page .edit {
+  grid-column:1 / -1; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-2);
+}
+.memories-page .lbl { display:block; font-size:12.5px; font-weight:600; color:var(--ink-2); margin-bottom:6px; }
+.memories-page .edit input, .memories-page .edit textarea { display:block; width:100%; min-width:0; }
+.memories-page .edit input { height:36px; padding:0 12px; }
+.memories-page .edit textarea { padding:9px 12px; line-height:1.7; resize:none; }
+.memories-page .acts { display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-top:12px; }
+/* 接近上限的字数：输入框下、按钮行左侧，出现时不推动布局 */
+.memories-page .acts .count { margin-right:auto; align-self:center; font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+.memories-page .acts .count.full { color:var(--accent); font-weight:600; }
+
+/* ── 空状态与没有角色：手帐插画无缝融入云白纸面 ── */
+.memories-page .blank {
+  min-height:100%; display:grid; place-content:center; justify-items:center; text-align:center;
+  gap:6px; padding:24px 16px 36px;
+}
+.memories-page .blank-art {
+  width:196px; height:auto; display:block; margin:0 auto 6px;
+  filter:brightness(1.045) contrast(1.03);
+  mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
+  mask-image:radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
+  user-select:none; pointer-events:none;
+}
+.memories-page .blank b { font:400 18px/1.4 var(--display); letter-spacing:.015em; color:var(--ink); }
+.memories-page .blank p { font-size:13.5px; line-height:1.65; color:var(--ink-3); max-width:340px; }
+.memories-page .blank .btn {
+  margin-top:12px; border-radius:var(--r-pill); padding:0 18px; background:var(--sheet);
+}
+.memories-page .blank:has(+ .memory-history) { height:auto; min-height:0; padding-block:32px; }
+
+/* ── 最窄窗口 740×560（页面宽 = 窗口 − 侧栏 208） ── */
+@media (max-width:692px) {
+  .memories-page .tile { width:38px; height:38px; border-radius:11px; }
+  .memories-page .tile.letter { font-size:18px; }
+  .memories-page .tip { margin-top:12px; padding:10px 13px; border-radius:10px; }
+  .memories-page .facts { margin-top:12px; gap:8px; }
+  .memories-page .tip + .facts { margin-top:10px; }
+  .memories-page .fact {
+    grid-template-columns:minmax(0, 1fr) auto; gap:0 8px; padding:13px 14px 13px 18px; border-radius:12px;
+  }
+  .memories-page .fact::before { left:6px; top:13px; bottom:13px; }
+  .memories-page .say { font-size:15px; line-height:1.76; }
+  .memories-page .plain { font-size:13.5px; line-height:1.68; }
+  .memories-page .blank-art { width:164px; margin-bottom:4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memories-page .spin { animation:none; }
+  .memories-page .status,
+  .memories-page #diary,
+  .memories-page .fact,
+  .memories-page .fact::before,
+  .memories-page .fix { transition:none; }
+}
+
+.memories-page .memory-group,
+.memories-page .memory-notice,
+.memories-page .memory-history { max-width:680px; margin:16px 0; }
+.memories-page .memory-heading { font-size:14px; font-weight:600; }
+.memories-page .memory-group .facts { margin-top:0; }
+.memories-page .fact:has(.fact-actions) { grid-template-columns:minmax(0,1fr) auto; }
+.memories-page .fact-actions { display:flex; align-items:flex-start; flex-wrap:wrap; justify-content:flex-end; gap:2px; }
+.memories-page .fact:focus-within .fix { opacity:1; }
+.memories-page .memory-notice { padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:var(--tip); }
+.memories-page .missing-memories { margin:8px 0; padding-inline-start:20px; overflow-wrap:anywhere; }
+.memories-page .memory-notice-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.memories-page .memory-history { padding:12px 0; border-top:1px solid var(--line); }
+.memories-page .memory-history summary { cursor:pointer; }
+.memories-page .memory-history-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--line); }
+.memories-page .memory-history-detail { display:grid; gap:4px; overflow-wrap:anywhere; }
+.memories-page .memory-history-row time { color:var(--ink-3); font-size:12px; }
+@media (hover:none) { .memories-page .fact-actions .fix { opacity:1; } }
+
+.memories-page .body:has(.schedule-panel) > .blank { height:auto; padding:28px 16px; }
+.memories-page .schedule-panel { max-width:680px; margin:20px 0; padding:14px 0 0; border-top:1px solid var(--line); }
+.memories-page .schedule-panel h2 { font:600 15px/1.5 var(--font); }
+.memories-page .schedule-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; align-items:start; padding:10px 0; }
+.memories-page .schedule-details, .memories-page .schedule-note { overflow-wrap:anywhere; }
+.memories-page .schedule-meta { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; }
+.memories-page .schedule-meta, .memories-page .schedule-note { color:var(--ink-3); font-size:13px; }
+.memories-page .schedule-deleted { margin-top:12px; }
+.memories-page .schedule-deleted summary { cursor:pointer; font-size:13px; }

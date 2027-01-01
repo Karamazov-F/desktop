@@ -1,0 +1,55 @@
+.play-toast {
+  position: fixed; z-index: 7; top: 18px; right: 66px; max-width: calc(100vw - 84px);
+  background: #fffdf8; color: #463732; border-radius: 20px; border: 1px solid #6243352b;
+  box-shadow: 0 8px 24px #40221926, 0 2px 5px #40221914;
+  font: 14px/1.45 "Segoe UI", "Yu Gothic UI", "Microsoft YaHei UI", sans-serif;
+  user-select: none; box-sizing: border-box; padding: 9px 16px; pointer-events: none;
+}
+.play-toast[hidden], .play-stop[hidden] { display: none; }
+.food-dock .play-stop {
+  position: absolute; left: 0; background: #fff5e6; border-color: #bb7146;
+  touch-action: manipulation;
+}
+.play-stop::before { content: ""; width: 18px; height: 18px; border-radius: 4px; background: #a64031; }
+[data-backpack="mochi"] .play-stop::before { width: 38px; height: 38px; background: url(./mochi-stop.svg) center/contain no-repeat; }
+.food-dock .play-stop:hover { background: #ffe1b7; box-shadow: 0 0 0 3px #fb9c6166; }
+.food-dock .play-stop:active { background: #ffca8c; }
+.play-art { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 2; }
+.food-dock .play-action { width: 100%; margin-top: 10px; border: 0; border-radius: 11px; background: #326551;
+  color: white; font-weight: 600; padding: 6px; cursor: pointer; }
+.food-dock .play-action:hover { background: #234f3e; }
+.food-dock p { margin: 7px 0 0; color: var(--fd-ink-2); font-size: 12px; line-height: 1.5; }
+.play-caption { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 5px; }
+.play-caption b { color: var(--fd-ink); }
+.play-caption span { color: var(--fd-ink-3); font-size: 12px; text-align: end; }
+.play-row + .play-caption { margin-top: 14px; }
+.play-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+#bag-page-plants .play-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.play-row button { display: grid; place-items: center; position: relative; height: 58px; padding: 0; cursor: pointer;
+  border: 1px solid var(--fd-line); border-radius: 12px; background: var(--fd-tile); touch-action: none; }
+#bag-page-plants .play-row button {
+  height: 74px; align-content: center; gap: 4px; padding: 4px;
+}
+#bag-page-plants .play-row span { color: var(--fd-ink); font-size: 11.5px; line-height: 1.14; }
+#bag-page-plants .play-caption span {
+  color: #27604a; border-radius: 8px; padding: 1px 8px; background: #e9f3e7;
+}
+#bag-page-plants .garden-new {
+  top: 3px; right: 3px; bottom: auto; border-radius: 8px; padding: 1px 4px;
+  background: #ffdda3; color: #7b3e24; font-weight: 600;
+}
+.garden-tools { display: flex; gap: 6px; margin-top: 7px; }
+.garden-tools button {
+  flex: 1; border: 1px solid #d5c8b9; border-radius: 11px; color: #593a28;
+  background: #fff9ef; padding: 5px; cursor: pointer;
+}
+.garden-tools button:hover { background: #ffebd1; }
+.garden-view { display: block; margin: 0 auto; }
+.garden-preview { margin-top: 4px; }
+#bag-page-plants p { text-wrap: pretty; }
+#bag-page-toys canvas { transform: scale(1.12); }
+.play-row button[aria-pressed="true"] { border-color: #d1723c; box-shadow: inset 0 0 0 1px #d1723c; background: #fff3df; }
+#bag-page-toys .play-row button:enabled { cursor: grab; }
+.play-row button:enabled:hover { background: var(--fd-tile-hover); border-color: var(--fd-accent); }
+.play-row button:disabled { filter: grayscale(1); opacity: .38; cursor: default; }
+.play-row small { position: absolute; bottom: 1px; right: 5px; color: #237057; }

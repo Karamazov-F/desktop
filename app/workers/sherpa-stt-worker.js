@@ -52,8 +52,8 @@ function transcribeWav(wavPath) {
   stream.acceptWaveform({ sampleRate: wave.sampleRate, samples: wave.samples });
   recognizer.decode(stream);
   const result = recognizer.getResult(stream);
-  const text = String(result?.text || result || "").trim();
-  return text.replace(/<\|[^|]+\|>/g, "").trim();
+  const text = typeof result === "string" ? result : result?.text;
+  return typeof text === "string" ? text.replace(/<\|[^|]+\|>/g, "").trim() : "";
 }
 
 emit({ ready: true, engine: "sherpa-onnx", model: "sensevoice-small" });

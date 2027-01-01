@@ -1,7 +1,6 @@
+const promptConfig = require("./prompt-config");
 const { chatCompletionsRetry } = require("./deepseek");
-
-const VISION_PROMPT =
-  "用不超过 80 字的中文描述这张桌面截图：用户大概在看什么、窗口/内容类型、是否忙碌。不要猜隐私细节（密码、聊天全文）。找不到就说看不清。";
+const { stripModelProtocol } = require("./control-tags");
 
 function sniffMime(buf) {
   if (buf && buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50) return "image/png";
@@ -15,22 +14,30 @@ function imageDataUrl(buf) {
 }
 
 async function describeScreenshot({
+  connection,
   apiKey,
   baseUrl,
   model,
   jpegBuffer,
   extraHint = "",
+  signal,
+  complete = chatCompletionsRetry,
 }) {
   if (!jpegBuffer || !jpegBuffer.length) {
-    throw new Error("empty screenshot");
+    throw new Error(promptConfig.loadJson("vision-responses.json").emptyScreenshot);
   }
-  const userText = extraHint ? `${VISION_PROMPT}\n用户刚说：${extraHint}` : VISION_PROMPT;
-  const result = await chatCompletionsRetry({
+  const userText = extraHint
+    ? promptConfig.loadText("vision-with-hint.md", { instruction: promptConfig.loadText("vision-describe.md"), extraHint })
+    : promptConfig.loadText("vision-describe.md");
+  const result = await complete({
+    audit: { source: "vision" },
+    ...(connection ? { connection } : {}),
     apiKey,
     baseUrl,
     model,
     thinking: "disabled",
     maxTokens: 240,
+    signal,
     messages: [
       {
         role: "user",
@@ -41,7 +48,7 @@ async function describeScreenshot({
       },
     ],
   });
-  return String(result.content || "").trim();
+  return stripModelProtocol(result.content || "").trim();
 }
 
-module.exports = { describeScreenshot, imageDataUrl, jpegDataUrl: imageDataUrl, VISION_PROMPT };
+module.exports = { describeScreenshot, imageDataUrl, jpegDataUrl: imageDataUrl, get VISION_PROMPT() { return promptConfig.loadText("vision-describe.md"); } };

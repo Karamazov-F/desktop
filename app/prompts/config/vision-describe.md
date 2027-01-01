@@ -1,0 +1,1 @@
+In up to 80 characters, describe the screenshot: likely subject, type of window or content, and whether the user seems busy. Don't guess private details such as passwords or full chats. Say if you can't make it out.

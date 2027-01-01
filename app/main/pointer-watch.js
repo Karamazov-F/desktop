@@ -4,12 +4,16 @@
  * or whatever window is underneath.
  */
 let getAsyncKeyState = null;
+let getSystemMetrics = null;
+let user32 = null;
+
+function userLibrary() {
+  return user32 ??= require("koffi").load("user32.dll");
+}
 
 function keyState() {
   if (!getAsyncKeyState) {
-    const koffi = require("koffi");
-    const user32 = koffi.load("user32.dll");
-    getAsyncKeyState = user32.func("int16 __stdcall GetAsyncKeyState(int)");
+    getAsyncKeyState = userLibrary().func("int16 __stdcall GetAsyncKeyState(int)");
   }
   return getAsyncKeyState;
 }
@@ -44,4 +48,51 @@ function watchPresses(onPress) {
   return () => clearInterval(timer);
 }
 
-module.exports = { watchPresses };
+function chordDown(groups, read = isDown) {
+  if (!Array.isArray(groups) || !groups.length) throw new Error("unknown hotkey");
+  return groups.every((group) => Array.isArray(group) && group.some((vk) => read(vk)));
+}
+
+function watchRelease(isHeld, onRelease, onError, options, intervalMs) {
+  const startTimer = options.setInterval || setInterval;
+  const stopTimer = options.clearInterval || clearInterval;
+  let released = 0;
+  let stopped = false;
+  const stop = () => {
+    if (stopped) return;
+    stopped = true;
+    stopTimer(timer);
+  };
+  const timer = startTimer(() => {
+    if (stopped) return;
+    try {
+      released = isHeld() ? 0 : released + 1;
+    } catch (err) {
+      stop();
+      onError(err);
+      return;
+    }
+    if (released < 2) return;
+    stop();
+    onRelease();
+  }, intervalMs);
+  return stop;
+}
+
+function watchKeyRelease(groups, onRelease, onError, options = {}) {
+  return watchRelease(() => chordDown(groups, options.read), onRelease, onError, options, 30);
+}
+
+function watchPrimaryMouseRelease(onRelease, onError, options = {}) {
+  let key = options.key;
+  const read = options.read || isDown;
+  return watchRelease(() => {
+    if (key === undefined) {
+      getSystemMetrics ??= userLibrary().func("int __stdcall GetSystemMetrics(int)");
+      key = getSystemMetrics(23) ? 0x02 : 0x01; // SM_SWAPBUTTON: physical key for the logical primary button
+    }
+    return read(key);
+  }, onRelease, onError, options, 100);
+}
+
+module.exports = { watchPresses, chordDown, watchKeyRelease, watchPrimaryMouseRelease };

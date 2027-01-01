@@ -1,0 +1,4 @@
+[
+  {"type":"function","function":{"name":"search_chat_history","description":"Search this role's raw chat history for exact details, agreements, dates, or corrections missing from summaries. Results show what was said, not verified facts.","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Specific person, subject, or agreement to find."}},"required":["query"],"additionalProperties":false}}},
+  {"type":"function","function":{"name":"read_chat_history_excerpt","description":"Read raw chat by ref from search, limited to live sources for this role. Continue when nextOffset is set. offset counts Unicode code points.","parameters":{"type":"object","properties":{"ref":{"type":"string"},"offset":{"type":"integer","minimum":0}},"required":["ref"],"additionalProperties":false}}}
+]

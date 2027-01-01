@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' blob: mediastream:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title data-i18n="workspace.habits"></title>
+<link rel="stylesheet" href="./night-lamp.css">
+<link rel="stylesheet" href="./fonts.css">
+<link rel="preload" href="fonts/LXGWWenKai-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./page-tokens.css">
+<link rel="stylesheet" href="./page-components.css">
+<link rel="stylesheet" href="./ui-dropdown.css">
+<link rel="stylesheet" href="./habits.css">
+<link rel="stylesheet" href="./workspace-scrollbar.css">
+<link rel="stylesheet" href="./appearance.css">
+<link rel="stylesheet" href="./appearance-workspace.css">
+<script src="./appearance.js"></script>
+</head>
+<body class="window-page paper-page habits-page" data-settings-page="habits">
+<div class="page">
+<main class="sheet">
+<header class="hero">
+  <h1 class="title" data-i18n="workspace.habits"></h1>
+  <div class="settings-search habits-search">
+    <span class="habits-search-icon" aria-hidden="true"></span>
+    <input id="settings-search" class="habits-search-field" type="search" data-i18n-aria-label="settings.search" data-i18n-placeholder="settings.search_placeholder" autocomplete="off">
+    <ul id="settings-search-results" class="habits-search-popover" data-i18n-aria-label="settings.search_results" hidden></ul>
+  </div>
+</header>
+<div class="body">
+<div class="column">
+  <div class="page-notices">
+    <p id="pet-display-status" class="notice display-notice" role="status" hidden></p>
+    <p id="status" class="notice page-status" role="status" hidden></p>
+  </div>
+
+  <div class="habits-stack">
+  <section class="group habits-card" data-locate-group aria-labelledby="habits-behavior">
+    <div class="habits-card-head">
+      <span class="habits-card-icon habits-tone-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></span>
+      <h2 class="habits-card-title" id="habits-behavior" data-i18n="habits.section.behavior"></h2>
+    </div>
+    <div class="habits-card-body">
+      <div class="row">
+        <label class="field" data-locate-field for="petIdleActivity"><span class="label" data-i18n="settings.search_fields.idle_activity"></span><span class="resource-select"><select class="pet-dd-native" id="petIdleActivity" aria-describedby="petIdleActivityHint">
+          <option value="active" data-i18n="habits.idle.active"></option>
+          <option value="balanced" data-i18n="habits.idle.balanced" selected></option>
+          <option value="calm" data-i18n="habits.idle.calm"></option>
+        </select></span></label>
+        <p id="petIdleActivityHint" class="help" data-i18n="habits.idle.hint"></p>
+      </div>
+      <div class="row">
+        <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="settings.field.autonomy"></span><small class="help" data-i18n="habits.autonomy.help"></small></span><input id="autonomyEnabled" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+      </div>
+      <div class="row" id="dailyTarotRow" data-requires-tarot hidden>
+        <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="settings.field.daily_tarot"></span><small class="help" data-i18n="habits.tarot.help"></small></span><input id="dailyTarotEnabled" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+      </div>
+      <div id="behaviorModel" class="row" hidden>
+        <p id="behaviorModelHint" class="help habits-live-note"></p>
+        <div class="actions"><button id="configureModel" type="button" class="btn quiet"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group habits-card" data-locate-group aria-labelledby="habits-display">
+    <div class="habits-card-head">
+      <span class="habits-card-icon habits-tone-info" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+      <h2 class="habits-card-title" id="habits-display" data-i18n="habits.section.display"></h2>
+    </div>
+    <div class="habits-card-body">
+      <div class="row">
+        <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="menu.show"></span></span><input id="petDisplayEnabled" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+      </div>
+      <div class="row">
+        <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="settings.search_fields.wallpaper"></span></span><input id="wallpaperEnabled" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+        <div id="wallpaperOptions" class="habits-subpanel">
+          <label class="field" data-locate-field for="wallpaperDisplayId"><span class="label" data-i18n="settings.search_fields.wallpaper_display"></span><span class="resource-select"><select class="pet-dd-native" id="wallpaperDisplayId"></select></span></label>
+        </div>
+        <p id="wallpaperUnavailable" class="help" data-i18n="habits.wallpaper.unavailable" hidden></p>
+      </div>
+      <fieldset id="petOptions">
+        <div class="row">
+          <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="settings.search_fields.on_top"></span></span><input id="alwaysOnTop" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+        </div>
+        <div class="row">
+          <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="habits.hide_on_fullscreen"></span></span><input id="hideOnFullscreen" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+        </div>
+        <div class="row">
+          <label class="field" data-locate-field for="petScale"><span class="label"><span data-i18n="settings.search_fields.scale"></span><output id="petScaleValue" class="habits-scale-pill" for="petScale">100%</output></span><input id="petScale" class="habits-range" type="range" min="50" max="200" step="10" value="100"></label>
+          <p id="petScaleEffectiveHint" class="help" hidden></p>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="group habits-card" data-locate-group aria-labelledby="habits-permissions">
+    <div class="habits-card-head">
+      <span class="habits-card-icon habits-tone-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
+      <h2 class="habits-card-title" id="habits-permissions" data-i18n="habits.section.permissions"></h2>
+    </div>
+    <div class="habits-card-body">
+      <div class="row">
+        <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="settings.field.vision"></span></span><input id="visionEnabled" type="checkbox" role="switch"><i aria-hidden="true"></i></label>
+        <p id="screenModeHint" class="help habits-live-note"></p>
+        <p class="help" data-i18n="habits.vision.data_note"></p>
+        <p id="visionReadyHint" class="help habits-live-note"></p>
+        <div id="screenRulesChoice" class="permission-choice" hidden>
+          <h3 data-i18n="habits.screen_rules.title"></h3>
+          <p data-i18n="habits.screen_rules.old"></p>
+          <p data-i18n="habits.screen_rules.new"></p>
+          <div class="actions">
+            <button type="button" id="acceptScreenRules" class="btn primary" data-i18n="habits.screen_rules.accept"></button>
+            <button type="button" id="keepManualScreen" class="btn quiet" data-i18n="habits.screen_rules.keep_manual"></button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="configureVision" type="button" class="btn quiet" data-i18n="habits.vision.configure"></button>
+          <button id="companion-status-refresh" type="button" class="btn quiet" data-i18n="habits.companion.refresh"></button>
+        </div>
+        <p id="companion-effective" class="help habits-effective-card"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="group habits-card" data-locate-group aria-labelledby="habits-shortcuts">
+    <div class="habits-card-head">
+      <span class="habits-card-icon habits-tone-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/></svg></span>
+      <h2 class="habits-card-title" id="habits-shortcuts" data-i18n="habits.section.shortcuts"></h2>
+    </div>
+    <div class="habits-card-body">
+      <div class="row">
+        <label class="field" data-locate-field><span class="label" data-i18n="habits.hotkey.hide"></span><span class="hotkey-row"><input id="hideHotkey" class="hotkey" type="text" readonly data-i18n-placeholder="habits.hotkey.placeholder"><button type="button" id="clearHideHotkey" class="btn quiet" data-i18n="habits.hotkey.clear"></button></span></label>
+      </div>
+      <div class="row">
+        <label class="field" data-locate-field><span class="label" data-i18n="habits.hotkey.voice"></span><span class="hotkey-row"><input id="voiceHotkey" class="hotkey" type="text" readonly data-i18n-placeholder="habits.hotkey.placeholder"><button type="button" id="clearVoiceHotkey" class="btn quiet" data-i18n="habits.hotkey.clear"></button></span></label>
+        <p class="help" data-i18n="habits.hotkey.voice_draft"></p>
+      </div>
+      <p class="help habits-foot" data-i18n="habits.hotkey.rule"></p>
+    </div>
+  </section>
+  </div>
+</div>
+</div>
+</main>
+</div>
+
+<script src="error-report.js"></script>
+<script src="../lib/user-errors.js"></script>
+<script src="../lib/i18n.js"></script>
+<script src="../locales/zh.js"></script>
+<script src="./chrome.js"></script>
+<script src="./settings-shared.js"></script>
+<script src="./pet-display-notice.js"></script>
+<script src="../lib/hotkeys.js"></script>
+<script src="./ui-dropdown.js"></script>
+<script src="./model-entry.js"></script>
+<script src="./habits.js"></script>
+</body>
+</html>

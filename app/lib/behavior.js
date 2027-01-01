@@ -4,15 +4,14 @@
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
-    module.exports = factory();
+    module.exports = factory(require("./capability-catalog"));
   } else {
-    root.PetBehavior = factory();
+    root.PetBehavior = factory(root.PetCapabilityCatalog);
   }
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  const CLICK_IDS = ["meow", "wave", "happy"];
-  const AMBIENT_IDS = ["stretch", "happy", "meow", "wave"];
-  const REST_IDS = ["sleep"];
-  const MOVE_IDS = ["walk", "run"];
+})(typeof globalThis !== "undefined" ? globalThis : this, function (capabilities) {
+  const { CLICK_IDS, AMBIENT_IDS, REST_IDS } = capabilities;
+  const MOVE_IDS = capabilities.REFLEX_MOVE_IDS;
+  const catalogFromPack = capabilities.reflexCatalog;
 
   /** dsh-pet-ish: idle / turn / action / rest / move sum to 100 */
   const DEFAULT_WEIGHTS = {
@@ -22,32 +21,6 @@
     rest: 8,
     move: 20,
   };
-
-  function hasState(pack, id) {
-    return Boolean(pack?.states?.[id]?.frames?.length);
-  }
-
-  function pickList(ids, pack) {
-    return ids.filter((id) => hasState(pack, id));
-  }
-
-  function catalogFromPack(pack) {
-    const clicks = pickList(CLICK_IDS, pack);
-    const ambient = pickList(AMBIENT_IDS, pack);
-    const rest = pickList(REST_IDS, pack);
-    const moves = pickList(MOVE_IDS, pack);
-    if (!clicks.length && ambient.length) clicks.push(ambient[0]);
-    if (!clicks.length && hasState(pack, "idle")) clicks.push("idle");
-    return {
-      idle: hasState(pack, "idle") ? "idle" : null,
-      blink: hasState(pack, "blink") ? "blink" : null,
-      clicks,
-      ambient,
-      rest,
-      moves,
-      canSlide: true,
-    };
-  }
 
   function rollWeighted(weights, rand) {
     const r = (typeof rand === "function" ? rand() : Math.random()) * 100;
@@ -121,7 +94,7 @@
   }
 
   function pickClick(catalog, last, rand = Math.random) {
-    return avoidRepeat(catalog?.clicks || [], last, rand) || catalog?.idle || "idle";
+    return avoidRepeat(catalog?.clicks || [], last, rand);
   }
 
   /**

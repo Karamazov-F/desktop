@@ -1,31 +1,78 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: file: blob:; font-src 'self'; media-src 'self' blob: mediastream:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'" />
+
     <meta charset="UTF-8" />
-    <title>聊天记录</title>
+    <title data-i18n="chat.history.title"></title>
+    <link rel="preload" href="./fonts/LXGWWenKai-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
     <link rel="stylesheet" href="./fonts.css" />
     <link rel="stylesheet" href="./ui.css" />
-  </head>
-  <body class="page-chat">
+    <link rel="stylesheet" href="./companion-theme.css" />
+    <link rel="stylesheet" href="./reply-extras.css" />
+    <link rel="stylesheet" href="./expression-view.css" />
+    <link rel="stylesheet" href="./night-lamp.css" />
+    <link rel="stylesheet" href="./workspace-chat.css" />
+    <link rel="stylesheet" href="./workspace-scrollbar.css" />
+  <link rel="stylesheet" href="./appearance.css">
+<link rel="stylesheet" href="./appearance-workspace.css">
+<script src="./appearance.js"></script>
+</head>
+  <body class="window-page page-chat">
     <header class="titlebar">
-      <span class="titlebar-label">聊天记录</span>
+      <span class="titlebar-label" data-i18n="chat.history.title"></span>
       <div class="titlebar-controls">
-        <button type="button" class="win-btn" data-win="min" title="最小化" aria-label="最小化"></button>
-        <button type="button" class="win-btn win-close" data-win="close" title="关闭" aria-label="关闭"></button>
+        <button type="button" class="win-btn" data-win="min" data-i18n-title="workspace.minimize" data-i18n-aria-label="workspace.minimize"></button>
+        <button type="button" class="win-btn win-close" data-win="close" data-i18n-title="common.close" data-i18n-aria-label="common.close"></button>
       </div>
     </header>
     <div id="wrap">
-      <div id="who">对话</div>
-      <div id="hint" class="hint">本地规则随时可用。</div>
-      <div id="log" class="chat"></div>
-      <div id="bar">
-        <button id="mic" type="button" title="按住说话">按住说话</button>
-        <input id="input" type="text" placeholder="输入" maxlength="500" />
-        <button id="send" type="button">发送</button>
+      <header class="chat-head">
+        <div class="chat-peer">
+          <div id="who-badge" class="chat-peer-badge" aria-hidden="true"></div>
+          <div class="chat-peer-meta">
+            <h1 id="who" data-i18n="menu.compose"></h1>
+            <p id="who-status" class="chat-peer-status" hidden></p>
+          </div>
+        </div>
+        <p id="hint" class="hint"></p>
+      </header>
+      <p id="chat-empty" class="chat-empty" data-i18n="chat.history.empty"></p>
+      <div id="log" class="chat" role="log" data-i18n-aria-label="chat.history.aria"></div>
+      <button id="jump-latest" type="button" hidden data-i18n="chat.history.latest"></button>
+      <div id="model-entry" hidden>
+        <span id="model-reason" role="status"></span>
+        <button id="model-action" type="button"></button>
       </div>
+      <div id="bar" hidden>
+        <button id="mic" type="button" data-i18n-title="voice.hold.prompt" data-i18n-aria-label="voice.hold.prompt"><span aria-hidden="true"></span></button>
+        <textarea id="input" dir="auto" rows="1" data-i18n-placeholder="chat.input.placeholder" data-i18n-aria-label="chat.input.message"></textarea>
+        <div class="send-slot">
+          <button id="stop" type="button" data-i18n-title="chat.reply.stop" data-i18n-aria-label="chat.reply.stop" hidden><span aria-hidden="true"></span></button>
+          <button id="send" type="button" data-i18n-title="chat.input.send" data-i18n-aria-label="chat.input.send"><span aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="chat-bottom">
+        <div>
+          <div id="chat-state" role="status" aria-live="polite"></div>
+          <div id="help-directory-status" role="status" aria-live="polite"></div>
+        </div>
+        <button id="retry" type="button" hidden data-i18n="chat.reply.retry"></button>
+        <button id="diagnostics-toggle" type="button" hidden data-i18n="chat.diagnostics.open"></button>
+        <button id="open-help-directory" type="button" data-i18n="support.need_help"></button>
+      </div>
+      <details id="chat-diagnostics" hidden><summary data-i18n="chat.diagnostics.title"></summary><pre id="chat-diagnostics-body"></pre></details>
     </div>
+  <script src="error-report.js"></script>
+  <script src="../lib/capability-catalog.js"></script>
+    <script src="../lib/control-tags.js"></script>
+    <script src="../lib/i18n.js"></script><script src="../locales/zh.js"></script><script src="../lib/user-errors.js"></script>
     <script src="./chrome.js"></script>
     <script src="./hold-talk.js"></script>
-    <script src="./chat.js"></script>
+    <script src="./tarot-art-view.js"></script><script src="./reply-extras.js"></script>
+    <script src="../lib/expression-catalog.js"></script><script src="./expression-view.js"></script>
+    <script src="./model-entry.js"></script>
+    <script src="./chat-presentation.js"></script><script src="./chat.js"></script>
   </body>
 </html>

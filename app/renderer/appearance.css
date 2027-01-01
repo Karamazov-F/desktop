@@ -1,0 +1,121 @@
+/* The four sample bars and the live surfaces use the same tokens.
+   Keep the original sheets for each product's default light appearance. */
+[data-card="orange"] { --hue: #A64315; --glow: #FFAC75; --partner: #639384; --base: #EFECE6; }
+[data-card="berry"]  { --hue: #894579; --glow: #F1ABDB; --partner: #8274BC; --base: #EAE6F1; }
+[data-card="mint"]   { --hue: #126850; --glow: #73DBB4; --partner: #C19A58; --base: #E4EFEA; }
+[data-card="blue"]   { --hue: #215E9F; --glow: #8CC4FF; --partner: #699EAE; --base: #E5EDF6; }
+:root[data-card], .appearance-cards button[data-card] {
+  --sample-accent: var(--hue); --sample-extra: var(--partner);
+  --sample-base: var(--base); --sample-panel: #FFF;
+}
+:root[data-tone="dark"], :root[data-tone="dark"] .appearance-cards button[data-card] {
+  --sample-accent: var(--glow); --sample-extra: color-mix(in srgb, var(--partner) 75%, white);
+  --sample-base: #191B20; --sample-panel: #2C3038;
+}
+:root[data-painted] {
+  --mochi-berry: var(--sample-accent);
+  --mochi-deep: color-mix(in srgb, var(--mochi-berry) 80%, var(--mochi-ink));
+  --mochi-pressed: color-mix(in srgb, var(--mochi-berry) 64%, var(--mochi-ink));
+  --mochi-shell: var(--sample-base); --mochi-card: var(--sample-panel);
+  --mochi-paper: color-mix(in srgb, var(--mochi-shell) 35%, white);
+  --mochi-line: #DCE0E4; --mochi-edge: #C6CBD1; --mochi-field: #747B85;
+  --mochi-ink: #242429; --mochi-muted: #484953; --mochi-subtle: #585A64;
+  --mochi-hover: color-mix(in srgb, var(--mochi-berry) 9%, var(--mochi-card));
+  --mochi-selected: color-mix(in srgb, var(--mochi-berry) 15%, var(--mochi-card));
+  --mochi-light: color-mix(in srgb, var(--mochi-berry) 6%, var(--mochi-card));
+  --mochi-off: #F1F2F5; --mochi-track: #747781;
+  --mochi-track-fill: #E6E5E9; --mochi-track-hover: #D7D6DD;
+  --mochi-ok: #286548; --mochi-ok-soft: #E3F3EB;
+  --mochi-info: #35597C; --mochi-info-soft: #E8F0FC;
+  --mochi-danger: #A1293F; --mochi-danger-soft: #FDECF0;
+  --mochi-warning: #855017; --mochi-warning-soft: #FFF2D9;
+  --c-bg: var(--mochi-paper); --c-nav: var(--mochi-shell); --c-surface: var(--mochi-card);
+  --c-raised: var(--mochi-off); --c-border: var(--mochi-edge); --c-line-strong: var(--mochi-field);
+  --c-hover: var(--mochi-hover); --c-press: var(--mochi-selected); --c-selected: var(--mochi-selected);
+  --c-fg: var(--mochi-ink); --c-fg-2: var(--mochi-muted); --c-fg-off: var(--mochi-subtle);
+  --c-accent: var(--mochi-berry); --c-accent-hover: var(--mochi-deep);
+  --c-on-accent: white; --c-accent-text: var(--mochi-deep); --c-focus: var(--mochi-berry);
+  --c-ok: var(--mochi-ok); --c-warn: var(--mochi-warning); --c-bad: var(--mochi-danger);
+  --c-info: var(--mochi-info); --c-rec: var(--mochi-danger); --c-rec-soft: var(--mochi-danger-soft);
+  --c-expr: var(--mochi-warning); --c-expr-text: var(--mochi-warning);
+  --c-r-green: var(--c-ok); --c-r-blue: var(--c-info); --c-r-purple: var(--c-accent-text); --c-r-orange: var(--c-warn);
+}
+:root[data-tone="dark"] {
+  color-scheme: dark;
+  --mochi-paper: #21242A; --mochi-off: #272B32;
+  --mochi-line: #3C414A; --mochi-edge: #505763; --mochi-field: #909AA8;
+  --mochi-ink: #F7F7F9; --mochi-muted: #DADDE4; --mochi-subtle: #C1C6D0;
+  --mochi-track: #8A929D; --mochi-track-fill: #343A44; --mochi-track-hover: #464E5A;
+  --mochi-ok: #8BDCAB; --mochi-ok-soft: #203C31;
+  --mochi-info: #A5CFF7; --mochi-info-soft: #253749;
+  --mochi-danger: #FFA4AD; --mochi-danger-soft: #482830;
+  --mochi-warning: #FFCC84; --mochi-warning-soft: #47361F;
+  --c-on-accent: #16181B; --c-scrim: rgb(0 0 0 / .55);
+}
+:root[data-tone="dark"] :is(.page-chat #model-action, .page-chat #mic.hot, .page-chat #send,
+  .page-chat #stop, .characters-page button.primary, .paper-page .btn.primary) { color: var(--c-on-accent); }
+:root[data-tone="dark"] .paper-page .switch input:checked + i::after { background: var(--c-on-accent); }
+
+/* Keep transparent hosts transparent. Only recolour the controls, never sprites. */
+:root[data-painted] {
+  --pm-surface: var(--c-surface); --pm-card: var(--c-raised);
+  --pm-ink: var(--c-fg); --pm-ink-2: var(--c-fg-2); --pm-ink-3: var(--c-fg-off);
+  --pm-ink-off: var(--c-fg-off); --pm-line: var(--mochi-line); --pm-edge: var(--c-border);
+  --pm-hover: var(--c-hover); --pm-accent: var(--c-accent); --pm-accent-ink: var(--c-accent-text);
+  --pm-ok: var(--c-ok); --pm-ok-soft: var(--mochi-ok-soft);
+  --pm-danger: var(--c-bad); --pm-danger-soft: var(--mochi-danger-soft);
+  --pm-primary: var(--c-accent); --pm-primary-hover: var(--c-accent-hover);
+}
+:root[data-painted] #menu-status { background: var(--pm-danger-soft); }
+:root[data-painted] .setup-action:not(:first-of-type) { background: var(--pm-card); }
+:root[data-painted] .setup-action:not(:first-of-type):hover { background: var(--pm-hover); }
+:root[data-painted] .setup-action:first-of-type { color: var(--c-on-accent); }
+:root[data-painted] .food-dock {
+  --fd-surface: var(--c-surface); --fd-surface-strong: var(--c-surface);
+  --fd-tile: var(--c-bg); --fd-tile-hover: var(--c-hover); --fd-off: var(--c-raised);
+  --fd-ink: var(--c-fg); --fd-ink-2: var(--c-fg-2); --fd-ink-3: var(--c-fg-off);
+  --fd-line: var(--c-border); --fd-line-soft: var(--mochi-line); --fd-accent: var(--c-accent);
+  --fd-accent-ink: var(--c-accent-text); --fd-accent-wash: var(--mochi-light);
+  --fd-badge-bg: var(--c-selected);
+}
+:root[data-painted] #food-dock:not([data-nest-return]) > .food-control:not([aria-expanded="true"]):not([aria-disabled="true"]),
+:root[data-painted] :is(.food-tooltip, .food-gain, #tip, .play-toast, #banner) {
+  background: var(--c-surface); border-color: var(--c-border); color: var(--c-fg);
+}
+:root[data-painted] #food-dock:not([data-nest-return]) > .food-control:not([aria-disabled="true"]):hover,
+:root[data-painted] .food-dock :is(.bag-tabs button, .bag-close, .garden-tools button):hover {
+  color: var(--c-accent-text); background: var(--c-hover); border-color: var(--c-accent);
+}
+:root[data-painted] :is(.bag-tabs, .food-control[aria-disabled="true"]) { background: var(--c-raised); }
+:root[data-painted] .food-dock .bag-tabs button[aria-selected="true"],
+:root[data-painted] .play-row button[aria-pressed="true"] {
+  color: var(--c-accent-text); background: var(--c-selected); box-shadow: inset 0 0 0 1px var(--c-accent);
+  border-color: var(--c-accent);
+}
+:root[data-painted] .garden-tools button { background: var(--c-bg); color: var(--c-fg); border-color: var(--c-line-strong); }
+:root[data-painted] .play-row small { color: var(--c-ok); }
+:root[data-painted] .food-slot:is([aria-disabled], :hover, :focus-visible) small,
+:root[data-painted] .food-slot small {
+  color: var(--c-fg); -webkit-text-stroke-color: var(--c-surface); text-shadow: 0 1px var(--c-surface);
+}
+:root[data-painted] #stage-echo, :root[data-painted] #dot {
+  background: var(--mochi-info-soft); color: var(--c-info); border-color: var(--c-info);
+}
+:root[data-painted] .privacy-card { background: var(--sheet); }
+:root[data-painted] :is(.privacy-header,.privacy-footer) { background: var(--paper); }
+:root[data-painted] .privacy-callout { background: var(--accent-wash); border-color: var(--accent-soft); }
+:root[data-painted] .privacy-cta { color: var(--c-on-accent); }
+
+:root[data-painted] .reply-extras .daily-card { background: var(--c-surface); border-color: var(--c-line-strong); }
+:root[data-painted] .reply-extras,
+:root[data-painted] .reply-extras :is(.daily-reading, .daily-card-name) { color: var(--c-fg); }
+:root[data-painted] .reply-extras :is(.reply-options-title, .reply-options-close, .daily-card-orientation) { color: var(--c-fg-2); }
+:root[data-painted] .reply-option { background: var(--mochi-ok-soft); color: var(--c-ok); border-color: var(--c-ok); }
+:root[data-painted] :is(.reply-option:hover:not(:disabled), .reply-option.selected, .reply-options-close:hover) {
+  background: var(--c-selected); color: var(--c-accent-text); border-color: var(--c-accent);
+}
+:root[data-painted] .reply-option .reply-option-arrow { color: currentColor; }
+:root[data-painted] :is(.reply-option, .reply-options-close):focus-visible { outline-color: var(--c-focus); }
+:root[data-painted] .food-dock .play-stop { background: var(--mochi-danger-soft); border-color: var(--c-bad); }
+:root[data-painted] .food-dock:not([data-backpack="mochi"]) .play-stop::before { background: var(--c-bad); }
+:root[data-painted] .food-dock .play-stop:hover { box-shadow: 0 0 0 2px var(--c-bad); }

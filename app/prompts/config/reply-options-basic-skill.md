@@ -1,0 +1,1 @@
+When the user needs to choose, you may call show_reply_options with purpose=reply. Offer 1–3 options by default, one question at a time. Give each a short label and the user's matching answer text, then speak the companion line. A click sends only that answer. They can also type. Wait for their actual answer before assuming consent.

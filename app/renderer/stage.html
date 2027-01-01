@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: file: blob:; font-src 'self'; connect-src 'self' file:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'" />
+    <meta charset="UTF-8" />
+    <title>Covekin</title>
+    <link rel="preload" href="./fonts/LXGWWenKai-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="./night-lamp.css">
+    <link rel="stylesheet" href="./fonts.css" />
+    <link rel="stylesheet" href="./stage.css" />
+    <link rel="stylesheet" href="./food-dock.css" />
+    <link rel="stylesheet" href="./play.css" />
+    <link rel="stylesheet" href="./speech-bubble.css" /><link rel="stylesheet" href="./stage-dialogue.css" /><link rel="stylesheet" href="./reply-extras.css" />
+    <link rel="stylesheet" href="./expression-view.css" />
+  <link rel="stylesheet" href="./appearance.css">
+<script src="./appearance.js"></script>
+</head>
+  <body>
+    <div id="stage-food" aria-hidden="true"></div>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <canvas id="stage-travel-smoke" width="0" height="0" aria-hidden="true" hidden></canvas>
+    <canvas id="stage-nest-pet" width="0" height="0" aria-hidden="true" hidden></canvas>
+    <div id="food-dock" class="food-dock" data-surface="pet" hidden></div>
+    <div id="stage-listen-dot" aria-hidden="true"></div>
+    <div id="stage-echo" hidden></div>
+    <section id="stage-dialogue" class="speech-bubble" hidden data-i18n-aria-label="chat.reply.aria"><div id="stage-dialogue-content" class="speech-content"><button class="speech-close" id="stage-dialogue-close" type="button" data-i18n-aria-label="chat.reply.dismiss">×</button><div id="stage-dialogue-wait" role="status" data-i18n-aria-label="chat.reply.thinking_aria"><i></i><i></i><i></i></div><div id="stage-dialogue-text" class="speech-text" aria-live="polite"></div><div id="stage-dialogue-extras" class="reply-extras" hidden></div><div id="stage-tool-confirmation" class="reply-extras" hidden></div></div></section>
+    <script src="error-report.js"></script>
+    <script src="../lib/i18n.js"></script><script src="../locales/zh.js"></script>
+    <script src="../lib/pet-geometry.js"></script>
+    <script src="../lib/pet-nest-geometry.js"></script>
+    <script src="../lib/animation-transitions.js"></script>
+    <script src="../lib/pet-life/clip-clock.js"></script>
+    <script src="../lib/locomotion.js"></script>
+    <script src="../lib/pet-life/motion.js"></script>
+    <script src="../lib/window-perch.js"></script>
+    <script src="../lib/pet-motion.js"></script>
+    <script src="../lib/pet-airborne.js"></script>
+    <script src="../lib/wallpaper-transition-smoke.js"></script>
+    <script src="../lib/food-rarity.js"></script>
+    <script src="../lib/bag-return.js"></script>
+    <script src="../lib/pet-life/food-pickup-fx.js"></script>
+    <script src="./food-dock.js"></script>
+    <script src="../lib/pet-life/particles.js"></script>
+    <script src="../lib/capability-catalog.js"></script>
+    <script src="../lib/pet-life/body.js"></script>
+    <script src="../lib/pointer.js"></script>
+    <script src="../lib/behavior.js"></script>
+    <script src="../lib/pet-life/petting.js"></script>
+    <script src="../lib/pet-life/interaction-reflex.js"></script>
+    <script src="../lib/pet-life/autonomous-move.js"></script>
+    <script src="./stage-life.js"></script>
+    <script src="../lib/expression-catalog.js"></script><script src="../lib/expression-pick.js"></script><script src="../lib/attached-anchor.js"></script><script src="../lib/expression-slot.js"></script><script src="./expression-view.js"></script>
+    <script src="./nest-gesture.js"></script>
+    <script src="../lib/play-motion.js"></script><script src="../lib/play-world.js"></script>
+    <script src="./play-art.js"></script><script src="./play-shelf.js"></script>
+    <script src="./garden-scene.js"></script><script src="./stage-play.js"></script>
+    <script src="./stage.js"></script>
+    <script src="../lib/control-tags.js"></script><script src="../lib/note-typewriter.js"></script>
+    <script src="./autonomy-display-lifecycle.js"></script><script src="./tarot-art-view.js"></script><script src="./reply-extras.js"></script><script src="./chat-presentation.js"></script><script src="../lib/speech-bubble.js"></script><script src="../lib/bubble-activity.js"></script><script src="../lib/stage-bubble-stack.js"></script><script src="./stage-dialogue.js"></script>
+    <script src="../lib/user-errors.js"></script><script src="./voice-present.js"></script><script src="./mic-session.js"></script><script src="./pcm-wav.js"></script><script src="./stage-voice.js"></script>
+  </body>
+</html>

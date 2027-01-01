@@ -1,14 +1,16 @@
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
+const { PRODUCT_NAME } = require("./brand");
+const { t } = require("./i18n");
 
 function ensureDesktopShortcut({
   electronPath,
   appDir,
   desktopDir,
-  name = "桌宠.lnk",
+  name = `${PRODUCT_NAME}.lnk`,
   args = ".",
-  description = "开源可换角桌宠",
+  description = t('settings.shortcut_description'),
   windowStyle = 7,
   force = false,
 }) {

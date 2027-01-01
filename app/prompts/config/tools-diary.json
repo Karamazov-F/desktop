@@ -1,0 +1,13 @@
+{
+  "getLocalTime": "Get the client's local date, time, and time zone.",
+  "searchDiary": "Search a few excerpts in this character's private diary only.",
+  "dateFrom": "YYYY-MM-DD",
+  "dateTo": "YYYY-MM-DD",
+  "readDiaryExcerpt": "Read within a diary search hit.",
+  "openDiary": "Open this character's read-only diary only on an explicit request to view it this turn.",
+  "getAutonomyTime": "Get the client's local date, time, and time zone.",
+  "permittedPetActions": "List allowed local animation actions.",
+  "searchAutonomyDiary": "Find a few excerpts from this role's diary to support a topic.",
+  "proposeTopic": "Propose a short topic in the reply language from the language context or return none. Don't invent news, weather, or the user's state of mind.",
+  "submitDiaryEntry": "Submit a diary candidate for client validation and writing. No animation or windows."
+}

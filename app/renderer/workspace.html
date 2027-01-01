@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><title data-i18n="app.name">Covekin</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="night-lamp.css"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="workspace-scrollbar.css"><link rel="stylesheet" href="./appearance.css">
+<link rel="stylesheet" href="./appearance-workspace.css">
+<script src="./appearance.js"></script>
+</head>
+<body class="workspace-shell">
+  <aside class="workspace-sidebar">
+    <nav data-i18n-aria-label="workspace.nav">
+      <button type="button" data-page="chat" data-i18n-title="workspace.chat"><img src="compose-icons/message-circle.svg" alt=""><span data-i18n="workspace.chat"></span></button>
+      <button type="button" data-page="characters" data-i18n-title="workspace.characters"><img src="compose-icons/user.svg" alt=""><span data-i18n="workspace.characters"></span></button>
+      <button type="button" data-page="memories" data-i18n-title="workspace.memories"><img src="compose-icons/bookmark.svg" alt=""><span data-i18n="workspace.memories"></span></button>
+      <button type="button" data-page="habits" data-i18n-title="workspace.habits"><img src="compose-icons/sliders-horizontal.svg" alt=""><span data-i18n="workspace.habits"></span></button>
+      <button type="button" data-page="models" data-i18n-title="workspace.models"><img src="compose-icons/link.svg" alt=""><span data-i18n="workspace.models"></span></button>
+      <button type="button" data-page="settings" data-i18n-title="workspace.settings"><img src="compose-icons/settings.svg" alt=""><span data-i18n="workspace.settings"></span></button>
+    </nav>
+    <div class="workspace-utilities">
+      <button type="button" id="workspace-model-link" data-i18n-title="workspace.open_models"><i class="status-dot"></i><span id="workspace-model" data-i18n="workspace.model_loading"></span></button>
+      <button type="button" id="workspace-autonomy" hidden><img src="compose-icons/play.svg" alt=""><span data-i18n="workspace.autonomy"></span></button>
+      <button type="button" id="workspace-fold" aria-pressed="false"><img src="compose-icons/chevron-left.svg" alt=""><span data-i18n="workspace.fold"></span></button>
+    </div>
+  </aside>
+  <header class="workspace-topbar">
+    <span class="workspace-wordmark" data-i18n="app.name">Covekin</span>
+    <div id="workspace-error" role="alert" hidden></div>
+    <div class="titlebar-controls">
+      <button class="win-btn" data-win="min" data-i18n-aria-label="workspace.minimize" data-i18n-title="workspace.minimize"></button>
+      <button class="win-btn win-close" data-win="close" data-i18n-aria-label="workspace.close" data-i18n-title="workspace.close"></button>
+    </div>
+  </header>
+  <script src="error-report.js"></script>
+  <script src="../lib/i18n.js"></script>
+  <script src="../locales/zh.js"></script>
+  <script src="../lib/user-errors.js"></script>
+  <script src="chrome.js"></script>
+  <script src="workspace.js"></script>
+</body></html>

@@ -1,0 +1,102 @@
+/* Shared desktop and wallpaper controls. */
+:where(.compose-dock, .compose-field) {
+  --surface: rgba(255, 253, 249, 0.96);
+  --hover: #eff2ef;
+  --line: rgba(40, 34, 28, 0.13);
+  --text: #1e2421;
+  --muted: #515c56;
+  --placeholder: #838f89;
+  --accent: #e56d34;
+  --accent-hover: #d35c24;
+  --on-accent: #ffffff;
+  --focus: #e56d34;
+  --recording: #df5347;
+  --rec-soft: rgba(223, 83, 71, 0.18);
+  font: 13.5px/20px "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+}
+.compose-dock { display: flex; gap: 8px; }
+.compose-field {
+  direction: ltr; /* Keep the mic, input and send buttons in their physical slots. */
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) repeat(3, 34px); gap: 4px;
+  align-items: center; box-sizing: border-box; min-height: 52px; padding: 6px;
+  border: 1px solid var(--line); border-radius: 18px; color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 3px 10px rgba(24, 20, 16, 0.08), 0 10px 26px rgba(24, 20, 16, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.72) inset;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.compose-field:focus-within {
+  border-color: rgba(229, 109, 52, 0.65);
+  box-shadow: 0 4px 12px rgba(24, 20, 16, 0.09), 0 10px 26px rgba(24, 20, 16, 0.16), 0 0 0 2px rgba(229, 109, 52, 0.22);
+}
+.compose-launch, .compose-action, .compose-send {
+  display: grid; place-items: center; padding: 0; margin: 0;
+  width: 34px; height: 34px; border: 0; border-radius: 11px;
+  color: var(--text); background: transparent; cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.compose-launch {
+  width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%;
+  color: var(--muted); background: var(--surface);
+  box-shadow: 0 3px 10px rgba(24, 20, 16, 0.08), 0 8px 20px rgba(24, 20, 16, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.75) inset;
+}
+.compose-action { color: var(--muted); }
+.compose-launch:hover { color: #b24815; border-color: var(--accent); background: #ffffff; }
+.compose-action:hover { color: var(--text); background: var(--hover); }
+#open-chat.compose-action:hover { color: #b24815; background: #fff1e8; }
+.compose-action.hot, .compose-action.listening { color: #ffffff; background: var(--recording); box-shadow: 0 0 0 4px var(--rec-soft); }
+.compose-send { position: relative; }
+.compose-send { background: var(--accent); color: var(--on-accent); }
+.compose-send:hover:not(:disabled) { background: var(--accent-hover); box-shadow: 0 3px 10px rgba(229, 109, 52, 0.26); }
+.compose-send:disabled { color: #9aa59f; background: #eff2ef; box-shadow: none; cursor: default; }
+.compose-launch:focus-visible, .compose-action:focus-visible, .compose-send:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px;
+}
+.compose-input {
+  display: block; box-sizing: border-box; width: 100%; min-width: 0;
+  min-height: 22px; max-height: 66px; field-sizing: content; padding: 0 4px; margin: 0;
+  overflow-y: auto; overflow-wrap: anywhere; resize: none;
+  border: 0; outline: 0; color: var(--text); background: transparent;
+  font: inherit; line-height: 22px; user-select: text; scrollbar-width: thin;
+}
+.compose-input::placeholder { color: var(--placeholder); }
+html[dir="rtl"] .compose-input:placeholder-shown { direction: rtl; text-align: start; }
+.compose-icon { width: 18px; height: 18px; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+.icon-message-circle { --icon: url("./compose-icons/message-circle.svg"); }
+.icon-mic { --icon: url("./compose-icons/mic.svg"); }
+.icon-external-link { --icon: url("./compose-icons/external-link.svg"); }
+.icon-send { --icon: url("./compose-icons/send.svg"); }
+/* The desktop host clips the launcher to its 48 px circle. */
+.compose-launch[data-needs-model] { position: relative; }
+.compose-launch[data-needs-model]::before, .compose-launch[data-needs-model]::after {
+  content: ""; position: absolute; bottom: 4px; right: 4px; width: 16px; height: 16px;
+  pointer-events: none;
+}
+.compose-launch[data-needs-model]::before { border-radius: 50%; background: #b24815; }
+.compose-launch[data-needs-model]::after { background: #fff; mask: url("./compose-icons/unplug.svg") center / 12px no-repeat; }
+.compose-field [hidden] { display: none; }
+.compose-field:has(.compose-model-entry:not([hidden])) { grid-template-columns: minmax(0, 1fr) repeat(2, 34px); }
+.compose-model-entry {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding-left: 6px; min-width: 0; font-size: 13px; line-height: 18px;
+}
+.compose-model-entry > * { min-width: 0; max-height: 76px; overflow: auto; overflow-wrap: anywhere; scrollbar-width: thin; }
+.compose-model-entry button {
+  flex: none; max-width: 48%; box-sizing: border-box; padding: 7px 10px; border: 0; border-radius: 10px;
+  font: inherit; cursor: pointer; color: #a23d0e; background: #fff0e6;
+}
+.compose-model-entry button:hover { background: #ffe3d0; }
+.compose-model-entry button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .compose-field, .compose-launch, .compose-action, .compose-send { transition: none; }
+}
+
+:root[data-painted] :is(.compose-dock, .compose-field, body:has(#compose-breath)) {
+  --surface: var(--c-surface); --hover: var(--c-hover); --line: var(--c-border);
+  --text: var(--c-fg); --muted: var(--c-fg-2); --placeholder: var(--c-fg-off);
+  --accent: var(--c-accent); --accent-hover: var(--c-accent-hover); --on-accent: var(--c-on-accent);
+  --focus: var(--c-focus); --recording: var(--c-rec); --rec-soft: var(--c-rec-soft);
+}
+:root[data-painted] .compose-action:is(.hot,.listening) { color: var(--c-on-accent); }
+:root[data-painted] #tail path { stroke: var(--c-border); }
+:root[data-painted] .compose-model-entry button { color: var(--c-accent-text); background: var(--c-selected); }
+:root[data-painted] .compose-model-entry button:hover { background: var(--c-hover); }

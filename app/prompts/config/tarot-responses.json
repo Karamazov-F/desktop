@@ -1,0 +1,11 @@
+{
+  "formatMismatch": "Reading format doesn't match the spread. Retry with the same cards.",
+  "cardMismatch": "Card or orientation mismatch. Retry with the same cards.",
+  "bodyIncomplete": "Incomplete reading. Retry with the same cards.",
+  "modelDisabled": "Local replies are active. Enable the model in Settings and retry with the same cards.",
+  "unreadableKey": "Cannot read the DeepSeek Key. Reenter it in Settings and retry.",
+  "missingKey": "No usable DeepSeek Key. Enter it in Settings and retry with the same cards.",
+  "invalidTool": "The reading service returned an invalid tool request. Retry with the same cards.",
+  "unreadableFormat": "Unreadable reading format. Retry with the same cards.",
+  "retrySuffix": ". The spread is unchanged. Retry with the same cards."
+}

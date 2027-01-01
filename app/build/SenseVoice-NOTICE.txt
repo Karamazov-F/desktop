@@ -1,0 +1,13 @@
+Speech recognition model credits
+
+This product uses a converted sensevoice_small_yue model from WSYue-ASR
+by ASLP-lab (Apache License 2.0, see sensevoice-LICENSE).
+https://huggingface.co/ASLP-lab/WSYue-ASR
+
+It is fine-tuned from SenseVoiceSmall by Alibaba Group (FunAudioLLM / iic).
+FunASR Model Open Source License Agreement v1.1, see funasr-MODEL_LICENSE.
+https://www.modelscope.cn/models/iic/SenseVoiceSmall
+https://github.com/FunAudioLLM/SenseVoice
+
+These notices apply to the speech models. The application code's MIT license
+does not grant rights to the character artwork, scripts or other role assets.

@@ -1,0 +1,103 @@
+/* Paper listboxes and native select pickers share the same surface and option rules. */
+:is(.pet-dd, .pet-dd-edit, .pet-dd-native) {
+  --dd-sheet: #FFFFFF; --dd-ink: #1F1D1A; --dd-ink-2: #57514B; --dd-ink-3: #6E675F;
+  --dd-line: rgba(40, 34, 28, .08); --dd-line-2: rgba(40, 34, 28, .14);
+  --dd-field: #FFFFFF; --dd-field-edge: rgba(40, 34, 28, .24);
+  --dd-hover: rgba(40, 34, 28, .048); --dd-accent: #D96832; --dd-accent-soft: rgba(217, 104, 50, .14);
+  --dd-accent-wash: rgba(217, 104, 50, .08);
+  --dd-pop: 0 12px 32px rgba(40, 34, 28, .12), 0 2px 6px rgba(40, 34, 28, .06), 0 0 0 1px rgba(40, 34, 28, .07);
+  --dd-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --dd-option-font: 400 13.5px/1.6 var(--dd-font);
+  --dd-gap: 6px; --dd-list-limit: 240px; --dd-icon-size: 16px;
+}
+.pet-dd {
+  width: 280px; max-width: 100%;
+  font-family: var(--dd-font);
+}
+:is(.pet-dd, .pet-dd-edit) i { display: inline-flex; flex: none; width: var(--dd-icon-size); height: var(--dd-icon-size); }
+:is(.pet-dd, .pet-dd-edit) i svg { width: 100%; height: 100%; }
+.pet-dd .pet-dd-btn {
+  display: flex; align-items: center; width: 100%; height: 36px; min-height: 36px; margin: 0; padding: 0 12px;
+  border: 1px solid var(--dd-line-2); border-radius: 10px;
+  background: var(--dd-field); color: var(--dd-ink); font-size: 14px; line-height: 1.6; font-family: inherit; text-align: left; cursor: default;
+  box-shadow: 0 1px 2px rgba(40, 34, 28, .025);
+  transition: border-color .12s ease, background .12s ease, box-shadow .12s ease;
+}
+.pet-dd .pet-dd-btn span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pet-dd .pet-dd-btn i { color: var(--dd-ink-2); margin-inline-start: 8px; }
+.pet-dd .pet-dd-btn[lang] span, .pet-dd-list li[lang] span { unicode-bidi: plaintext; text-align: start; }
+.pet-dd .pet-dd-btn:hover:not(:disabled) { border-color: var(--dd-field-edge); background: #FAF8F4; }
+.pet-dd .pet-dd-btn.open { background: var(--dd-sheet); border-color: var(--dd-accent); outline: none; box-shadow: 0 0 0 3px var(--dd-accent-soft); }
+.pet-dd .pet-dd-btn:focus { outline: none; }
+.pet-dd .pet-dd-btn:focus-visible { background: var(--dd-sheet); outline: 2px solid var(--dd-accent); outline-offset: 2px; box-shadow: none; }
+.pet-dd .pet-dd-btn:disabled { color: var(--dd-ink-3); background: #F2EFE9; border-color: var(--dd-line); box-shadow: none; }
+.pet-dd .pet-dd-btn:disabled i { color: var(--dd-ink-3); }
+
+/* The picker lives in the select's own shadow tree, out of reach of workspace-scrollbar.css. */
+.pet-dd-native::picker(select) { scrollbar-width: thin; scrollbar-color: rgba(124, 116, 106, .32) transparent; }
+.pet-dd-list { list-style: none; }
+.pet-dd-list, .pet-dd-native::picker(select) {
+  box-sizing: border-box; padding: 6px; border: 0; border-radius: 12px; overflow: auto;
+  background: var(--dd-sheet); color: var(--dd-ink); box-shadow: var(--dd-pop);
+  font: var(--dd-option-font);
+}
+.pet-dd-list:focus { outline: none; }
+.pet-dd-list li, .pet-dd-native option {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 34px;
+  min-width: 0; padding: 0 10px 0 8px; border-radius: 8px; font: var(--dd-option-font);
+  white-space: nowrap; overflow: hidden; cursor: default; transition: background .1s ease;
+}
+.pet-dd-list li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pet-dd-list li i, .pet-dd-native option::checkmark { color: var(--dd-accent); }
+.pet-dd-list li i { visibility: hidden; }
+.pet-dd-native option::checkmark {
+  content: ""; flex: none; width: var(--dd-icon-size); height: var(--dd-icon-size);
+  background: currentColor; mask: url("compose-icons/check.svg") center/contain no-repeat;
+}
+.pet-dd-list li[aria-selected="true"], .pet-dd-native option:checked { background: var(--dd-accent-wash); font-weight: 500; }
+.pet-dd-list li[aria-selected="true"] i { visibility: visible; }
+.pet-dd-list li:hover, .pet-dd-native option:enabled:hover { background: var(--dd-hover); }
+/* Keyboard position: outlined so it reads apart from where the mouse happens to rest. */
+.pet-dd-list.keyboard li.active, .pet-dd-native option:focus-visible {
+  background: var(--dd-hover); outline: 2px solid var(--dd-accent); outline-offset: -2px;
+}
+
+.pet-dd-native, .pet-dd-native::picker(select) { appearance: base-select; }
+.pet-dd-native { align-items: center; }
+.pet-dd-native::picker-icon {
+  content: ""; flex: none; width: var(--dd-icon-size); height: var(--dd-icon-size);
+  background: currentColor; opacity: .8; mask: url("compose-icons/chevron-down.svg") center/contain no-repeat;
+}
+
+/* Native pickers anchor to their select. Custom lists use their button or input as the popover source. */
+.pet-dd-native::picker(select), .pet-dd-list[popover] {
+  position: fixed; inset: auto; position-area: block-end span-inline-end;
+  align-self: start; justify-self: start;
+  width: anchor-size(width); min-width: 0; min-height: 0;
+  margin: var(--dd-gap) 0 0; max-height: var(--dd-list-limit);
+  position-try-order: normal;
+  position-try-fallbacks: --pet-dd-above, --pet-dd-below-scroll;
+  position-visibility: anchors-visible;
+}
+@position-try --pet-dd-above {
+  position-area: block-start span-inline-end; align-self: end;
+  margin: 0 0 var(--dd-gap); max-height: min(var(--dd-list-limit), 100%);
+}
+@position-try --pet-dd-below-scroll {
+  max-height: min(var(--dd-list-limit), 100%);
+}
+
+.pet-dd-edit { position: relative; max-width: var(--field-width, 100%); direction: ltr; }
+.paper-page .pet-dd-edit .text-field { padding-inline-end: 36px; }
+.paper-page .pet-dd-edit .pet-dd-arrow {
+  position: absolute; inset: 1px 1px 1px auto; width: 36px;
+  display: grid; place-items: center; border: 0; background: transparent; color: var(--dd-ink-2);
+}
+.pet-dd-edit:has(input:disabled) .pet-dd-arrow { visibility: hidden; }
+.pet-dd-arrow:focus-visible { outline: 2px solid var(--dd-accent); outline-offset: -2px; }
+
+@media (forced-colors: active) {
+  .pet-dd-list, .pet-dd-native::picker(select) { outline: 1px solid CanvasText; }
+  .pet-dd-list li:hover, .pet-dd-native option:enabled:hover { outline: 1px solid Highlight; outline-offset: -1px; }
+  .pet-dd-native::picker-icon { forced-color-adjust: none; background: ButtonText; }
+}

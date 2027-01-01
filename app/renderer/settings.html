@@ -1,115 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <title>设置</title>
-    <link rel="stylesheet" href="./fonts.css" />
-    <link rel="stylesheet" href="./ui.css" />
-  </head>
-  <body>
-    <header class="titlebar">
-      <span class="titlebar-label">设置</span>
-      <div class="titlebar-controls">
-        <button type="button" class="win-btn" data-win="min" title="最小化" aria-label="最小化"></button>
-        <button type="button" class="win-btn win-close" data-win="close" title="关闭" aria-label="关闭"></button>
-      </div>
-    </header>
-    <main>
-      <h1>设置</h1>
-      <p class="hint">Key 只存在本机。文本模型不能看图；截屏走图像输入，且需手动打开。</p>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' blob: mediastream:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title data-i18n="workspace.settings"></title>
+<link rel="stylesheet" href="./night-lamp.css">
+<link rel="stylesheet" href="./fonts.css">
+<link rel="preload" href="fonts/LXGWWenKai-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./page-tokens.css">
+<link rel="stylesheet" href="./page-components.css">
+<link rel="stylesheet" href="./page-dialog.css">
+<link rel="stylesheet" href="./ui-dropdown.css">
+<link rel="stylesheet" href="./settings.css">
+<link rel="stylesheet" href="./workspace-scrollbar.css">
+<link rel="stylesheet" href="./appearance.css">
+<link rel="stylesheet" href="./appearance-workspace.css">
+<script src="./appearance.js"></script>
+</head>
+<body class="window-page paper-page settings-page" data-settings-page="settings">
+<div class="page">
+<main class="sheet">
+<header class="hero">
+  <h1 class="title" data-i18n="workspace.settings"></h1>
+  <div class="settings-search settings-search-pill">
+    <input id="settings-search" class="settings-search-input" type="search" data-i18n-aria-label="settings.search" data-i18n-placeholder="settings.search_placeholder" autocomplete="off">
+    <ul id="settings-search-results" class="settings-search-pop" data-i18n-aria-label="settings.search_results" hidden></ul>
+  </div>
+</header>
+<div class="body">
+<div class="column">
+  <div class="page-notices">
+    <p id="pet-display-status" class="notice display-notice" role="status" hidden></p>
+    <p id="status" class="notice page-status" role="status" hidden></p>
+  </div>
 
-      <section>
-        <h2>对话</h2>
-        <label class="toggle">
-          <input id="deepseekEnabled" type="checkbox" />
-          <i></i>
-          <span>DeepSeek 对话</span>
-        </label>
-        <label class="field">
-          API Key
-          <input id="deepseekApiKey" type="password" placeholder="sk-…" autocomplete="off" />
-        </label>
-        <p id="keyHint" class="hint"></p>
-        <label class="field">
-          接口
-          <input id="deepseekBaseUrl" type="text" />
-        </label>
-        <div class="field-row">
-          <label class="field">
-            文本模型
-            <input id="deepseekModel" type="text" />
-          </label>
-          <label class="field">
-            视觉模型
-            <input id="visionModel" type="text" />
-          </label>
+  <div id="settings-overview">
+  <section class="group settings-card" data-locate-group aria-labelledby="general-title">
+    <div class="settings-card-head">
+      <span class="settings-card-icon settings-tone-accent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></span>
+      <h2 class="group-title settings-card-title" id="general-title" data-i18n="settings.group.general"></h2>
+    </div>
+    <div class="settings-card-body">
+      <div class="row language-field">
+        <span id="language-label" class="label language-label" data-i18n="settings.language.label"></span>
+        <div id="language-line" class="language-line"><span id="language-state" class="language-state" role="status" aria-live="polite"></span></div>
+        <p id="language-error" class="help language-error" role="alert" hidden></p>
+        <p class="help language-help" data-i18n="settings.language.help"></p>
+        <p id="language-following" class="help language-help pending" data-i18n="settings.language.following_note"></p>
+      </div>
+      <section class="appearance" aria-labelledby="appearance-title" data-locate-field>
+        <div class="appearance-heading">
+          <h3 id="appearance-title" tabindex="-1" data-i18n="settings.appearance.title"></h3>
+          <button type="button" id="appearance-reset" data-i18n="settings.appearance.reset"></button>
         </div>
+        <div class="appearance-modes" role="group" aria-labelledby="appearance-title">
+          <button type="button" id="appearance-light" data-mode="light" aria-pressed="false" data-i18n="settings.appearance.light"></button>
+          <button type="button" id="appearance-dark" data-mode="dark" aria-pressed="false" data-i18n="settings.appearance.dark"></button>
+          <button type="button" id="appearance-system" data-mode="system" aria-pressed="false" data-i18n="settings.appearance.system"></button>
+        </div>
+        <div class="appearance-cards" role="group" aria-labelledby="appearance-title">
+          <button type="button" id="appearance-orange" data-card="orange" aria-pressed="false">
+            <span data-i18n="settings.appearance.orange"></span><i aria-hidden="true"></i>
+          </button>
+          <button type="button" id="appearance-berry" data-card="berry" aria-pressed="false">
+            <span data-i18n="settings.appearance.berry"></span><i aria-hidden="true"></i>
+          </button>
+          <button type="button" id="appearance-mint" data-card="mint" aria-pressed="false">
+            <span data-i18n="settings.appearance.mint"></span><i aria-hidden="true"></i>
+          </button>
+          <button type="button" id="appearance-blue" data-card="blue" aria-pressed="false">
+            <span data-i18n="settings.appearance.blue"></span><i aria-hidden="true"></i>
+          </button>
+        </div>
+        <p id="appearance-error" class="help" role="alert" hidden data-i18n="settings.appearance.error"></p>
       </section>
-
-      <section>
-        <h2>窗口</h2>
-        <label class="toggle">
-          <input id="alwaysOnTop" type="checkbox" />
-          <i></i>
-          <span>始终置顶</span>
-        </label>
-        <label class="toggle">
-          <input id="lifeStream" type="checkbox" />
-          <i></i>
-          <span>自己过日子（暂时关闭：不自动切动作）</span>
-        </label>
-        <p class="hint">自动切动作先关掉，只循环待机；托盘/单击仍可手动播。左右走用同一套行走帧做水平翻转。</p>
-        <label class="toggle">
-          <input id="hideOnFullscreen" type="checkbox" />
-          <i></i>
-          <span>全屏时隐藏</span>
-        </label>
-      </section>
-
-      <section>
-        <h2>快捷键</h2>
-        <label class="field">
-          隐藏 / 显示
-          <div class="hotkey-row">
-            <input id="hideHotkey" class="hotkey" type="text" readonly placeholder="点击后按下组合键" />
-            <button type="button" id="clearHideHotkey">清除</button>
-          </div>
-        </label>
-        <label class="field">
-          开始 / 结束语音
-          <div class="hotkey-row">
-            <input id="voiceHotkey" class="hotkey" type="text" readonly placeholder="点击后按下组合键" />
-            <button type="button" id="clearVoiceHotkey">清除</button>
-          </div>
-        </label>
-        <p class="hint">全局生效。至少双键，如 Shift+~。两项不能相同。</p>
-      </section>
-
-      <section>
-        <h2>记忆</h2>
-        <label class="toggle">
-          <input id="memoryEnabled" type="checkbox" />
-          <i></i>
-          <span>长期记忆</span>
-        </label>
-        <label class="toggle">
-          <input id="visionEnabled" type="checkbox" />
-          <i></i>
-          <span>截屏感知</span>
-        </label>
-      </section>
-
-      <div class="actions">
-        <button type="button" class="primary" id="save">保存</button>
-        <button type="button" id="clearMem">清空记忆</button>
-        <button type="button" id="importDpet">导入 .dpet</button>
-        <button type="button" id="importFolder">导入文件夹</button>
-        <button type="button" id="deps">环境依赖</button>
+      <div class="row" id="login-startup-row" hidden>
+        <label class="switch" data-locate-field><span class="text"><span class="name" data-i18n="settings.login_startup.label"></span></span><input id="loginStartupEnabled" type="checkbox" role="switch" disabled><i aria-hidden="true"></i></label>
       </div>
-      <p id="status" class="status"></p>
-    </main>
-    <script src="../lib/hotkeys.js"></script>
-    <script src="./chrome.js"></script>
-    <script src="./settings.js"></script>
-  </body>
+    </div>
+  </section>
+
+  <section class="group settings-card" data-locate-group aria-labelledby="updates-title">
+    <div class="settings-card-head">
+      <span class="settings-card-icon settings-tone-info" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg></span>
+      <h2 class="group-title settings-card-title" id="updates-title" data-i18n="settings.about_updates"></h2>
+    </div>
+    <div id="updates-panel" class="updates-panel settings-card-body">
+      <div class="row">
+        <div class="updates-version-row">
+          <p id="updates-current" class="current updates-version" data-i18n="settings.update.reading"></p>
+          <p id="updates-latest" class="help updates-badge updates-badge--latest" hidden></p>
+          <p id="updates-target" class="help updates-badge updates-badge--target" hidden></p>
+        </div>
+        <p id="updates-support" class="help" hidden></p>
+        <p id="updates-size" class="help" hidden></p>
+        <p id="updates-release-notes" class="updates-notes" hidden></p>
+        <div class="actions">
+          <button type="button" id="updates-check" class="btn" hidden data-i18n="settings.update.check"></button>
+          <button type="button" id="updates-open-release" class="btn primary" hidden></button>
+          <button type="button" id="updates-download" class="btn primary" hidden data-i18n="settings.update.download"></button>
+          <button type="button" id="updates-install" class="btn primary" hidden data-i18n="settings.update.install"></button>
+          <button type="button" id="updates-cancel" class="btn" hidden data-i18n="updates.portable.cancel"></button>
+          <button type="button" id="updates-later" class="btn quiet" hidden data-i18n="updates.portable.later"></button>
+          <button type="button" id="updates-ignore" class="btn quiet" hidden data-i18n="updates.portable.ignore"></button>
+          <button type="button" id="updates-rollback" class="btn" hidden></button>
+        </div>
+        <label id="updates-auto-row" class="switch" hidden><span class="text"><span class="name" data-i18n="updates.portable.auto_download"></span></span><input id="updates-auto-download" type="checkbox" role="switch" disabled><i aria-hidden="true"></i></label>
+        <p id="updates-message" class="status updates-message" role="status" aria-live="polite"></p>
+        <div id="updates-progress-wrap" class="progress" hidden>
+          <progress id="updates-progress" max="100" data-i18n-aria-label="settings.update.progress_aria"></progress>
+          <p id="updates-progress-text" class="help"></p>
+        </div>
+      </div>
+      <div class="row updates-footer-row">
+        <p class="help first" data-i18n="support.ai_disclosure"></p>
+        <div class="actions"><button id="updates-history-open" type="button" class="btn quiet" data-i18n="settings.update.history"></button><button id="openPrivacy" type="button" class="text-action" data-i18n="settings.data.privacy"></button><button id="open-help-directory" type="button" class="text-action" data-i18n="support.need_help"></button></div>
+        <p id="help-directory-status" class="status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="group settings-card" data-locate-group aria-labelledby="diagnostic-title">
+    <div class="settings-card-head">
+      <span class="settings-card-icon settings-tone-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg></span>
+      <h2 class="group-title settings-card-title" id="diagnostic-title" data-i18n="settings.diagnostic.title"></h2>
+    </div>
+    <div class="settings-card-body">
+      <div class="row">
+        <p class="help first" data-i18n="settings.diagnostic.privacy"></p>
+        <div class="actions"><button id="exportDiagnostic" type="button" class="btn" data-i18n="diagnostics.export.title"></button><button id="openDiagnosticFolder" type="button" class="btn quiet" hidden data-i18n="settings.diagnostic.open_folder"></button></div>
+        <p id="diagnostic-status" class="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="group settings-card settings-card--danger" data-locate-group aria-labelledby="danger-title">
+    <div class="settings-card-head settings-card-head--danger">
+      <span class="settings-card-icon settings-tone-danger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+      <h2 class="group-title settings-card-title settings-card-title--danger" id="danger-title" data-i18n="settings.data.danger"></h2>
+    </div>
+    <div class="settings-card-body">
+      <div class="row">
+        <p id="currentDataRole" class="help first" data-i18n="settings.data.confirm_role"></p>
+        <p class="help" data-i18n="settings.data.clear_scope_basic" data-i18n-with-tarot="settings.data.clear_scope" data-i18n-without-tarot="settings.data.clear_scope_basic"></p>
+        <div class="actions"><button id="clearMem" type="button" class="btn danger" data-i18n="settings.data.clear_open"></button></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div id="updates-history" class="subpage" hidden>
+    <div class="subpage-head updates-subpage-head">
+      <button id="updates-history-back" type="button" class="text-action back" data-i18n="settings.back"></button>
+      <h2 id="updates-history-title" class="subpage-title" tabindex="-1" data-i18n="settings.update.history"></h2>
+    </div>
+    <div class="updates-history-stack">
+      <div id="updates-history-card" class="settings-card updates-history-card">
+        <div class="settings-card-body">
+          <div class="row">
+            <p class="help first" data-i18n="settings.update.history_hint"></p>
+            <div class="actions"><button type="button" id="updates-refresh-versions" class="btn quiet" data-i18n="settings.update.refresh_versions"></button></div>
+            <p id="updates-versions-message" class="status" role="status"></p>
+          </div>
+          <div class="row">
+            <label class="field" data-locate-field for="updates-versions"><span class="label" data-i18n="settings.update.release"></span>
+              <span class="resource-select"><select class="pet-dd-native" id="updates-versions" disabled></select></span>
+            </label>
+            <div id="updates-timeline" class="updates-timeline" hidden></div>
+            <div id="updates-detail-card" class="updates-detail-card">
+              <div class="updates-detail-meta">
+                <p id="updates-date" class="help updates-date-pill"></p>
+                <p id="updates-compatibility" class="help updates-compat"></p>
+              </div>
+              <p id="updates-notes" class="updates-notes"></p>
+              <div class="actions"><button type="button" id="updates-switch" class="btn" disabled data-i18n="settings.update.switch_release"></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="settings-card updates-maintenance-card">
+        <div class="settings-card-body">
+          <div class="row updates-maintenance">
+            <p id="updates-ignored" class="help first"></p>
+            <div id="updates-reset-row" class="actions"><button type="button" id="updates-reset-ignored" class="btn quiet" disabled data-i18n="settings.update.restore_reminder"></button></div>
+            <p id="updates-backup-count" class="help spaced"></p>
+            <div class="actions">
+              <button type="button" id="updates-open-backups" class="btn quiet" data-i18n="settings.update.open_backups"></button>
+              <button type="button" id="updates-delete-backups" class="btn quiet" disabled data-i18n="settings.update.delete_backups"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</main>
+</div>
+
+<div id="forget-modal" class="modal-back" role="dialog" aria-modal="true" aria-labelledby="forget-title" hidden>
+  <form id="forget-card" class="modal-card">
+    <div class="forget-head">
+      <span class="forget-icon" aria-hidden="true"></span>
+      <h2 id="forget-title" class="modal-title" data-i18n="settings.data.clear_title"></h2>
+    </div>
+    <p id="forget-pack" class="current forget-role-pill"></p>
+    <p class="help" data-i18n="settings.data.clear_instruction_basic" data-i18n-with-tarot="settings.data.clear_instruction" data-i18n-without-tarot="settings.data.clear_instruction_basic"></p>
+    <input id="forget-phrase" class="text-field" type="text" autocomplete="off" spellcheck="false" placeholder="goodbye" />
+    <p id="forget-status" class="status error" role="alert"></p>
+    <div class="modal-actions">
+      <button type="button" id="forget-cancel" class="btn quiet" data-i18n="characters.cancel"></button>
+      <button type="submit" class="btn danger solid" id="forget-confirm" disabled data-i18n="settings.data.clear_confirm"></button>
+    </div>
+  </form>
+</div>
+
+<script src="error-report.js"></script>
+<script src="../lib/user-errors.js"></script>
+<script src="../lib/i18n.js"></script>
+<script src="../locales/zh.js"></script>
+<script src="./chrome.js"></script>
+<script src="./settings-shared.js"></script>
+<script src="./pet-display-notice.js"></script>
+<script src="./ui-dropdown.js"></script>
+<script src="./settings-language.js"></script>
+<script src="./settings-appearance.js"></script>
+<script src="./settings.js"></script>
+<script src="../lib/release-notes.js"></script>
+<script src="./updates.js"></script>
+</body>
 </html>

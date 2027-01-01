@@ -1,0 +1,150 @@
+/* Keep the shipped light theme unless an alternate palette is selected.
+   The independent build also provides its own light defaults. */
+@scope (:root[data-painted], :root:has(link[href="./mochi-workspace.css"])) {
+  /* Bind the shell, chat and paper-page component tokens to a single palette. */
+  body.workspace-shell {
+    --shell-paper: var(--mochi-shell);
+    --shell-sheet: var(--mochi-selected);
+    --shell-ink: var(--mochi-ink);
+    --shell-muted: var(--mochi-muted);
+    --shell-subtle: var(--mochi-subtle);
+    --shell-line: var(--mochi-edge);
+    --shell-hover: var(--mochi-hover);
+    --shell-accent: var(--mochi-berry);
+    --shell-ok: var(--mochi-ok);
+    --shell-danger: var(--mochi-danger);
+  }
+  :scope[data-painted] .workspace-utilities #workspace-model-link { background: var(--mochi-card); }
+  :scope[data-painted] .workspace-sidebar button:hover:not(:disabled) { background: var(--mochi-hover); }
+  .workspace-sidebar button[aria-current=page] {
+    color: var(--mochi-deep);
+    box-shadow: inset 0 0 0 1px var(--mochi-edge);
+  }
+  .page-chat {
+    --chat-canvas: var(--mochi-shell);
+    --chat-sheet: var(--mochi-paper);
+    --chat-surface: var(--mochi-card);
+    --chat-ink: var(--mochi-ink);
+    --chat-ink-2: var(--mochi-muted);
+    --chat-ink-3: var(--mochi-subtle);
+    --chat-line: var(--mochi-line);
+    --chat-line-2: var(--mochi-edge);
+    --chat-field: var(--mochi-card);
+    --chat-field-edge: var(--mochi-berry);
+    --chat-hover: var(--mochi-hover);
+    --chat-accent: var(--mochi-berry);
+    --chat-accent-hover: var(--mochi-deep);
+    --chat-accent-line: color-mix(in srgb, var(--mochi-berry) 55%, transparent);
+    --chat-accent-soft: var(--mochi-light);
+    --chat-accent-ink: var(--mochi-berry);
+    --chat-me: var(--mochi-selected);
+    --chat-me-border: var(--mochi-edge);
+    --chat-me-ink: var(--mochi-ink);
+    --chat-sage: var(--mochi-deep);
+    --chat-sage-soft: var(--mochi-light);
+    --chat-sage-border: var(--mochi-edge);
+    --chat-emo-bg: var(--mochi-card);
+    --chat-emo-border: var(--mochi-line);
+    --chat-rec: var(--mochi-danger);
+    --chat-stop: var(--mochi-ink);
+  }
+  .page-chat .chat-head { background: var(--mochi-paper); }
+  .page-chat .chat-peer-badge { background: var(--mochi-selected); border-color: var(--mochi-edge); }
+  .page-chat #bar:focus-within { border-color: var(--mochi-berry); box-shadow: 0 0 0 3px var(--mochi-selected); }
+  .page-chat #mic:not(.hot) { background: var(--mochi-off); }
+  .page-chat #mic:not(.hot):hover { background: var(--mochi-selected); }
+  body.paper-page {
+    --canvas: var(--mochi-shell); --paper: var(--mochi-paper); --sheet: var(--mochi-card);
+    --ink: var(--mochi-ink); --ink-2: var(--mochi-muted); --ink-3: var(--mochi-subtle);
+    --line: var(--mochi-line); --line-2: var(--mochi-edge);
+    --field: var(--mochi-card); --field-edge: var(--mochi-field); --hover: var(--mochi-hover);
+    --accent: var(--mochi-berry); --accent-hover: var(--mochi-deep); --accent-ink: var(--mochi-deep);
+    --accent-soft: var(--mochi-selected); --accent-wash: var(--mochi-light);
+    --info: var(--mochi-info); --info-soft: var(--mochi-info-soft);
+    --ok: var(--mochi-ok); --ok-soft: var(--mochi-ok-soft);
+    --danger: var(--mochi-danger); --danger-soft: var(--mochi-danger-soft);
+    --primary: var(--mochi-berry); --primary-hover: var(--mochi-deep);
+    --tip: var(--mochi-hover); --off: var(--mochi-off);
+  }
+  .paper-page .switch input:not(:checked) + i {
+    background: var(--mochi-track-fill); box-shadow: inset 0 0 0 1px var(--mochi-track);
+  }
+  .paper-page .switch input:not(:checked) + i::after { background: var(--mochi-track); box-shadow: none; }
+  .paper-page .switch:hover input:not(:checked,:disabled) + i { background: var(--mochi-track-hover); }
+  .paper-page .switch:hover input:checked:not(:disabled) + i { background: var(--mochi-deep); }
+
+  /* Page-specific surfaces and control states, including nested pages and dialogs. */
+  body.paper-page {
+    --habits-card-bg: var(--sheet); --models-card-bg: var(--sheet); --settings-card-bg: var(--sheet);
+    --habits-card-head-bg: var(--paper); --models-card-head-bg: var(--paper); --settings-card-head-bg: var(--paper);
+    --mem-card-bg: var(--sheet); --mem-card-plain-bg: var(--sheet); --role-tile: var(--accent-soft);
+    --danger-edge: color-mix(in srgb, var(--danger) 42%, var(--sheet));
+    --danger-hover: color-mix(in srgb, var(--danger) 78%, var(--ink));
+    --danger-wash: var(--danger-soft); --settings-danger-head-bg: var(--danger-soft);
+    --settings-danger-line: var(--danger-edge);
+    accent-color: var(--accent);
+  }
+  .paper-page .hero { background: var(--paper); }
+  .paper-page :is(.settings-tone-accent, .habits-tone-accent, .models-tone-accent) { background: var(--accent-wash); }
+  .paper-page :is(.pet-dd, .pet-dd-native, .pet-dd-edit) {
+    --dd-sheet: var(--sheet); --dd-ink: var(--ink); --dd-ink-2: var(--ink-2); --dd-ink-3: var(--ink-3);
+    --dd-line: var(--line); --dd-line-2: var(--field-edge); --dd-field: var(--field); --dd-field-edge: var(--accent);
+    --dd-hover: var(--hover); --dd-accent: var(--accent); --dd-accent-soft: var(--accent-soft);
+    --dd-accent-wash: var(--accent-soft);
+  }
+  .pet-dd .pet-dd-btn:disabled { background: var(--off); }
+  .paper-page :is(input[type="text"],input[type="search"],input[type="password"],select,textarea):not(:disabled,:focus),
+  .paper-page .btn.quiet:not(:disabled) { border-color: var(--field-edge); }
+  .paper-page .btn.quiet:not(:disabled) { box-shadow: inset 0 0 0 1px var(--field-edge); }
+  .paper-page .btn.quiet:hover:not(:disabled), .models-page .models-back-btn:hover,
+  .characters-page button:where(:not(.primary,.danger,.stage-action-chip,.trait-pill,.pack-card,[aria-selected=true])):hover:not(:disabled) { background: var(--hover); }
+  .paper-page .btn.quiet:active:not(:disabled), .workspace-sidebar button:active:not(:disabled) { background: var(--mochi-selected); }
+  .workspace-shell button:focus-visible, .paper-page button:focus-visible {
+    outline: 2px solid var(--mochi-berry); outline-offset: 2px;
+  }
+  .paper-page button.primary:active:not(:disabled), .page-chat #model-action:active, .page-chat #send:active:not(:disabled) {
+    background: var(--mochi-pressed);
+  }
+  .page-chat #model-action:hover:not(:active) { background: var(--mochi-deep); filter: none; }
+  .page-chat #stop:hover { background: var(--mochi-muted); }
+  .page-chat .chat-peer-badge.has-avatar, .page-chat .daily-card { background: var(--mochi-light); border-color: var(--mochi-edge); }
+  .page-chat .row.meta.think, .page-chat .row.user { border-color: var(--mochi-edge); }
+  .page-chat .daily-card-orientation { background: var(--mochi-selected); }
+  .page-chat .reply-option:hover:not(:disabled) { box-shadow: 0 4px 12px var(--mochi-hover); }
+  .workspace-sidebar .status-dot, .models-page .models-conn-badge::before { background: var(--mochi-track); }
+  .models-page .models-conn-badge[data-tone="warn"] {
+    color: var(--mochi-warning); background: var(--mochi-warning-soft); border-color: var(--mochi-warning);
+  }
+  .models-page .models-conn-badge[data-tone="warn"]::before { background: var(--mochi-warning); }
+  .models-page .models-pill-link:hover, .memories-page .fix:hover,
+  .memories-page .fact.editing, .settings-page .updates-timeline-item.is-selected { border-color: var(--accent); }
+  .models-page meter::-webkit-meter-bar { background: var(--off); }
+  .settings-page progress::-webkit-progress-value { background: var(--accent); }
+  .settings-page .updates-badge--latest { border-color: var(--accent-soft); }
+  .settings-page .settings-card--danger .settings-card-body { background: var(--sheet); }
+  .habits-page .permission-choice { background: var(--accent-wash); border-color: var(--accent-soft); }
+  .habits-page .habits-range::-webkit-slider-runnable-track {
+    background: linear-gradient(90deg, var(--accent) var(--habits-range-pct, 33.33%), var(--line-2) var(--habits-range-pct, 33.33%));
+  }
+  .habits-page .habits-range::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--accent); }
+  .memories-page .tile.letter, .characters-page .stage-atmosphere {
+    background: radial-gradient(ellipse at center, var(--accent-soft), var(--paper)); box-shadow: none;
+  }
+  .memories-page .fact::before { background: var(--accent); }
+  .memories-page .tip { background: var(--info-soft); }
+  .memories-page #diary:hover:not(:disabled), .characters-page .stage-action-chip.is-active,
+  .characters-page .card-item[data-selected="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+  :scope[data-tone="dark"] .characters-page {
+    --character-glass: var(--sheet);
+    --character-tab-hover: var(--hover);
+  }
+  .characters-page .stage-hint { color: var(--ink-3); }
+  .characters-page button.primary, .characters-page button.primary:hover:not(:disabled) { box-shadow: var(--sh-card); }
+  .characters-page .trait-pill, .characters-page :is(input,textarea,select), .character-preview { background: var(--off); }
+  .characters-page .trait-pill:hover:not(:disabled), .characters-page :is(input,textarea,select):hover { background: var(--hover); }
+  .characters-page .trait-pill[aria-pressed="true"], .characters-page .trait-pill[aria-pressed="true"]:hover:not(:disabled) {
+    background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .characters-page .field-error { color: var(--danger); }
+  .characters-page textarea.is-invalid:focus { border-color: var(--danger); }
+}

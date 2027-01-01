@@ -1,0 +1,175 @@
+/* 模型与语音 — Wave 3A 改版（2026-12-03）：温润瓷白浮卡分组 + 当前连接状态胶囊 + 用量面板 + 子页卡片精修。
+   色板与共用组件在 page-tokens.css、page-components.css；本文件仅放本页独有样式（--models-* 与 .models-*），不重定义共用变量与规则。 */
+body.models-page {
+  --field-width: 480px;
+  --models-card-bg: #FFFFFF;
+  --models-card-head-bg: #FFFDF9;
+  --models-card-border: rgba(40, 34, 28, 0.075);
+  --models-card-shadow: 0 2px 8px rgba(40, 34, 28, 0.032), 0 1px 2px rgba(40, 34, 28, 0.022);
+}
+
+/* ── 页头搜索框：柔和放大镜图标与浮层边框 ── */
+.models-page .models-search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 14px; height: 14px; pointer-events: none; opacity: 0.75;
+  background: var(--ink-3); mask: url("compose-icons/search.svg") center/contain no-repeat;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+.models-page .models-search:focus-within .models-search-icon { background: var(--accent-ink); opacity: 1; }
+.models-page #settings-search.models-search-field { padding-left: 34px; padding-right: 14px; }
+.models-page input:not([type="search"]):not([type="checkbox"]) { direction: ltr; }
+.models-page .models-search-popover { border: 1px solid var(--line); }
+.models-page .models-search-popover li + li { margin-top: 2px; }
+.models-page .models-search-popover button { font-weight: 500; }
+
+/* ── 卡片栈与温润瓷白卡片 ── */
+.models-page .models-stack {
+  display: flex; flex-direction: column; gap: 13px; margin-top: 14px;
+}
+.models-page .models-card {
+  background: var(--models-card-bg);
+  border: 1px solid var(--models-card-border);
+  border-radius: 17px;
+  box-shadow: var(--models-card-shadow);
+}
+.models-page .models-card-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+  padding: 12px 22px 10px;
+  background: var(--models-card-head-bg);
+  border-bottom: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+}
+.models-page .models-card-icon {
+  flex: none; width: 26px; height: 26px; border-radius: 8px;
+  display: grid; place-items: center;
+}
+.models-page .models-card-icon svg { width: 14px; height: 14px; }
+.models-page .models-tone-accent { background: rgba(217, 104, 50, 0.11); color: var(--accent-ink); }
+.models-page .models-tone-info { background: var(--info-soft); color: var(--info); }
+.models-page .models-tone-ok { background: var(--ok-soft); color: var(--ok); }
+.models-page .models-tone-neutral { background: var(--off); color: var(--ink-2); }
+.models-page .models-card-title {
+  flex: 1 1 auto; min-width: 0; margin: 0;
+  font-size: 13.5px; font-weight: 600; letter-spacing: 0.015em; color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.models-page .models-card-body { padding: 2px 22px 4px; }
+
+/* ── 当前连接状态徽章与摘要条 ── */
+.models-page .models-conn-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 24px; padding: 0 10px; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  border: 1px solid var(--line); background: var(--off); color: var(--ink-2);
+}
+.models-page .models-conn-badge::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none; background: #9C948B;
+}
+.models-page .models-conn-badge[data-tone="ready"] {
+  background: var(--ok-soft); color: var(--ok); border-color: rgba(62, 107, 82, 0.22);
+}
+.models-page .models-conn-badge[data-tone="ready"]::before { background: var(--ok); }
+.models-page .models-conn-badge[data-tone="warn"] {
+  background: #FDF4E2; color: #8A5A10; border-color: rgba(180, 120, 24, 0.24);
+}
+.models-page .models-conn-badge[data-tone="warn"]::before { background: #C4831D; }
+.models-page .models-conn-badge[data-tone="error"] {
+  background: var(--danger-soft); color: var(--danger); border-color: rgba(168, 50, 31, 0.22);
+}
+.models-page .models-conn-badge[data-tone="error"]::before { background: var(--danger); }
+.models-page .models-conn-badge[data-tone="off"] {
+  background: var(--off); color: var(--ink-3); border-color: var(--line);
+}
+.models-page .models-active-line {
+  padding: 9px 13px; border-radius: 10px;
+  background: var(--paper); border: 1px solid var(--line);
+  font-weight: 500;
+}
+
+/* ── 字段与辅助链接 ── */
+.models-page .models-provider-row { display: flex; align-items: flex-end; gap: 12px; }
+.models-page .models-provider-row .field { flex: 0 1 var(--field-width); min-width: 0; }
+.models-page .models-provider-key-link { display: inline-flex; flex: none; align-items: center; min-height: 36px; }
+.models-page .text-field { max-width: var(--field-width); }
+.models-page .endpoint { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.models-page .models-pill-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 26px; padding: 1px 11px; border-radius: var(--r-pill);
+  background: var(--paper); border: 1px solid var(--line);
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.models-page .models-pill-link:hover {
+  background: var(--accent-wash); border-color: rgba(217, 104, 50, 0.28); text-decoration: none;
+}
+.models-page .models-danger-link { color: var(--danger); }
+
+/* ── 连接测试与保存状态（左对齐细线提示，不增高页面） ── */
+.models-page .models-conn-status {
+  padding-left: 10px; border-left: 2.5px solid var(--line-2);
+}
+.models-page .models-conn-status[data-tone="ok"] { color: var(--ok); border-left-color: var(--ok); }
+.models-page .models-conn-status[data-tone="warn"] { color: var(--accent-ink); border-left-color: var(--accent); }
+.models-page .models-conn-status[data-tone="error"] { color: var(--danger); border-left-color: var(--danger); }
+
+/* ── 试录电平：柔和圆角渐变条 ── */
+.models-page meter { display: block; width: 100%; max-width: var(--field-width); height: 7px; margin-top: 12px; }
+.models-page meter::-webkit-meter-bar { height: 7px; border: 0; border-radius: var(--r-pill); background: #ECE8E2; }
+.models-page meter::-webkit-meter-optimum-value,
+.models-page meter::-webkit-meter-suboptimum-value,
+.models-page meter::-webkit-meter-even-less-good-value {
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--ok) 0%, var(--accent) 100%);
+}
+
+/* ── 本应用请求用量面板 ── */
+.models-page .models-usage-panel {
+  padding: 12px 15px; border-radius: 12px;
+  background: var(--paper); border: 1px solid var(--line);
+}
+.models-page .models-usage-summary {
+  font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.models-page .models-usage-detail {
+  margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-2);
+  font-variant-numeric: tabular-nums;
+}
+.models-page .models-usage-detail:empty { display: none; }
+
+/* ── 子页（更多连接选项）头部与端点预览框 ── */
+.models-page .models-subpage-head {
+  padding-bottom: 4px;
+}
+.models-page .models-back-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 28px; padding: 0 12px; border-radius: var(--r-pill);
+  background: var(--sheet); border: 1px solid var(--line-2);
+  color: var(--ink-2); text-decoration: none;
+  box-shadow: 0 1px 2px rgba(40, 34, 28, 0.04);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.models-page .models-back-btn:hover {
+  background: #F4F1EB; border-color: rgba(40, 34, 28, 0.22); color: var(--ink); text-decoration: none;
+}
+.models-page .models-endpoint-box {
+  max-width: var(--field-width); padding: 9px 12px; border-radius: 10px;
+  background: var(--paper); border: 1px solid var(--line);
+  font-family: "Cascadia Mono", Consolas, "Microsoft YaHei UI", monospace; font-size: 12.5px;
+}
+.models-page .models-endpoint-box:empty { display: none; }
+
+/* ── 最窄窗口 740×560（页面宽 532） ── */
+@media (max-width: 692px) {
+  .models-page .models-stack { gap: 10px; margin-top: 10px; }
+  .models-page .models-card { border-radius: 14px; }
+  .models-page .models-card-head { padding: 9px 16px 8px; border-radius: 13px 13px 0 0; }
+  .models-page .models-card-body { padding: 0 16px 2px; }
+  .models-page .models-active-line { padding: 8px 11px; }
+  .models-page .models-usage-panel { padding: 10px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .models-page .models-search-icon,
+  .models-page .models-pill-link,
+  .models-page .models-back-btn { transition: none; }
+}

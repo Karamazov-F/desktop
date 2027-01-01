@@ -1,0 +1,138 @@
+/* Workspace Direction A shell (Wave 1A 2026-12-03): warm-stone rail & topbar framing the floating cloud-white content sheet. */
+html { color-scheme: light; }
+body.workspace-shell {
+  --rail: 208px;
+  --shell-paper: #EFECE6;
+  --shell-sheet: #FFFFFF;
+  --shell-ink: #1F1D1A;
+  --shell-muted: #5A534C;
+  --shell-subtle: #6B635B;
+  --shell-line: rgba(40, 34, 28, .08);
+  --shell-hover: rgba(40, 34, 28, .05);
+  --shell-accent: #D96832;
+  --shell-ok: #3E6B52;
+  --shell-danger: #A8321F;
+  --shell-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  margin: 0; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(40, 34, 28, .07); color: var(--shell-ink);
+  background: var(--shell-paper); font: 14px/1.6 var(--shell-font); -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+body.rail-collapsed { --rail: 72px; }
+
+.workspace-sidebar {
+  position: fixed; inset: 32px auto 0 0; width: var(--rail); box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  padding: 10px 12px 14px; background: var(--shell-paper); border: 0;
+}
+.workspace-sidebar nav { display: grid; gap: 4px; overflow-y: auto; overflow-x: hidden; }
+.workspace-sidebar button {
+  display: flex; align-items: center; gap: 11px; height: 38px; min-height: 38px; min-width: 0;
+  border: 0; border-radius: 11px; padding: 0 12px; background: transparent; box-shadow: none;
+  text-align: start; color: var(--shell-muted); font: inherit; font-size: 13.5px; font-weight: 500;
+  letter-spacing: normal; cursor: default;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.workspace-sidebar button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, .56); color: var(--shell-ink); border-color: transparent;
+}
+.workspace-sidebar button:active:not(:disabled) { transform: none; }
+.workspace-sidebar button[aria-current=page] {
+  background: var(--shell-sheet); color: var(--shell-ink); font-weight: 600;
+  box-shadow: 0 2px 8px rgba(40, 34, 28, .06), 0 0 0 1px rgba(40, 34, 28, .055);
+}
+.workspace-sidebar button span {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ── Bottom Status Footer: single-line, compact, crisp dot/icons ── */
+.workspace-utilities {
+  display: grid; gap: 4px; padding: 10px 0 0; margin-top: 6px; border: 0;
+  border-top: 1px solid var(--shell-line);
+}
+.workspace-utilities button {
+  height: 32px; min-height: 32px; padding: 0 10px; gap: 9px; border-radius: 9px;
+  font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden;
+}
+.workspace-utilities #workspace-model-link {
+  background: rgba(255, 255, 255, .64); color: var(--shell-ink);
+  box-shadow: inset 0 0 0 1px rgba(40, 34, 28, .065);
+}
+.workspace-utilities #workspace-model-link:hover:not(:disabled) {
+  background: var(--shell-sheet);
+  box-shadow: 0 1px 4px rgba(40, 34, 28, .06), inset 0 0 0 1px rgba(40, 34, 28, .08);
+}
+.workspace-sidebar .status-dot {
+  flex: none; margin-inline: 3px 1px; width: 7px; height: 7px; border-radius: 50%;
+  background: #9C948B; transition: background 150ms ease, box-shadow 150ms ease;
+}
+.workspace-sidebar .configured .status-dot {
+  background: var(--shell-ok); box-shadow: 0 0 0 3px rgba(62, 107, 82, .16);
+}
+.workspace-utilities #workspace-autonomy[aria-pressed="true"] { color: var(--shell-ink); }
+.workspace-utilities #workspace-autonomy[aria-pressed="true"]::before { background: var(--shell-ok); }
+.workspace-utilities #workspace-fold { color: var(--shell-subtle); }
+.workspace-utilities #workspace-fold:hover:not(:disabled) { background: var(--shell-hover); color: var(--shell-ink); }
+
+.rail-collapsed .workspace-sidebar { padding: 10px 10px 14px; }
+.rail-collapsed .workspace-sidebar button { width: 44px; margin-inline: auto; justify-content: center; padding: 0; }
+.rail-collapsed .workspace-sidebar button span { display: none; }
+.rail-collapsed .workspace-sidebar .status-dot { margin-inline: 0; }
+
+/* ── Topbar & Window Chrome ── */
+.workspace-topbar {
+  direction: ltr; /* Native window controls stay on the right. */
+  position: fixed; inset: 0 0 auto; display: flex; align-items: center;
+  height: 32px; padding: 0 0 0 14px; background: var(--shell-paper);
+  box-sizing: border-box; border: 0; -webkit-app-region: drag; user-select: none;
+}
+.workspace-wordmark {
+  display: inline-flex; align-items: center; gap: 7px; margin-right: auto; flex: none;
+  font: 600 12.5px/1 var(--shell-font); letter-spacing: .015em; color: var(--shell-ink);
+}
+.workspace-wordmark::before {
+  content: ""; width: 26px; height: 26px; flex: none;
+  background: url("../build/icon.ico") center / contain no-repeat;
+}
+.workspace-topbar .titlebar-controls { flex: none; -webkit-app-region: no-drag; }
+.workspace-topbar .win-btn {
+  width: 44px; height: 32px; border: 0; border-radius: 0; letter-spacing: normal;
+  color: var(--shell-muted); transition: background 120ms ease, color 120ms ease;
+}
+.workspace-topbar .win-btn:hover { color: var(--shell-ink); background: var(--shell-hover); border-color: transparent; }
+.workspace-topbar .win-btn:active:not(:disabled) { transform: none; }
+.workspace-topbar .win-close:hover { color: #FFFFFF; background: #C42B1C; }
+
+/* It sits in the title bar, so it must stay draggable (rule 80: a notice never blocks the window). */
+#workspace-error {
+  flex: 1; min-width: 0; margin: 0 4px 0 12px; padding: 3px 10px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--shell-sheet); color: var(--shell-danger);
+  border: 1px solid rgba(168, 50, 31, .2); border-radius: 8px; font-size: 12px;
+  box-shadow: 0 2px 8px rgba(40, 34, 28, .08); -webkit-app-region: drag;
+}
+body.workspace-shell :focus-visible { outline: 2px solid var(--shell-accent); outline-offset: 2px; }
+
+/* Monochrome SVG masks use the exact ink/accent tokens, independent of asset stroke colour. */
+.workspace-sidebar button::before {
+  content: ""; width: 17px; height: 17px; flex: none; background: currentColor;
+  mask: var(--shell-icon) center / contain no-repeat; transition: background 140ms ease;
+}
+.workspace-sidebar button img { display: none; }
+.workspace-sidebar button[aria-current=page]::before { background: var(--shell-accent); }
+.workspace-sidebar [data-page=chat] { --shell-icon: url("compose-icons/message-circle.svg"); }
+.workspace-sidebar [data-page=characters] { --shell-icon: url("compose-icons/user.svg"); }
+.workspace-sidebar [data-page=memories] { --shell-icon: url("compose-icons/bookmark.svg"); }
+.workspace-sidebar [data-page=habits] { --shell-icon: url("compose-icons/sliders-horizontal.svg"); }
+.workspace-sidebar [data-page=models] { --shell-icon: url("compose-icons/link.svg"); }
+.workspace-sidebar [data-page=settings] { --shell-icon: url("compose-icons/settings.svg"); }
+.workspace-utilities button::before { width: 15px; height: 15px; margin: 0 1px; }
+.workspace-utilities #workspace-model-link::before { display: none; }
+#workspace-autonomy { --shell-icon: url("compose-icons/play.svg"); }
+#workspace-autonomy[aria-pressed="true"] { --shell-icon: url("compose-icons/pause.svg"); }
+#workspace-fold { --shell-icon: url("compose-icons/chevron-left.svg"); }
+.rail-collapsed #workspace-fold { --shell-icon: url("compose-icons/chevron-right.svg"); }
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-sidebar button, .workspace-sidebar .status-dot, .workspace-sidebar button::before,
+  .workspace-topbar .win-btn { transition: none; }
+}

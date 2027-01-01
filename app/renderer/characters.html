@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: file: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<title data-i18n="characters.title"></title>
+<link rel="stylesheet" href="night-lamp.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="preload" href="fonts/LXGWWenKai-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page-tokens.css">
+<link rel="stylesheet" href="page-dialog.css">
+<link rel="stylesheet" href="characters.css">
+<link rel="stylesheet" href="handbook.css">
+<link rel="stylesheet" href="workspace-scrollbar.css">
+<link rel="stylesheet" href="./appearance.css">
+<link rel="stylesheet" href="./appearance-workspace.css">
+<script src="./appearance.js"></script>
+</head>
+<body class="window-page paper-page characters-page">
+<main>
+<p id="pet-display-status" class="display-notice" role="status" aria-live="polite" hidden></p>
+<div class="character-layout">
+<div class="character-stage-wrap">
+<p data-i18n="characters.empty" id="empty-hint" class="hint empty-stage-hint" hidden></p>
+<section id="editor" class="editor" hidden>
+<div class="editor-grid">
+<section class="showcase-stage" data-i18n-aria-label="characters.tab_appearance">
+<figure id="detail-preview" class="detail-preview">
+<div class="stage-atmosphere" aria-hidden="true"></div>
+<div class="stage-head">
+<figcaption id="detail-capabilities"></figcaption>
+</div>
+<div id="stage-actor" class="stage-actor">
+<div id="stage-empty-art" class="stage-empty-art" aria-hidden="true"></div>
+<canvas id="stage-canvas" class="stage-canvas" role="button" tabindex="0" data-i18n-aria-label="characters.stage_click_hint" hidden></canvas>
+<img id="detail-image" alt="" hidden>
+</div>
+<div class="stage-foot">
+<p id="stage-hint" class="stage-hint" data-i18n="characters.stage_click_hint" hidden></p>
+<div id="stage-actions" class="stage-actions" hidden></div>
+</div>
+</figure>
+</section>
+<article id="independent-about" class="character-detail" aria-labelledby="independent-name" hidden>
+<h1 id="independent-name"></h1>
+<p id="independent-description"></p>
+<p id="independent-personality"></p>
+<details id="independent-preview" hidden>
+<summary data-i18n="independent.book.preview"></summary>
+<div id="preview-actions" class="stage-actions"></div>
+<p id="preview-error" role="status"></p>
+</details>
+<div id="independent-collection"></div>
+</article>
+<div id="character-detail" class="character-detail" data-view="primary">
+<header class="editor-heading">
+<div class="hero-preview character-preview" aria-hidden="true">
+<img id="hero-image" alt="">
+</div>
+<div class="hero-text">
+<div id="drawer-bar" class="drawer-bar" hidden>
+<button id="drawer-back" type="button" class="drawer-back">
+<span data-i18n="characters.back_overview"></span>
+</button>
+</div>
+<h1 id="editor-title" class="sr-only"></h1>
+<input id="field-name" class="editor-name-input" type="text" data-i18n-aria-label="characters.name" data-i18n-placeholder="characters.unnamed">
+<p id="status" role="status" aria-live="polite"></p>
+</div>
+<div class="heading-actions">
+<span id="active-badge" class="active-badge" data-i18n="characters.using" hidden></span>
+<button id="activate-card" type="button" class="primary">
+<span data-i18n="characters.use"></span>
+</button>
+</div>
+</header>
+<div id="drawer-tabs-wrap" class="drawer-tabs-wrap" hidden>
+<div class="character-tabs" role="tablist" data-i18n-aria-label="characters.settings">
+<button id="tab-basics" type="button" role="tab" aria-selected="true" aria-controls="panel-basics" tabindex="0">
+<span data-i18n="characters.tab_basics"></span>
+</button>
+<button id="tab-advanced" type="button" role="tab" aria-selected="false" aria-controls="panel-advanced" tabindex="-1">
+<span data-i18n="characters.tab_advanced"></span>
+</button>
+</div>
+</div>
+<div class="editor-body">
+<section id="primary-pane" class="primary-pane">
+<div id="pack-picker-section" class="pack-picker">
+<span data-i18n="characters.outfits" class="label"></span>
+<div id="pack-card-list" class="pack-cards" role="group" data-i18n-aria-label="characters.outfits"></div>
+<div class="sr-only-select">
+<label class="field resource-field">
+<span data-i18n="characters.resource" class="label"></span>
+<span class="resource-select">
+<select id="resource-pack" tabindex="-1"></select>
+</span>
+</label>
+</div>
+<span id="resource-help" data-i18n="characters.resource_help" class="help" hidden></span>
+</div>
+<section id="traits-section" class="traits-picker">
+<div class="traits-head">
+<span data-i18n="characters.personality_traits" class="label"></span>
+<button id="reroll-traits" type="button" class="trait-reroll">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+<path d="M21 3v5h-5" />
+</svg>
+<span data-i18n="characters.reroll_traits"></span>
+</button>
+</div>
+<div id="trait-pill-list" class="trait-pills" role="group" data-i18n-aria-label="characters.personality_traits"></div>
+</section>
+<p id="persona-help" class="help" data-i18n="characters.persona_help"></p>
+<label class="field">
+<span data-i18n="characters.description" class="label"></span>
+<textarea id="field-description" rows="3" aria-describedby="persona-help"></textarea>
+</label>
+<label class="field">
+<span data-i18n="characters.personality" class="label"></span>
+<textarea id="field-personality" rows="4" aria-describedby="persona-help"></textarea>
+</label>
+</section>
+<div id="advanced-drawer" class="advanced-drawer" hidden>
+<section class="character-panel" id="panel-basics" role="tabpanel" aria-labelledby="tab-basics">
+<label class="field">
+<span data-i18n="characters.scenario" class="label"></span>
+<textarea id="field-scenario" rows="4"></textarea>
+</label>
+<label class="field">
+<span data-i18n="characters.examples" class="label"></span>
+<textarea id="field-mes_example" rows="10"></textarea>
+</label>
+</section>
+<section class="character-panel" id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" hidden>
+<p data-i18n="characters.v2_help" class="hint note"></p>
+<h2 data-i18n="characters.prompts" class="group-title"></h2>
+<label class="field">
+<span data-i18n="characters.system_prompt" class="label"></span>
+<textarea id="field-system_prompt" rows="5"></textarea>
+</label>
+<label class="field">
+<span data-i18n="characters.post_history" class="label"></span>
+<textarea id="field-post_history_instructions" rows="3"></textarea>
+<span data-i18n="characters.post_help" class="help"></span>
+</label>
+<label class="field">
+<span data-i18n="characters.creator_notes" class="label"></span>
+<textarea id="field-creator_notes" rows="3"></textarea>
+</label>
+<h2 data-i18n="characters.card_info" class="group-title"></h2>
+<label class="field">
+<span class="label"><span data-i18n="characters.tags"></span><em data-i18n="characters.tags_hint"></em></span>
+<textarea id="field-tags" rows="2"></textarea>
+</label>
+<div class="fields-grid">
+<label class="field">
+<span data-i18n="characters.creator" class="label"></span>
+<input id="field-creator" type="text">
+</label>
+<label class="field">
+<span data-i18n="characters.version" class="label"></span>
+<input id="field-character_version" type="text">
+</label>
+</div>
+<label class="field">
+<span class="label"><span data-i18n="characters.extensions"></span><em data-i18n="characters.json_object"></em></span>
+<textarea id="field-extensions" rows="3" class="mono" spellcheck="false" aria-describedby="extensions-error"></textarea>
+<p id="extensions-error" class="field-error" role="alert" hidden></p>
+</label>
+<div class="book">
+<p id="book-notice" hidden></p>
+<p id="book-count" hidden></p>
+</div>
+<h2 data-i18n="characters.manage" class="group-title"></h2>
+<div class="manage">
+<div id="reset-row" class="management-row" hidden>
+<div>
+<b data-i18n="characters.reset_title"></b>
+<span id="reset-description"></span>
+</div>
+<button id="reset-card" type="button">
+<span data-i18n="characters.restore"></span>
+</button>
+</div>
+<div class="management-row">
+<div>
+<b data-i18n="characters.remove_title"></b>
+<span id="delete-description"></span>
+</div>
+<button id="delete-card" type="button" class="danger">
+<span data-i18n="characters.remove"></span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<footer id="card-footer" class="card-footer">
+<span class="footer-note" data-i18n="characters.ccv2_compat"></span>
+<button id="open-advanced" type="button" class="drawer-trigger">
+<span data-i18n="characters.advanced_settings"></span>
+</button>
+</footer>
+</div>
+</div>
+</section>
+</div>
+<section id="library" class="list-section" data-i18n-aria-label="characters.library" hidden>
+<div id="card-list" class="card-list" data-i18n-aria-label="characters.library"></div>
+<div class="dock-divider" id="dock-divider" aria-hidden="true"></div>
+<div class="list-actions">
+<button id="add-card" type="button" class="quiet">
+<span data-i18n="characters.new"></span>
+</button>
+<div class="character-menu">
+<button id="import-menu-toggle" type="button" class="quiet" aria-expanded="false" aria-haspopup="menu" aria-controls="import-menu">
+<span data-i18n="characters.import"></span>
+</button>
+<div id="import-menu" class="character-popover" role="menu" hidden>
+<button id="import-card" type="button" role="menuitem">
+<span data-i18n="characters.from_file"></span>
+</button>
+<button id="import-folder" type="button" role="menuitem">
+<span data-i18n="characters.from_folder"></span>
+</button>
+<hr>
+<button id="clear-import-dir" type="button" class="sub" role="menuitem">
+<span data-i18n="characters.clear_location"></span>
+</button>
+</div>
+</div>
+<div id="removed-roles" hidden>
+<button id="removed-toggle" type="button" class="text-action" aria-expanded="false" aria-controls="removed-list">
+<span data-i18n="characters.removed"></span>
+<span id="removed-count" class="count"></span>
+</button>
+<div id="removed-list" class="removed-popover" hidden></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<p id="library-status" role="status" hidden></p>
+<div id="clear-import-modal" class="modal-back" role="dialog" aria-modal="true" aria-labelledby="clear-import-title" hidden>
+<form id="clear-import-form" class="modal-card">
+<h2 data-i18n="characters.clear_location" id="clear-import-title"></h2>
+<p data-i18n="characters.clear_help"></p>
+<p id="clear-import-status" role="alert"></p>
+<div class="modal-actions">
+<button id="clear-import-cancel" type="button">
+<span data-i18n="characters.cancel"></span>
+</button>
+<button id="clear-import-confirm" type="submit">
+<span data-i18n="characters.clear_confirm"></span>
+</button>
+</div>
+</form>
+</div>
+<script src="error-report.js"></script>
+<script src="../lib/i18n.js"></script>
+<script src="../locales/zh.js"></script>
+<script src="../lib/user-errors.js"></script>
+<script src="../lib/pet-geometry.js"></script>
+<script src="../lib/animation-transitions.js"></script>
+<script src="../lib/locomotion.js"></script>
+<script src="../lib/pet-life/clip-clock.js"></script>
+<script src="../lib/pet-life/motion.js"></script>
+<script src="../lib/capability-catalog.js"></script>
+<script src="../lib/pet-life/body.js"></script>
+<script src="../lib/personality-traits.js"></script>
+<script src="chrome.js"></script>
+<script src="../lib/expression-catalog.js"></script>
+<script src="expression-view.js"></script>
+<script src="handbook-replay.js"></script>
+<script src="handbook.js"></script>
+<script src="characters.js"></script>
+<script src="pet-display-notice.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+html,body { margin:0; width:100%; height:100%; overflow:hidden; background:transparent; font:19px "LXGW WenKai",sans-serif; }
+body { pointer-events:none; }
+[hidden] { display:none !important; }
+#entry { position:absolute; left:50%; bottom:12px; width:min(360px,calc(100vw - 24px)); min-height:52px; transform:translateX(-50%); }
+#quick-actions { position:fixed; left:var(--dock-x); top:var(--dock-y); flex-direction:column; justify-content:center; align-items:center; min-height:52px; }
+#food-dock { position:relative; inset:auto; }
+#food-dock:not([data-nest-return]) > .food-control:not([aria-expanded="true"]):not([aria-disabled="true"]) { border-color:rgba(40, 34, 28, 0.13); background:rgba(255, 253, 249, 0.96); color:#515c56; box-shadow:0 3px 10px rgba(24, 20, 16, 0.08), 0 8px 20px rgba(24, 20, 16, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.75) inset; }
+#food-dock:not([data-nest-return]) > .food-control:not([aria-expanded="true"]):not([aria-disabled="true"]):hover { background:#ffffff; border-color:#e56d34; color:#b24815; }
+#food-dock .food-bag { position:fixed; inset:var(--bag-y) auto auto var(--bag-x); max-height:calc(100vh - 24px); box-sizing:border-box; display:flex; flex-direction:column; }
+#food-dock .food-items { overflow-y:auto; min-height:0; }
+#food-dock .food-bag[data-tip-below] .food-tooltip { bottom:auto; top:calc(100% + 8px); }
+#launcher, #composer { pointer-events:auto; }
+#bubble, #tip { position:absolute; box-sizing:border-box; left:var(--anchor-left); top:var(--anchor-top, auto); bottom:var(--anchor-bottom, auto); width:var(--anchor-width, max-content); }
+#bubble:not([data-positioned]), #tip:not([data-positioned]), #quick-actions:not([data-anchored]) { visibility:hidden; }
+#entry:has(#composer[hidden]) { pointer-events:none; }
+#bubble .speech-content { max-height:min(48vh, var(--reply-room, 100vh)); }
+#tip { max-width:min(300px, calc(100vw - 20px)); max-height:var(--reply-room, none); overflow:auto; overflow-wrap:anywhere; text-align:center; padding:9px 15px; border:1px solid rgba(40, 34, 28, 0.13); border-radius:15px; color:#1e2421; background:rgba(255, 253, 249, 0.96); box-shadow:0 3px 10px rgba(24, 20, 16, 0.08), 0 10px 24px rgba(24, 20, 16, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75); font:13px/1.5 "HarmonyOS Sans SC","MiSans","PingFang SC","Microsoft YaHei UI","Segoe UI",system-ui,sans-serif; }

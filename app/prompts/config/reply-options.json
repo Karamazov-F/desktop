@@ -1,0 +1,9 @@
+{
+  "description": "Clickable user answers for the final reply. Each has a visible label and sent text. For purpose=reply, omit intent. If allowed by the host, use purpose=daily_tarot with at least two options, each with intent: one accept explicitly consenting to this draw, all others decline, any order. Still output dialogue.",
+  "basicDescription": "Clickable answers for the final reply. Use purpose=reply. label is shown and text is sent as the user's answer. Still output dialogue.",
+  "invalid": "Invalid options. Give 1–6 distinct choices (at least 2 for a daily invitation), with nonempty label and text.",
+  "basicInvalid": "Invalid options. Give 1–6 distinct choices with nonempty label and text.",
+  "notEligible": "A daily tarot invitation is unavailable this turn. Use ordinary reply options.",
+  "accepted": "Options ready. Write the matching final reply.",
+  "dailyTool": "Only after explicit acceptance, start a local random single-card daily tarot reading. Don't call for questions, refusals, or unrelated answers, or with other tools."
+}

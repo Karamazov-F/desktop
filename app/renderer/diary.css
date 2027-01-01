@@ -1,0 +1,247 @@
+/* Diary book, Wave 4B polish (2026-12-03): preserves cover A geometry, warm linen & cream paper-book
+   atmosphere, and LemiShiLang / LXGW WenKai typesetting while refining cover embossing, spread shading,
+   porcelain/parchment controls with #D96832 active accent, and literary hierarchy.
+   Fixed 1084×820 transparent window; main scales it with setZoomFactor, so every size here is a design pixel. */
+@font-face { font-family: "LemiShiLang"; src: url("./fonts/LemiShiLangTi.woff2") format("woff2"); font-display: block; }
+
+:root {
+  --ink: #2A241E;
+  --ink-2: #5B5046;
+  --ink-3: #75695D;
+  --accent: #D96832;
+  --accent-ink: #B34B1B;
+  --accent-wash: #FDF0E8;
+  --accent-soft: rgba(217, 104, 50, .14);
+  --paper: #FBF7EE;
+  --rule: rgba(182, 162, 134, .34);
+  --rule-head: rgba(164, 142, 114, .46);
+  --date-ink: #7D4B2D;
+  --ui: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --hand: "LemiShiLang", "LXGW WenKai", "Microsoft YaHei UI", serif;
+  --fs: 19px;
+  --pitch: 34px;
+  --linen: url("./diary-linen.svg"),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px);
+  --grain: url("./diary-grain.svg");
+  --sb-thumb: rgba(124, 106, 86, .22);
+  --sb-thumb-hover: rgba(110, 92, 74, .40);
+  --sb-thumb-active: rgba(92, 76, 60, .58);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
+body { font: 14px/1.5 var(--ui); color: var(--ink); -webkit-font-smoothing: antialiased; user-select: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: default; -webkit-app-region: no-drag; }
+button:focus, .closed:focus { outline: none; }
+
+.win { position: absolute; left: 0; top: 0; width: 1084px; height: 820px; }
+/* Window drag strip kept from the previous diary window; on the closed book it covers only the cover's top edge. */
+.grip { position: absolute; z-index: 10; top: 5px; left: 12px; right: 58px; height: 24px; -webkit-app-region: drag; }
+.win.is-closed .grip { left: 277px; right: auto; top: 6px; width: 474px; }
+
+/* ── Open book ── */
+.book {
+  position: absolute; left: 12px; top: 6px; width: 1060px; height: 796px;
+  border-radius: 11px 14px 14px 11px;
+  background: var(--linen), linear-gradient(180deg, #985732, #8B4C2B 46%, #7F4324);
+  box-shadow:
+    inset 0 1px 0 rgba(255,248,236,.38), inset 0 -2px 0 rgba(76,42,20,.20), inset 0 0 0 1px rgba(76,42,20,.14),
+    0 3px 6px rgba(40,24,12,.20), 0 14px 28px -6px rgba(40,24,12,.30);
+}
+.block { position: absolute; left: 11px; right: 11px; top: 10px; bottom: 15px; display: flex; direction: ltr; }
+html[dir="rtl"] .page { direction: rtl; }
+.page { position: relative; flex: 1; min-width: 0; height: 100%; background: var(--grain), var(--paper); }
+.page.l {
+  border-radius: 4px 0 0 4px;
+  box-shadow: -1px 1px 0 #ECE2D2, -2px 2px 0 #F9F4EA, -3px 3px 0 #E5DAC6, -4px 4px 0 #F6F0E3, -5px 4px 0 #DDD0BB;
+}
+.page.r {
+  border-radius: 0 4px 4px 0;
+  box-shadow: 1px 1px 0 #ECE2D2, 2px 2px 0 #F9F4EA, 3px 3px 0 #E5DAC6, 4px 4px 0 #F6F0E3, 5px 4px 0 #DDD0BB;
+}
+.page::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
+.page.l::before { background: linear-gradient(90deg, rgba(120,90,50,.045) 0, transparent 16px, transparent calc(100% - 54px), rgba(110,80,40,.055) calc(100% - 20px), rgba(88,60,30,.15) 100%); }
+.page.r::before { background: linear-gradient(270deg, rgba(120,90,50,.045) 0, transparent 16px, transparent calc(100% - 54px), rgba(110,80,40,.055) calc(100% - 20px), rgba(88,60,30,.15) 100%); }
+.block::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -3px; width: 2px; margin-left: -1px; background: linear-gradient(180deg, rgba(64,38,18,.20), rgba(64,38,18,.30) 50%, rgba(64,38,18,.20)); }
+.book::before, .book::after {
+  content: ""; position: absolute; left: 50%; width: 64px; margin-left: -32px;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px), linear-gradient(90deg, #743E21, #91512E 50%, #743E21);
+}
+.book::before { top: 0; height: 10px; border-radius: 0 0 3px 3px; }
+.book::after { bottom: 0; height: 15px; border-radius: 3px 3px 12px 12px / 3px 3px 4px 4px; }
+
+.head {
+  position: absolute; top: 24px; height: 18px; font: 500 12px/18px var(--ui); color: var(--ink-3);
+  letter-spacing: .06em; display: flex; justify-content: space-between; align-items: center; white-space: nowrap; overflow: hidden;
+}
+.head > span:first-child:not(:empty)::before {
+  content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 7px 1px 0; border-radius: 999px;
+  background: var(--accent); opacity: .72; vertical-align: middle;
+}
+.rules { position: absolute; pointer-events: none; border-top: 1px solid var(--rule-head); }
+.rules > i { display: block; height: var(--pitch); border-bottom: 1px solid var(--rule); }
+.rules > i:first-child { margin-top: -1px; }
+.rows { position: absolute; }
+.row { height: var(--pitch); line-height: var(--pitch); white-space: pre; color: var(--ink); overflow: visible; }
+.row > span { display: block; transform: translateY(var(--shift, 0px)); }
+.row.just > span { text-align: justify; text-align-last: justify; }
+.row.indent > span { padding-inline-start: calc(var(--fs) * 2); }
+.row.body { font-family: var(--hand); font-size: var(--fs); }
+.row.date { font-family: var(--hand); font-size: var(--fs); color: var(--date-ink); letter-spacing: .015em; }
+.row.title { font-family: var(--hand); font-size: calc(var(--fs) + 7px); color: var(--ink); }
+.row.sig > span { text-align: right; padding-right: 4px; }
+.row .dash { font-family: "LXGW WenKai"; display: inline; }
+.row.sig { font-family: var(--hand); font-size: calc(var(--fs) + 1px); color: var(--ink-2); }
+.folio {
+  position: absolute; bottom: 20px; font: 500 12px/1 var(--ui); color: var(--ink-3);
+  letter-spacing: .08em; font-variant-numeric: tabular-nums; text-align: center;
+}
+
+/* ── Open-book navigation & close pills (warm porcelain / parchment with #D96832 active accent) ── */
+.corner { position: absolute; bottom: 12px; width: 42px; height: 30px; z-index: 3; border-radius: 999px; }
+.corner.next { right: 16px; }
+.corner.prev { left: 16px; }
+.corner .ear {
+  position: absolute; inset: 0; border-radius: 999px;
+  background: rgba(255, 252, 246, .90);
+  border: 1px solid rgba(90, 62, 30, .14);
+  box-shadow: 0 2px 8px rgba(40, 24, 12, .07), inset 0 1px 0 rgba(255, 255, 255, .85);
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.corner svg {
+  position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px;
+  stroke: var(--ink-2); stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke .15s ease, transform .15s ease;
+}
+.corner:not([disabled]):hover .ear {
+  background: var(--accent-wash);
+  border-color: rgba(217, 104, 50, .42);
+  box-shadow: 0 4px 12px rgba(217, 104, 50, .15), inset 0 1px 0 rgba(255, 255, 255, .9);
+  transform: translateY(-1px);
+}
+.corner:not([disabled]):active .ear {
+  background: #FCE5D6; border-color: var(--accent); transform: translateY(0);
+}
+.corner:not([disabled]):hover svg { stroke: var(--accent-ink); }
+.corner.next:not([disabled]):hover svg { transform: translateX(1px); }
+.corner.prev:not([disabled]):hover svg { transform: translateX(-1px); }
+.corner[disabled] .ear, .corner[disabled] svg { display: none; }
+.corner:focus-visible .ear { outline: 2px solid var(--accent); outline-offset: 2px; }
+.corner:focus-visible svg { stroke: var(--accent); }
+.book.is-turning .corner { opacity: 0; }
+
+.close {
+  position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; border-radius: 999px;
+  display: grid; place-items: center; z-index: 4;
+  background: var(--x-bg-rest, rgba(255, 252, 246, .86));
+  border: 1px solid var(--x-line, rgba(90, 62, 30, .13));
+  box-shadow: var(--x-sh, 0 2px 7px rgba(40, 24, 12, .06), inset 0 1px 0 rgba(255, 255, 255, .8));
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.close svg {
+  width: 11px; height: 11px; stroke: var(--x, var(--ink-2)); stroke-width: 1.65; fill: none; stroke-linecap: round;
+  transition: stroke .15s ease;
+}
+.close:hover {
+  background: var(--x-bg, var(--accent-wash));
+  border-color: var(--x-line-hi, rgba(217, 104, 50, .38));
+  box-shadow: var(--x-sh-hi, 0 3px 10px rgba(217, 104, 50, .14));
+}
+.close:hover svg { stroke: var(--x-hi, var(--accent-ink)); }
+.close:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; }
+
+.ribbon {
+  position: absolute; left: 50%; top: -10px; width: 15px; height: 76px; margin-left: 12px; z-index: 2;
+  background: linear-gradient(90deg, #913D1C, #B95027 48%, #8F3B1B);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
+  filter: drop-shadow(1px 2px 2px rgba(60, 26, 10, .24));
+}
+
+/* Page curl: the WebGL canvas sits exactly over the two pages, under the ribbon, corners and close button. */
+.curl { position: absolute; left: 11px; top: 10px; width: 1038px; height: 771px; pointer-events: none; display: none; z-index: 1; }
+.book.is-turning .curl { display: block; }
+
+/* ── Closed book: cover A, warm terracotta-honey cloth with blind-debossed border & embossed title ── */
+/* .cover holds the cover button and its close button as siblings (no nested interactive elements). */
+.cover { position: absolute; left: 277px; top: 6px; width: 530px; height: 796px; }
+.closed { position: absolute; inset: 0; }
+.cover, .flap {
+  --text: #F4E6D2; --strong: #FAF0E1; --focus: #FAF0E1;
+  --x: #F4E6D2; --x-hi: #FFF8EE;
+  --x-bg-rest: rgba(255, 246, 232, .10); --x-line: rgba(255, 246, 232, .18);
+  --x-bg: rgba(217, 104, 50, .38); --x-line-hi: rgba(255, 246, 232, .38);
+  --x-sh: 0 2px 8px rgba(24, 12, 4, .18); --x-sh-hi: 0 4px 12px rgba(24, 12, 4, .24);
+}
+.closed .thick, .face {
+  position: absolute; border-radius: 5px 12px 12px 5px;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), box-shadow .22s ease;
+}
+.closed .thick {
+  left: 3px; right: -4px; top: 3px; bottom: -5px; background: #5E3420;
+  box-shadow: 0 3px 6px rgba(40,24,12,.26), 0 18px 34px -8px rgba(40,24,12,.38);
+}
+.face {
+  inset: 0; overflow: hidden;
+  background: var(--linen), linear-gradient(162deg, #9A5833, #8C4D2B 52%, #7F4324);
+  box-shadow: inset 0 1px 0 rgba(255,248,236,.20), inset 0 -1px 0 rgba(0,0,0,.22), inset -1px 0 0 rgba(0,0,0,.16);
+}
+.face::after {
+  content: ""; position: absolute; inset: 14px 14px 14px 44px; border-radius: 3px 8px 8px 3px;
+  border: 1px solid rgba(246, 235, 218, .12); pointer-events: none;
+}
+.face > * { position: absolute; }
+.closed[role="button"]:hover .face,
+.closed[role="button"]:hover .thick { transform: translateY(-2px); }
+.closed[role="button"]:hover .thick { box-shadow: 0 5px 10px rgba(40,24,12,.26), 0 24px 38px -8px rgba(40,24,12,.42); }
+.closed[role="button"]:hover .msg .hint {
+  background: rgba(217, 104, 50, .34); border-color: rgba(250, 240, 225, .42); color: #FFF8EE;
+}
+.closed .focusring { position: absolute; inset: 9px; border-radius: 6px; box-shadow: 0 0 0 2px var(--focus); display: none; z-index: 6; pointer-events: none; }
+.closed:focus-visible .focusring { display: block; }
+.cover .close { top: 14px; right: 14px; }
+.face .spine-shade { left: 0; top: 0; bottom: 0; width: 26px; background: linear-gradient(90deg, rgba(0,0,0,.24), rgba(255,255,255,.06) 45%, rgba(0,0,0,.07)); }
+.face .hinge { left: 26px; top: 0; bottom: 0; width: 7px; background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.11) 55%, transparent); }
+/* One line sits at the design's top 262; a long name wraps and grows upward from the same baseline, above the mark;
+   fitTitle() in diary.js steps the size down once it would reach the safe top under the close button. */
+.face .title {
+  left: 33px; right: 0; bottom: 474px; padding: 0 32px; text-align: center;
+  font: 42px/60px var(--hand); letter-spacing: .08em; color: #F7ECDA;
+  text-wrap: balance; overflow-wrap: anywhere;
+  text-shadow: 0 -1px 0 rgba(40,16,4,.50), 0 1px 0 rgba(255,255,255,.12);
+}
+.face .mark { left: 263px; top: 338px; width: 36px; height: 1px; background: rgba(246,235,218,.58); }
+.face .msg { z-index: 2; left: 33px; right: 0; bottom: 88px; padding: 0 56px; text-align: center; }
+.face .msg:has(.h) {
+  left: 73px; right: 40px; bottom: 72px; padding: 16px 22px; border-radius: 16px;
+  background: rgba(34, 17, 7, .26); border: 1px solid rgba(246, 235, 218, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 232, .08), 0 8px 20px rgba(24, 12, 4, .18);
+}
+.msg .hint {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 7px 20px; border-radius: 999px;
+  background: rgba(255, 246, 232, .11); border: 1px solid rgba(246, 235, 218, .24);
+  box-shadow: 0 2px 8px rgba(24, 12, 4, .14), inset 0 1px 0 rgba(255, 248, 236, .12);
+  font: 500 13px/1.4 var(--ui); letter-spacing: .10em; color: var(--strong);
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.msg .h { font: 600 15px/1.5 var(--ui); color: var(--strong); }
+.msg .b { margin-top: 5px; font: 13.5px/1.7 var(--ui); color: var(--text); text-wrap: balance; }
+
+/* ── Opening: the cover turns left about the spine while the book slides right by half a page ── */
+.stage { position: absolute; left: 12px; top: 6px; width: 1060px; height: 796px; perspective: 2400px; }
+.stage > .book { left: 0; top: 0; clip-path: inset(-24px -24px -32px 530px); }
+.flap { position: absolute; left: 530px; top: 0; width: 530px; height: 796px; transform-origin: 0 50%; transform-style: preserve-3d; z-index: 8; }
+.flap > .face, .flap > .back { backface-visibility: hidden; }
+.flap > .back { position: absolute; inset: 0; overflow: hidden; transform: rotateY(180deg); }
+.flap > .back > .book { left: 0; top: 0; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .corner .ear, .corner svg, .close, .close svg, .closed .thick, .face, .msg .hint { transition: none; }
+}
+
+:root[data-painted] {
+  --accent: var(--hue); --accent-ink: var(--hue);
+  --accent-wash: color-mix(in srgb, var(--hue) 8%, white);
+  --accent-soft: color-mix(in srgb, var(--hue) 14%, transparent);
+}

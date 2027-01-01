@@ -1,0 +1,646 @@
+{
+  "version": 2,
+  "root": {
+    "type": "priority",
+    "id": "default",
+    "children": [
+      {
+        "type": "guard",
+        "when": {"all":[{"event":"grab"},{"fact":"space","equals":"desktop"}]},
+        "child": {
+          "type": "sequence",
+          "children": [
+            {"type":"action","name":"remember","args":{"key":"lastIdle","value":"interaction"}},
+            {"type":"action","name":"runScript","args":{"bucket":"grabbed"}}
+          ]
+        },
+        "id": "grab",
+        "label": "被拎起，取消自主动作，可说一句"
+      },
+      {
+        "type": "guard",
+        "when": {"event":"nestChanged"},
+        "child": {"type":"action","name":"play","args":{"clip":"idle","until":"painted_awake"}},
+        "id": "nest-changed",
+        "label": "小窝移开，回地面待机"
+      },
+      {
+        "type": "guard",
+        "when": {"all":[{"event":"release"},{"fact":"space","equals":"desktop"}]},
+        "child": {
+          "type": "sequence",
+          "label": "落地",
+          "children": [
+            {"type":"action","name":"play","args":{"clip":"idle","until":"painted_awake"}},
+            {"type":"action","name":"remember","args":{"key":"lastIdle","value":"interaction"}},
+            {
+              "type": "fallback",
+              "children": [
+                {"type":"action","name":"runScript","args":{"bucket":"dropped"}},
+                {"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}
+              ]
+            }
+          ]
+        },
+        "id": "release",
+        "label": "落地后恢复桌面待机"
+      },
+      {
+        "type": "guard",
+        "when": {"all":[{"event":"desktopPetEnd"},{"fact":"space","equals":"desktop"}]},
+        "child": {
+          "type": "sequence",
+          "label": "回到待机",
+          "children": [
+            {"type":"action","name":"play","args":{"clip":"idle","until":"painted_awake"}},
+            {"type":"action","name":"remember","args":{"key":"lastIdle","value":"interaction"}},
+            {
+              "type": "fallback",
+              "children": [
+                {"type":"action","name":"runScript","args":{"bucket":"petted"}},
+                {"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}
+              ]
+            }
+          ]
+        },
+        "id": "pet-end",
+        "label": "摸头结束"
+      },
+      {
+        "type": "guard",
+        "when": {"all":[{"event":"desktopPetStart"},{"fact":"space","equals":"desktop"}]},
+        "child": {
+          "type": "sequence",
+          "label": "播放摸头反应",
+          "children": [
+            {
+              "type": "fallback",
+              "label": "睡着才叫醒",
+              "children": [
+                {
+                  "type": "guard",
+                  "when": {"not":{"fact":"asleep","equals":true}},
+                  "child": {"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}
+                },
+                {
+                  "type": "sequence",
+                  "label": "等画面醒来，开始小睡冷却",
+                  "children": [
+                    {"type":"action","name":"play","args":{"clip":"idle","until":"painted_awake"}},
+                    {"type":"action","name":"markTime","args":{"key":"desktopWake"}}
+                  ]
+                }
+              ]
+            },
+            {"type":"action","name":"remember","args":{"key":"lastIdle","value":"interaction"}},
+            {
+              "type": "fallback",
+              "label": "优先摸头素材，缺少时尝试开心动作",
+              "children": [
+                {
+                  "type": "guard",
+                  "when": {"fact":"canPlay.petted","equals":true},
+                  "child": {
+                    "type": "repeat",
+                    "when": {"fact":"petting","equals":true},
+                    "child": {"type":"action","name":"play","args":{"clip":"petted","until":"completed"}}
+                  }
+                },
+                {
+                  "type": "guard",
+                  "when": {"fact":"canPlay.happy","equals":true},
+                  "child": {
+                    "type": "repeat",
+                    "when": {"fact":"petting","equals":true},
+                    "child": {"type":"action","name":"play","args":{"clip":"happy","until":"completed"}}
+                  }
+                },
+                {"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}
+              ]
+            }
+          ]
+        },
+        "id": "pet-start",
+        "label": "被摸头",
+        "restart": true
+      },
+      {
+        "id": "poke",
+        "type": "guard",
+        "when": {"event":"desktopPoke"},
+        "child": {
+          "type": "sequence",
+          "children": [
+            {
+              "type": "fallback",
+              "children": [
+                {
+                  "type": "guard",
+                  "when": {"not":{"fact":"asleep","equals":true}},
+                  "child": {"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}
+                },
+                {
+                  "type": "sequence",
+                  "children": [
+                    {"type":"action","name":"play","args":{"clip":"idle","until":"painted_awake"}},
+                    {"type":"action","name":"markTime","args":{"key":"desktopWake"}}
+                  ]
+                }
+              ]
+            },
+            {"type":"action","name":"remember","args":{"key":"lastIdle","value":"interaction"}},
+            {
+              "type": "fallback",
+              "children": [
+                {
+                  "type": "guard",
+                  "when": {"fact":"modelReady","equals":true},
+                  "child": {"type":"action","name":"chatter","args":{"trigger":"poke"}}
+                },
+                {"type":"action","name":"runScript","args":{"bucket":"poke"}},
+                {"type":"subtree","name":"poke-reaction"}
+              ]
+            }
+          ]
+        },
+        "restart": true
+      },
+      {
+        "type": "guard",
+        "when": {"all":[{"event":"food"},{"fact":"foodAvailable","equals":true}]},
+        "child": {
+          "type": "sequence",
+          "children": [
+            {"type":"fallback","children":[
+              {"type":"action","name":"runScript","args":{"bucket":"food"}},
+              {"type":"subtree","name":"chase-and-eat"}
+            ]},
+            {"type":"subtree","name":"fed"}
+          ]
+        },
+        "id": "chase-food",
+        "label": "看见食物，到桌面追上并吃掉"
+      },
+      {
+        "type": "guard",
+        "when": {"event":"nestDrop"},
+        "child": {
+          "type": "fallback",
+          "children": [{"type":"action","name":"runScript","args":{"bucket":"nestDrop"}},{"type":"subtree","name":"nest-rest"}]
+        },
+        "id": "nest-drop",
+        "label": "拖到小窝，趴下休息"
+      },
+      {
+        "type": "guard",
+        "when": {
+          "all": [{"event":"calledOut"},{"fact":"space","equals":"wallpaper"},{"fact":"desktopAvailable","equals":true}]
+        },
+        "child": {
+          "type": "fallback",
+          "children": [
+            {"type":"action","name":"runScript","args":{"bucket":"calledOut"}},
+            {
+              "type": "sequence",
+              "label": "到桌面以后再回应",
+              "children": [
+                {"type":"action","name":"switchSpace","args":{"to":"desktop"}},
+                {
+                  "type": "fallback",
+                  "label": "有片段才表演",
+                  "children": [
+                    {
+                      "type": "weighted",
+                      "label": "随机选可用动作",
+                      "choices": [
+                        {
+                          "weight": 1,
+                          "when": {"fact":"canPlay.happy","equals":true},
+                          "node": {"type":"action","name":"play","args":{"clip":"happy","until":"completed"}}
+                        },
+                        {
+                          "weight": 1,
+                          "when": {"fact":"canPlay.meow","equals":true},
+                          "node": {"type":"action","name":"play","args":{"clip":"meow","until":"completed"}}
+                        },
+                        {
+                          "weight": 1,
+                          "when": {"fact":"canPlay.stretch","equals":true},
+                          "node": {"type":"action","name":"play","args":{"clip":"stretch","until":"completed"}}
+                        }
+                      ]
+                    },
+                    {"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}
+                  ]
+                },
+                {"type":"action","name":"play","args":{"clip":"idle","until":"settled"}},
+                {
+                  "type": "weighted",
+                  "label": "约三分之一机会进行原有碎碎念",
+                  "choices": [
+                    {"weight":1,"node":{"type":"action","name":"chatter","args":{"trigger":"poke"}}},
+                    {"weight":2,"node":{"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "id": "call-out",
+        "label": "双击桌面，从壁纸出来"
+      },
+      {
+        "id": "wall-poke",
+        "type": "guard",
+        "when": {"event":"wallpaperPoke"},
+        "child": {
+          "type": "sequence",
+          "children": [
+            {
+              "type": "fallback",
+              "children": [
+                {
+                  "type": "guard",
+                  "when": {"not":{"fact":"asleep","equals":true}},
+                  "child": {"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}
+                },
+                {
+                  "type": "sequence",
+                  "children": [
+                    {"type":"action","name":"play","args":{"clip":"idle","until":"painted_awake"}},
+                    {"type":"action","name":"markTime","args":{"key":"wallpaperWake"}}
+                  ]
+                }
+              ]
+            },
+            {"type":"action","name":"remember","args":{"key":"lastIdle","value":"interaction"}},
+            {
+              "type": "fallback",
+              "children": [
+                {
+                  "type": "guard",
+                  "when": {"fact":"modelReady","equals":true},
+                  "child": {"type":"action","name":"chatter","args":{"trigger":"poke"}}
+                },
+                {"type":"action","name":"runScript","args":{"bucket":"poke"}},
+                {"type":"subtree","name":"poke-reaction"}
+              ]
+            }
+          ]
+        },
+        "restart": true
+      },
+      {
+        "id": "greet",
+        "type": "guard",
+        "when": {"event":"appeared"},
+        "child": {
+          "type": "fallback",
+          "children": [
+            {"type":"action","name":"runScript","args":{"bucket":"greet"}},
+            {"type":"action","name":"play","args":{"clip":"idle","until":"settled"}}
+          ]
+        }
+      },
+      {"id":"fed","type":"guard","when":{"event":"fed"},"child":{"type":"subtree","name":"fed"}},
+      {"id":"leave","type":"guard","when":{"event":"leave"},"child":{"type":"subtree","name":"leave"}},
+      {"id":"come-out","type":"guard","when":{"event":"comeOut"},"child":{"type":"subtree","name":"come-out"}},
+      {
+        "type": "guard",
+        "when": {"any":[{"event":"autonomyPerform"},{"event":"autonomyMove"},{"event":"autonomySwitchSpace"}]},
+        "child": {"type":"action","name":"runProposal"},
+        "id": "model-proposal",
+        "label": "接受模型提出的表演、移动或换场"
+      },
+      {
+        "type": "guard",
+        "when": {
+          "all": [
+            {"event":"spacePolicy"},
+            {"fact":"space","equals":"wallpaper"},
+            {"not":{"any":[{"fact":"localHour","gte":23},{"fact":"localHour","lt":7}]}},
+            {"fact":"fullscreenExited","equals":true},
+            {"fact":"desktopAvailable","equals":true}
+          ]
+        },
+        "child": {"type":"subtree","name":"come-out"},
+        "id": "exit-fullscreen",
+        "label": "白天退出全屏，回桌面"
+      },
+      {
+        "type": "guard",
+        "when": {
+          "all": [
+            {"event":"spacePolicy"},
+            {"fact":"space","equals":"wallpaper"},
+            {"not":{"any":[{"fact":"localHour","gte":23},{"fact":"localHour","lt":7}]}},
+            {"fact":"occludedForMs","gte":1800000},
+            {"not":{"fact":"elapsed.occlusionRoll","lt":1800000}},
+            {"fact":"desktopAvailable","equals":true}
+          ]
+        },
+        "child": {
+          "type": "sequence",
+          "label": "限制查看频率，再抽签",
+          "children": [
+            {"type":"action","name":"markTime","args":{"key":"occlusionRoll"}},
+            {
+              "type": "weighted",
+              "label": "遮挡后等概率决定去留",
+              "choices": [
+                {"weight":1,"node":{"type":"subtree","name":"come-out"}},
+                {"weight":1,"node":{"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}}
+              ]
+            }
+          ]
+        },
+        "id": "blocked-wall",
+        "label": "壁纸被遮住太久，白天偶尔回桌面"
+      },
+      {
+        "type": "guard",
+        "when": {
+          "all": [
+            {"event":"spacePolicy"},
+            {"fact":"space","equals":"desktop"},
+            {"fact":"idleForMs","gte":1200000},
+            {"fact":"sinceTravelMs","gte":60000},
+            {"not":{"fact":"elapsed.lastRest","lt":1200000}},
+            {"not":{"fact":"held","equals":true}},
+            {"not":{"fact":"petting","equals":true}}
+          ]
+        },
+        "child": {"type":"subtree","name":"rest-destination"},
+        "id": "long-idle-rest",
+        "label": "桌面很久没有互动，选择一处休息"
+      },
+      {
+        "type": "guard",
+        "when": {
+          "all": [
+            {"event":"spacePolicy"},
+            {"fact":"space","equals":"wallpaper"},
+            {"not":{"fact":"occluded","equals":true}},
+            {"not":{"fact":"elapsed.wallpaperWake","lt":600000}},
+            {"not":{"fact":"asleep","equals":true}},
+            {"fact":"canPlay.sleep","equals":true},
+            {
+              "any": [{"any":[{"fact":"localHour","gte":23},{"fact":"localHour","lt":7}]},{"fact":"idleForMs","gte":600000}]
+            }
+          ]
+        },
+        "child": {"type":"action","name":"play","args":{"clip":"sleep","until":"painted_sleep"}},
+        "id": "wall-sleep",
+        "label": "壁纸休息，夜间或十分钟没互动就睡"
+      },
+      {
+        "type": "guard",
+        "when": {
+          "all": [
+            {"event":"spacePolicy"},
+            {"fact":"space","equals":"wallpaper"},
+            {"not":{"fact":"occluded","equals":true}},
+            {"not":{"fact":"elapsed.wallpaperWake","lt":600000}},
+            {"not":{"any":[{"fact":"localHour","gte":23},{"fact":"localHour","lt":7}]}},
+            {"not":{"fact":"idleForMs","gte":600000}},
+            {"not":{"fact":"asleep","equals":true}},
+            {"not":{"fact":"resting","equals":true}},
+            {"fact":"canPlay.lie","equals":true}
+          ]
+        },
+        "child": {"type":"action","name":"play","args":{"clip":"lie","until":"settled"}},
+        "id": "wall-lie",
+        "label": "白天有趴卧片段时用它休息"
+      },
+      {
+        "id": "idle",
+        "type": "guard",
+        "when": {
+          "all": [
+            {"event":"idle"},
+            {"not":{"fact":"held","equals":true}},
+            {"not":{"fact":"petting","equals":true}},
+            {"not":{"fact":"asleep","equals":true}},
+            {"not":{"fact":"occluded","equals":true}}
+          ]
+        },
+        "child": {
+          "type": "sequence",
+          "children": [
+            {
+              "type": "fallback",
+              "children": [
+                {
+                  "type": "guard",
+                  "when": {"fact":"activityLevel","equals":"active"},
+                  "child": {"type":"action","name":"wait","args":{"minMs":15000,"maxMs":40000}}
+                },
+                {
+                  "type": "guard",
+                  "when": {"fact":"activityLevel","equals":"calm"},
+                  "child": {"type":"action","name":"wait","args":{"minMs":45000,"maxMs":120000}}
+                },
+                {"type":"action","name":"wait","args":{"minMs":25000,"maxMs":60000}}
+              ]
+            },
+            {
+              "type": "fallback",
+              "children": [
+                {"type":"action","name":"runScript","args":{"bucket":"idle"}},
+                {"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "subtrees": {
+    "chase-and-eat": {
+      "type": "sequence",
+      "children": [
+        {
+          "type": "fallback",
+          "children": [
+            {
+              "type": "guard",
+              "when": {"not":{"all":[{"fact":"space","equals":"wallpaper"},{"fact":"asleep","equals":true}]}},
+              "child": {"type":"action","name":"wait","args":{"minMs":0}}
+            },
+            {"type":"action","name":"play","args":{"clip":"idle","until":"painted_awake"}}
+          ]
+        },
+        {"type":"action","name":"switchSpace","args":{"to":"desktop"}},
+        {"type":"action","name":"chaseFood"},
+        {"type":"action","name":"eatFood"},
+        {"type":"fallback","children":[
+          {"type":"action","name":"play","args":{"clip":"idle"}},
+          {"type":"action","name":"wait","args":{"minMs":0}}
+        ]}
+      ]
+    },
+    "poke-reaction": {
+      "type": "sequence",
+      "children": [
+        {
+          "type": "fallback",
+          "children": [
+            {
+              "type": "weighted",
+              "label": "避开上一段反应",
+              "choices": [
+                {
+                  "weight": 1,
+                  "when": {"all":[{"fact":"canPlay.meow","equals":true},{"not":{"fact":"memory.lastDesktopShort","equals":"meow"}}]},
+                  "node": {
+                    "type": "sequence",
+                    "label": "meow",
+                    "children": [
+                      {"type":"action","name":"play","args":{"clip":"meow","until":"completed"}},
+                      {"type":"action","name":"remember","args":{"key":"lastDesktopShort","value":"meow"}}
+                    ]
+                  }
+                },
+                {
+                  "weight": 1,
+                  "when": {"all":[{"fact":"canPlay.happy","equals":true},{"not":{"fact":"memory.lastDesktopShort","equals":"happy"}}]},
+                  "node": {
+                    "type": "sequence",
+                    "label": "happy",
+                    "children": [
+                      {"type":"action","name":"play","args":{"clip":"happy","until":"completed"}},
+                      {"type":"action","name":"remember","args":{"key":"lastDesktopShort","value":"happy"}}
+                    ]
+                  }
+                },
+                {
+                  "weight": 1,
+                  "when": {"all":[{"fact":"canPlay.wave","equals":true},{"not":{"fact":"memory.lastDesktopShort","equals":"wave"}}]},
+                  "node": {
+                    "type": "sequence",
+                    "label": "wave",
+                    "children": [
+                      {"type":"action","name":"play","args":{"clip":"wave","until":"completed"}},
+                      {"type":"action","name":"remember","args":{"key":"lastDesktopShort","value":"wave"}}
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "weighted",
+              "label": "随机选可用动作",
+              "choices": [
+                {
+                  "weight": 1,
+                  "when": {"fact":"canPlay.meow","equals":true},
+                  "node": {"type":"action","name":"play","args":{"clip":"meow","until":"completed"}}
+                },
+                {
+                  "weight": 1,
+                  "when": {"fact":"canPlay.happy","equals":true},
+                  "node": {"type":"action","name":"play","args":{"clip":"happy","until":"completed"}}
+                },
+                {
+                  "weight": 1,
+                  "when": {"fact":"canPlay.wave","equals":true},
+                  "node": {"type":"action","name":"play","args":{"clip":"wave","until":"completed"}}
+                }
+              ]
+            },
+            {"type":"action","name":"wait","args":{"minMs":0,"maxMs":0}}
+          ]
+        },
+        {"type":"action","name":"play","args":{"clip":"idle","until":"settled"}}
+      ]
+    },
+    "rest-destination": {
+      "type": "sequence",
+      "label": "在小窝、壁纸或原地休息",
+      "children": [
+        {"type":"action","name":"markTime","args":{"key":"lastRest"}},
+        {"type":"action","name":"remember","args":{"key":"lastIdle","value":"lie"}},
+        {
+          "type": "fallback",
+          "children": [
+            {
+              "type": "weighted",
+              "choices": [
+                {
+                  "weight": 3,
+                  "when": {"all":[{"fact":"nestAvailable","equals":true},{"fact":"canWalk","equals":true}]},
+                  "node": {
+                    "type": "sequence",
+                    "label": "走到小窝，再趴下",
+                    "children": [{"type":"action","name":"moveToNest"},{"type":"subtree","name":"nest-rest"}]
+                  }
+                },
+                {"weight":1,"when":{"fact":"wallpaperAvailable","equals":true},"node":{"type":"subtree","name":"leave"}}
+              ]
+            },
+            {
+              "type": "guard",
+              "when": {"fact":"canPlay.lie","equals":true},
+              "child": {
+                "type": "sequence",
+                "children": [
+                  {"type":"action","name":"play","args":{"clip":"lie","until":"settled"}},
+                  {"type":"action","name":"wait","args":{"minMs":12000,"maxMs":20000}},
+                  {"type":"action","name":"play","args":{"clip":"idle","until":"settled"}}
+                ]
+              }
+            },
+            {"type":"action","name":"play","args":{"clip":"idle","until":"settled"}}
+          ]
+        }
+      ]
+    },
+    "nest-rest": {
+      "type": "sequence",
+      "label": "在小窝趴一会儿，再睡一会儿",
+      "children": [
+        {"type":"action","name":"play","args":{"clip":"lie","until":"settled","atNest":true}},
+        {"type":"action","name":"wait","args":{"minMs":12000,"maxMs":20000}},
+        {
+          "type": "fallback",
+          "children": [
+            {
+              "type": "guard",
+              "when": {"all":[{"fact":"nestAvailable","equals":true},{"fact":"canPlay.sleep","equals":true}]},
+              "child": {
+                "type": "sequence",
+                "children": [
+                  {"type":"action","name":"play","args":{"clip":"sleep","until":"painted_sleep","atNest":true}},
+                  {"type":"action","name":"wait","args":{"minMs":45000,"maxMs":90000}}
+                ]
+              }
+            },
+            {"type":"action","name":"wait","args":{"minMs":0}}
+          ]
+        },
+        {"type":"action","name":"play","args":{"clip":"idle","until":"painted_awake"}}
+      ]
+    },
+    "fed": {
+      "type": "fallback",
+      "children": [
+        {"type":"action","name":"runScript","args":{"bucket":"fed"}},
+        {"type":"action","name":"play","args":{"clip":"idle","until":"settled"}}
+      ]
+    },
+    "leave": {
+      "type": "fallback",
+      "children": [
+        {"type":"action","name":"runScript","args":{"bucket":"leave"}},
+        {"type":"action","name":"switchSpace","args":{"to":"wallpaper"}}
+      ]
+    },
+    "come-out": {
+      "type": "fallback",
+      "children": [
+        {"type":"action","name":"runScript","args":{"bucket":"comeOut"}},
+        {"type":"action","name":"switchSpace","args":{"to":"desktop"}}
+      ]
+    }
+  }
+}

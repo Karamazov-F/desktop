@@ -1,0 +1,16 @@
+{
+  "single": {
+    "name": "One card · Focus",
+    "positions": [
+      "tarot.position.focus"
+    ]
+  },
+  "three": {
+    "name": "Three cards · Current / Obstacle / Advice",
+    "positions": [
+      "tarot.position.current",
+      "tarot.position.obstacle",
+      "tarot.position.advice"
+    ]
+  }
+}

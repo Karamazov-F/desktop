@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: file: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title data-i18n="memories.page_title"></title>
+<link rel="stylesheet" href="night-lamp.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="preload" href="fonts/LXGWWenKai-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page-tokens.css">
+<link rel="stylesheet" href="page-components.css">
+<link rel="stylesheet" href="memories.css">
+<link rel="stylesheet" href="workspace-scrollbar.css">
+<link rel="stylesheet" href="./appearance.css">
+<link rel="stylesheet" href="./appearance-workspace.css">
+<script src="./appearance.js"></script>
+</head>
+<body class="window-page paper-page memories-page">
+<div class="page">
+<main class="sheet">
+<header class="hero">
+<div class="tile" id="tile" hidden></div>
+<div class="hero-txt">
+<h1 class="title" id="title"></h1>
+<p class="status" id="status" role="status" aria-live="polite" hidden></p>
+</div>
+<button class="btn quiet" id="diary" type="button" hidden><i data-icon="book-open"></i><span data-i18n="memories.open_diary"></span></button>
+</header>
+<div class="body" id="body"></div>
+</main>
+</div>
+<template id="blank-art-tpl"><img class="blank-art" src="./assets/memories-empty.png" alt="" draggable="false"></template>
+<script src="error-report.js"></script>
+<script src="../lib/i18n.js"></script>
+<script src="../locales/zh.js"></script>
+<script src="chrome.js"></script>
+<script src="model-entry.js"></script>
+<script src="memories.js"></script>
+</body>
+</html>

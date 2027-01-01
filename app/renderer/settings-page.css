@@ -1,0 +1,73 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: var(--bg-pattern), var(--c-bg); color: var(--c-fg); font: var(--fs-2)/var(--lh-2) var(--font-ui); }
+main { width: min(100%, var(--content-max)); margin-inline: auto; padding: var(--s-5) var(--s-5) var(--s-7); }
+.settings-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-4); }
+h1, h2, h3 { margin: 0 0 var(--s-2); font-weight: var(--fw-strong); }
+h1 { font: var(--fw-strong) var(--fs-4)/var(--lh-4) var(--font-display); margin: 0; }
+h2 { font-size: var(--fs-3); line-height: var(--lh-3); }
+h3 { font-size: var(--fs-2); }
+p { margin: var(--s-2) 0; }
+.hint, small { color: var(--c-fg-2); font-size: var(--fs-1); line-height: var(--lh-1); white-space: pre-line; overflow-wrap: anywhere; }
+.settings-group { padding: var(--s-4) var(--s-5); margin: 0 0 var(--s-4); border: var(--stroke) solid var(--c-line); border-radius: var(--r-m); background: var(--c-surface); }
+button, input, select { font: inherit; color: inherit; border-radius: var(--r-m); min-width: 0; }
+button, input:not([type="checkbox"], [type="range"]), select { border: var(--ctl-border); background: var(--ctl-bg); min-height: var(--ctl-h); padding: var(--s-1) var(--s-3); }
+input[type="range"], progress, meter { accent-color: var(--c-accent); }
+button { cursor: pointer; }
+button:hover:not(:disabled) { background: var(--c-hover); }
+button:disabled, input:disabled, select:disabled { color: var(--c-fg-off); cursor: default; }
+button.primary { background: var(--c-accent); border-color: transparent; color: var(--c-on-accent); }
+button.primary:hover:not(:disabled) { background: var(--c-accent-hover); }
+button.primary:disabled { opacity: .5; }
+button.text-action { border-color: transparent; background: transparent; color: var(--c-accent-text, var(--c-fg)); padding-inline: var(--s-2); }
+button.danger { color: var(--c-bad); }
+:focus-visible { outline: var(--stroke-strong) solid var(--c-focus); outline-offset: var(--stroke-strong); }
+.actions, .hotkey-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-block: var(--s-2); }
+.hotkey-row input { flex: 1 1 12rem; }
+.field { display: grid; gap: var(--s-2); margin-block: var(--s-3); }
+.toggle { position: relative; min-height: var(--hit-min); display: flex; gap: var(--s-3); align-items: center; justify-content: space-between; padding-block: var(--s-2); cursor: pointer; }
+.toggle small { display: block; margin-top: var(--s-1); }
+.toggle input { position: absolute; right: 0; opacity: 0; width: 40px; height: 22px; margin: 0; }
+.toggle i { flex: 0 0 40px; height: 22px; background: var(--c-raised); border: var(--ctl-border); border-radius: var(--r-pill); position: relative; }
+.toggle i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--c-fg-2); }
+.toggle input:checked + i { background: var(--c-accent); border-color: var(--c-accent-text, var(--c-fg)); }
+.toggle input:checked + i::after { left: 21px; background: var(--c-on-accent); }
+.toggle input:focus-visible + i { outline: var(--stroke-strong) solid var(--c-focus); outline-offset: var(--stroke-strong); }
+.toggle input:disabled + i { opacity: .45; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset:disabled { opacity: .6; }
+.settings-search { position: relative; flex: 0 1 240px; }
+.settings-search input { width: 100%; }
+.settings-search ul { z-index: 2; position: absolute; inset-inline: 0; top: 100%; margin: var(--s-1) 0 0; max-height: min(360px, 55vh); overflow-y: auto; list-style: none; border: var(--ctl-border); border-radius: var(--r-m); padding: var(--s-1); background: var(--c-raised); box-shadow: var(--sh-pop); }
+.settings-search li button { width: 100%; text-align: left; border-color: transparent; background: transparent; }
+.settings-search li small { display: block; }
+.settings-search .no-result { padding: var(--s-2); color: var(--c-fg-2); }
+.display-notice, .page-status { border: var(--stroke) solid var(--c-line); border-radius: var(--r-m); background: var(--c-raised); padding: var(--s-2) var(--s-3); }
+.display-notice { color: var(--c-warn); }
+#audio-level { display: block; width: 100%; height: 12px; margin-block: var(--s-2); }
+.field-status[data-error="true"] { color: var(--c-bad); }
+.permission-choice { background: var(--c-raised); padding: var(--s-3); border-radius: var(--r-m); }
+.subpage > h2 { margin-block: var(--s-3) var(--s-4); }
+.modal-back { position: fixed; inset: 0; display: grid; place-items: center; z-index: 3; background: var(--c-scrim); padding: var(--s-4); }
+.modal-card { width: min(100%, 440px); max-height: 100%; overflow: auto; padding: var(--s-5); background: var(--c-raised); border: var(--ctl-border); border-radius: var(--r-l); box-shadow: var(--sh-dialog); }
+.modal-card input { width: 100%; }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--s-2); }
+/* 系统 · 通用 · 界面语言: field laid out like the approved "动画资源" field (label above, 280px
+   control, help below); colours are the paper tokens the dropdown uses. */
+.language-field { --lf-ink: #1F1D1A; --lf-ink-3: #6E675F; --lf-line-2: #D9D3CA; --lf-danger: #A8321F; --lf-ok: #2E7A4E;
+  margin-top: var(--s-3); color: var(--lf-ink); font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; }
+.language-label { display: block; font-size: 13px; line-height: 1.6; font-weight: 600; margin-bottom: 6px; }
+.language-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.language-state { display: inline-flex; align-items: center; gap: 6px; min-height: 20px; font-size: 12.5px; color: var(--lf-ink-3); transition: opacity .4s ease; }
+.language-state:empty { display: none; }
+.language-state.ok { color: var(--lf-ok); }
+.language-state.fade { opacity: 0; }
+.language-state svg { width: 13px; height: 13px; flex: none; }
+.language-spin { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--lf-line-2); border-top-color: var(--lf-ink-3); animation: language-spin .8s linear infinite; }
+@keyframes language-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .language-spin { animation: none; } .language-state { transition: none; } }
+.language-help, .language-error { display: block; max-width: 520px; margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.language-help { color: var(--lf-ink-3); }
+/* Until the real locale arrives the following note keeps its line but is not shown, so it neither flashes nor pushes the page down. */
+.language-help.pending { visibility: hidden; }
+.language-error { color: var(--lf-danger); }

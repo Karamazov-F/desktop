@@ -1,124 +1,210 @@
-const $ = (id) => document.getElementById(id);
-const HK = window.PetHotkeys;
-if (!HK) throw new Error("PetHotkeys missing — check hotkeys.js script tag");
+const { $, showStatus, subpage, t } = window.PetSettings;
+const { label } = window.PetI18n;
+const { renderStatus: paintStatus } = window.PetUserErrors;
+subpage("updates-history", "updates-history-open");
 
-function accelOf(el) {
-  return el.dataset.accel || "";
+const loginStartupSwitch = $("loginStartupEnabled");
+function showLoginStartup(state) {
+  $("login-startup-row").hidden = !state?.available;
+  loginStartupSwitch.checked = state?.enabled === true;
+  loginStartupSwitch.disabled = !state?.available;
 }
-
-function showHotkey(el, raw) {
-  const n = HK.normalize(raw);
-  el.dataset.accel = n;
-  el.value = n ? HK.formatDisplay(n) : "";
-  el.placeholder = n ? HK.formatDisplay(n) : "点击后按下组合键（可清除）";
-}
-
-function fill(s) {
-  $("deepseekEnabled").checked = Boolean(s.deepseekEnabled);
-  $("memoryEnabled").checked = Boolean(s.memoryEnabled);
-  $("visionEnabled").checked = Boolean(s.visionEnabled);
-  $("alwaysOnTop").checked = Boolean(s.alwaysOnTop);
-  $("lifeStream").checked = s.lifeStream === true;
-  $("hideOnFullscreen").checked = s.hideOnFullscreen !== false;
-  $("deepseekBaseUrl").value = s.deepseekBaseUrl || "https://api.deepseek.com";
-  $("deepseekModel").value = s.deepseekModel || "deepseek-flash";
-  $("visionModel").value = s.visionModel || "deepseek-flash";
-  if (!document.activeElement || !document.activeElement.classList.contains("hotkey")) {
-    showHotkey($("hideHotkey"), s.hideHotkey);
-    showHotkey($("voiceHotkey"), s.voiceHotkey);
-  }
-  $("keyHint").textContent = s.hasDeepseekKey
-    ? `已保存 Key：${s.deepseekApiKeyMasked}`
-    : "尚未保存 Key。也可把 Key 放在仓库根目录 secrets.local.json（不会进 git）。";
-}
-
-function bindCapture(el) {
-  el.addEventListener("focus", () => {
-    el.classList.add("recording");
-    el.placeholder = "按下组合键… Esc 取消";
-  });
-  el.addEventListener("blur", () => {
-    el.classList.remove("recording");
-    el.placeholder = accelOf(el) ? HK.formatDisplay(accelOf(el)) : "点击后按下组合键（可清除）";
-  });
-  el.addEventListener("keydown", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.key === "Escape") {
-      el.blur();
-      return;
+let loginStartupRequest = 0;
+let savingLoginStartup = false;
+let loginReadError = false;
+async function readLoginStartup() {
+  const request = ++loginStartupRequest;
+  try {
+    const settings = await window.petApi.getSettings();
+    if (request !== loginStartupRequest) return;
+    showLoginStartup(settings.loginStartup);
+    if (loginReadError && $("status").textContent === t("workspace.action_failed")) showStatus("");
+    loginReadError = false;
+  } catch (_) {
+    if (request !== loginStartupRequest) return;
+    loginStartupSwitch.disabled = true;
+    if (!savingLoginStartup) {
+      loginReadError = true;
+      showStatus({ key: "workspace.action_failed" });
     }
-    if (e.key === "Backspace" || e.key === "Delete") {
-      showHotkey(el, "");
-      return;
-    }
-    const accel = HK.fromKeyboardEvent({
-      code: e.code,
-      key: e.key,
-      ctrlKey: e.ctrlKey,
-      metaKey: e.metaKey,
-      altKey: e.altKey,
-      shiftKey: e.shiftKey,
-    });
-    if (!accel) return;
-    showHotkey(el, accel);
-    el.blur();
-  });
-}
-
-async function init() {
-  fill(await window.petApi.getSettings());
-  window.petApi.onSettingsChanged?.((s) => fill(s));
-}
-
-bindCapture($("hideHotkey"));
-bindCapture($("voiceHotkey"));
-$("clearHideHotkey").addEventListener("click", () => showHotkey($("hideHotkey"), ""));
-$("clearVoiceHotkey").addEventListener("click", () => showHotkey($("voiceHotkey"), ""));
-
-$("save").addEventListener("click", async () => {
-  const hideHotkey = accelOf($("hideHotkey"));
-  const voiceHotkey = accelOf($("voiceHotkey"));
-  if (hideHotkey && voiceHotkey && hideHotkey === voiceHotkey) {
-    $("status").textContent = "隐藏和语音不能用同一组快捷键。";
-    return;
   }
-  const partial = {
-    deepseekEnabled: $("deepseekEnabled").checked,
-    memoryEnabled: $("memoryEnabled").checked,
-    visionEnabled: $("visionEnabled").checked,
-    alwaysOnTop: $("alwaysOnTop").checked,
-    lifeStream: $("lifeStream").checked,
-    hideOnFullscreen: $("hideOnFullscreen").checked,
-    deepseekBaseUrl: $("deepseekBaseUrl").value.trim(),
-    deepseekModel: $("deepseekModel").value.trim(),
-    visionModel: $("visionModel").value.trim(),
-    hideHotkey,
-    voiceHotkey,
-  };
-  const key = $("deepseekApiKey").value.trim();
-  if (key) partial.deepseekApiKey = key;
-  const next = await window.petApi.saveSettings(partial);
-  $("deepseekApiKey").value = "";
-  fill(next);
-  const bind = next.hotkeyBind || {};
-  const failed = [];
-  if (voiceHotkey && bind.voice === false) failed.push("语音");
-  if (hideHotkey && bind.hide === false) failed.push("隐藏/显示");
-  $("status").textContent = failed.length
-    ? `已保存，但${failed.join("、")}快捷键注册失败（可能被系统或其他软件占用）。`
-    : "已保存。快捷键立即生效。";
+}
+readLoginStartup();
+// Another copy may have taken ownership while this page was in the background.
+window.addEventListener("focus", () => {
+  if (!savingLoginStartup) readLoginStartup();
 });
+loginStartupSwitch.addEventListener("change", async () => {
+  loginStartupRequest++;
+  savingLoginStartup = true;
+  loginStartupSwitch.disabled = true;
+  try {
+    const result = await window.petApi.saveSettings({ loginStartupEnabled: loginStartupSwitch.checked });
+    if (result?.loginStartup) showLoginStartup(result.loginStartup);
+    else {
+      loginStartupSwitch.checked = !loginStartupSwitch.checked;
+      showStatus(result?.settingsError || { key: "settings.login_startup.failed" });
+      await readLoginStartup();
+    }
+  } catch (_) {
+    loginStartupSwitch.checked = !loginStartupSwitch.checked;
+    showStatus({ key: "settings.login_startup.failed" });
+    await readLoginStartup();
+  } finally {
+    savingLoginStartup = false;
+  }
+});
+
+const forgetModal = $("forget-modal");
+const forgetPhrase = $("forget-phrase");
+const forgetConfirm = $("forget-confirm");
+forgetModal.role = "dialog";
+forgetModal.ariaModal = "true";
+let forgetPending = false;
+let forgetPackId = null;
+let forgetOpenId = 0;
+let forgetOpener = null;
+
+function forgetPhraseAccepted(value) {
+  return typeof value === "string" && value.trim().toLowerCase() === "goodbye";
+}
+
+function forgetTabStops() {
+  return [forgetPhrase, $("forget-cancel"), forgetConfirm].filter((el) => el && !el.disabled);
+}
+
+function clearForgetStatus() {
+  paintStatus($("forget-status"), "");
+}
+
+function closeForget() {
+  const opener = forgetOpener;
+  forgetOpenId += 1;
+  forgetPackId = null;
+  forgetOpener = null;
+  forgetModal.hidden = true;
+  forgetPhrase.value = "";
+  forgetConfirm.disabled = true;
+  clearForgetStatus();
+  opener?.focus();
+}
 
 $("clearMem").addEventListener("click", async () => {
-  await window.petApi.clearMemory();
-  $("status").textContent = "当前角色记忆已清空。";
+  const openId = ++forgetOpenId;
+  try {
+    const pack = await window.petApi.getCurrentPack();
+    if (openId !== forgetOpenId) return;
+    if (!pack?.id) {
+      showStatus({ key: 'memories.clear.no_role' });
+      return;
+    }
+    forgetPackId = pack.id;
+    label($("forget-pack"), 'settings.data.current_role', () => ({ name: pack.name || t('menu.default_name') }));
+    clearForgetStatus();
+    forgetPhrase.value = "";
+    forgetConfirm.disabled = true;
+    forgetOpener = $("clearMem");
+    forgetModal.hidden = false;
+    forgetPhrase.focus();
+  } catch (err) {
+    showStatus(String(err?.message || err));
+  }
+});
+$("forget-cancel").addEventListener("click", closeForget);
+// 用按下而不是 click：在框内按下再松手到遮罩上时，click 会落在遮罩上，不应因此关闭。
+forgetModal.addEventListener("mousedown", (e) => {
+  if (e.target === forgetModal) closeForget();
+});
+forgetPhrase.addEventListener("input", () => {
+  forgetConfirm.disabled = !forgetPhraseAccepted(forgetPhrase.value);
+});
+// chrome.js 在冒泡阶段把 Esc 映射成关闭窗口。捕获阶段先处理，弹窗开着时只关弹窗。
+// 组字中的 Esc 留给输入法取消组字：不 preventDefault、不关弹窗，只拦住冒泡，避免关掉设置窗口。
+window.addEventListener("keydown", (e) => {
+  if (forgetModal.hidden) return;
+  if (e.key === "Escape") {
+    if (e.isComposing === true || e.keyCode === 229) {
+      e.stopPropagation();
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    closeForget();
+    return;
+  }
+  if (e.key !== "Tab") return;
+  const stops = forgetTabStops();
+  if (!stops.length) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const current = stops.indexOf(document.activeElement);
+  const next = current < 0
+    ? stops[e.shiftKey ? stops.length - 1 : 0]
+    : stops[(current + (e.shiftKey ? -1 : 1) + stops.length) % stops.length];
+  next.focus();
+}, true);
+$("forget-card").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (forgetPending || !forgetPackId || !forgetPhraseAccepted(forgetPhrase.value)) return;
+  forgetPending = true;
+  forgetConfirm.disabled = true;
+  try {
+    const result = await window.petApi.clearMemory(forgetPackId, forgetPhrase.value);
+    if (!result?.ok) {
+      if (!result?.errorKey && result?.error) throw new Error(result.error);
+      const key = result?.errorKey || 'settings.data.clear_failed';
+      const message = { key, params: result?.errorParams, fallback: () => result?.error !== key && result?.error };
+      showStatus(message);
+      paintStatus($("forget-status"), message);
+      forgetConfirm.disabled = false;
+      return;
+    }
+    closeForget();
+    const notice = typeof result.notice === "string" && result.notice.trim() ? result.notice : "";
+    showStatus(result.noticeKey ? { key: result.noticeKey, fallback: () => notice } : notice || { key: 'settings.data.clear_done' });
+  } catch (err) {
+    const message = String(err?.message || err);
+    showStatus(message);
+    paintStatus($("forget-status"), message);
+    forgetConfirm.disabled = false;
+  } finally {
+    forgetPending = false;
+  }
 });
 
-$("importDpet").addEventListener("click", () => window.petApi.importPack());
-$("importFolder").addEventListener("click", () => window.petApi.importPackFolder());
-$("deps").addEventListener("click", () => window.petApi.openDeps());
 
-init().catch((err) => {
-  $("status").textContent = String(err.message || err);
+$("openPrivacy").addEventListener("click", () => window.petApi.openPrivacy().catch(error => showStatus(error)));
+$("open-help-directory")?.addEventListener("click", async () => {
+  const status = $("help-directory-status");
+  paintStatus(status, "");
+  try {
+    await window.petApi.openHelpDirectory();
+  } catch {
+    paintStatus(status, { key: "support.open_failed" });
+    if (status.hasAttribute("data-reveal-error") && document.activeElement === $("open-help-directory")) {
+      status.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }
 });
+$("exportDiagnostic").addEventListener("click", async () => {
+  const button = $("exportDiagnostic");
+  const status = $("diagnostic-status");
+  button.disabled = true;
+  paintStatus(status, { key: 'settings.diagnostic.preparing' });
+  $("openDiagnosticFolder").hidden = true;
+  try {
+    const result = await window.petApi.exportDiagnostic();
+    paintStatus(status, { key: result.cancelled ? 'settings.diagnostic.cancelled' : result.partial ? 'settings.diagnostic.partial' : 'settings.diagnostic.saved' });
+    $("openDiagnosticFolder").hidden = !result.ok;
+  } catch (_) {
+    paintStatus(status, { key: 'settings.diagnostic.failed' });
+  }
+  finally { button.disabled = false; }
+});
+window.petApi.getDiagnosticStatus().then(last => {
+  const status = $("diagnostic-status");
+  if (!last || status.textContent) return;
+  paintStatus(status, { key: last.partial ? 'settings.diagnostic.last_partial' : 'settings.diagnostic.last_saved' });
+  $("openDiagnosticFolder").hidden = false;
+}).catch(() => {});
+$("openDiagnosticFolder").addEventListener("click", () => window.petApi.openDiagnosticFolder().catch(error => showStatus(error)));

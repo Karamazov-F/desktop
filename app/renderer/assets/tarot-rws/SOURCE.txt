@@ -1,0 +1,42 @@
+Historical Waite–Smith card illustrations
+
+Illustrations: Pamela Colman Smith (1878–1951).
+Deck design: Arthur Edward Waite (1857–1942).
+Original historical Rider / Pam-A edition: 1909–1910.
+This distribution contains the complete 78-card Pam-A scan set uploaded
+by TaionWC to Wikimedia Commons. The Commons category identifies this
+as a single scan set of the historical Pam-A version. Individual file
+description pages identify the illustrations and mark them public domain.
+This is not the 1971 US Games revised deck or a contemporary redrawing.
+
+Collection:
+https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(TaionWC)
+Public Domain Mark 1.0:
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Per-card provenance is in manifest.json: exact Commons description URL,
+download URL, original SHA-1 from the Commons API, verified original
+SHA-256, shipped JPEG SHA-256, source dimensions, license status and
+explicit card-identity mapping. Metadata was checked on 2026-10-08.
+Commons structured metadata is CC0. This notice independently describes
+the provenance rather than reproducing the file pages' licensing prose.
+
+Normalization used Pillow: honor EXIF orientation, convert to RGB,
+proportionally reduce with Lanczos, center the complete image inside a
+640 x 1104 warm ivory canvas, encode JPEG quality 92, no chroma subsampling.
+There is no cropping, recoloring, retouching, artificial aging, new symbol
+generation or replacement of the historical illustrations. Narrow padding
+preserves variations in the original scans' proportions. The source scan's
+paper texture remains; no additional wear has been applied.
+
+The renderer must use the explicit manifest identity and local id.jpg;
+sorting filenames is not a card mapping. Strength is major-08 and Justice
+major-11. Suit court scan numbers 11/12/13/14 map to page/knight/queen/king.
+Only these bundled local images are needed at runtime, with no online fetch.
+Chinese names belong outside the historical illustration so all original
+figures, symbols, signatures and labels remain visible.
+
+The public-domain designation permits reproduction and commercial reuse
+of these historical illustrations where applicable. It does not grant
+rights to modern revised artwork, branded packaging or trademarks; this
+application makes no claim to be an official Rider or US Games product.

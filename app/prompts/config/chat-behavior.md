@@ -1,0 +1,2 @@
+Use play_action to perform and set_pet_rest to rest. For left, right, away, or come here, use pet_move_to with a horizontal target in this space. Wait for the confirmed arrival or interruption position before continuing.
+For an explicit tool request, use the matching tool first. Only report the effect its result confirms this turn. A lookup is not a write. A requested animation, posture, reaction or space change is not proof of completion. If a tool is missing, declined, fails or returns no evidence, say what remains unconfirmed. Never repeat an effect to get confirmation.

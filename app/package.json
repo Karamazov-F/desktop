@@ -1,19 +1,147 @@
 {
   "name": "desktop-pet-custom",
-  "version": "0.1.0",
+  "productName": "Covekin",
+  "version": "1.0.0",
   "private": true,
-  "description": "Open-source swappable desktop pet (character packs first)",
+  "description": "Covekin desktop pet",
+  "author": "desktop-pet-custom contributors",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "fetch-vendor": "node ../scripts/fetch-vendor.js",
+    "predist": "node build/verify-no-autonomy-debug.cjs && node ../scripts/fetch-vendor.js",
+    "verify:release-debug": "node build/verify-no-autonomy-debug.cjs",
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "dist:customer": "node ../scripts/build-customer.js",
+    "postdist": "node ../scripts/update-release.cjs --dist dist"
   },
   "engines": {
     "node": ">=18"
   },
   "devDependencies": {
-    "electron": "^33.2.0"
+    "electron": "44.12.2",
+    "electron-builder": "26.17.0"
   },
   "dependencies": {
-    "koffi": "^3.3.1"
+    "electron-updater": "6.8.9",
+    "koffi": "^3.3.1",
+    "semver": "7.8.6"
+  },
+  "overrides": {
+    "tar": "8.1.9",
+    "plist": "5.2.2",
+    "minimatch@>=7 <11.0.8": "11.0.21",
+    "electron-updater": { "semver": "7.8.6" },
+    "app-builder-lib": { "semver": "7.8.6" }
+  },
+  "build": {
+    "appId": "app.desktop-pet.custom",
+    "productName": "Covekin",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "publish": {
+      "provider": "github",
+      "owner": "Karamazov-F",
+      "repo": "desktop",
+      "releaseType": "draft"
+    },
+    "asar": true,
+    "electronFuses": {
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "runAsNode": false,
+      "enableNodeCliInspectArguments": false,
+      "enableNodeOptionsEnvironmentVariable": false
+    },
+    "beforePack": "./build/verify-no-autonomy-debug.cjs",
+    "afterPack": "./build/verify-packaged-autonomy-debug.cjs",
+    "asarUnpack": [
+      "**/*.node",
+      "**/koffi/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!vendor/**",
+      "!dist/**",
+      "!**/*.md",
+      "prompts/*.md",
+      "prompts/config/*.md",
+      "prompts/skills/{autonomy-plan,diary-compose}.md",
+      "prompts/layer-mid/*.md",
+      "!workers/**",
+      "!packer/**",
+      "!lib/prompt-hot-edit.private.js",
+      "!renderer/prompt-hot-edit.*",
+      "!lib/pack-build.js",
+      "!lib/ffmpeg-frames.js",
+      "!lib/dpet.js",
+      "!scripts/dev/**",
+      "!**/start-autonomy-debug.ps1",
+      "!**/启动自主行动调试.*",
+      "!dev/autonomy-debug/**",
+      "!**/autonomy-debug-*",
+      "!**/autonomy-debug.*",
+      "!build/verify-no-autonomy-debug.cjs",
+      "!build/verify-packaged-autonomy-debug.cjs",
+      "build/icon.ico"
+    ],
+    "extraResources": [
+      {
+        "from": "../packs",
+        "to": "packs"
+      },
+      {
+        "from": "../characters",
+        "to": "characters"
+      },
+      {
+        "from": "vendor/voice",
+        "to": "voice",
+        "filter": ["**/*", "!node_modules/**"]
+      },
+      {
+        "from": "vendor/voice/node_modules",
+        "to": "voice/node_modules"
+      },
+      {
+        "from": "build/SenseVoice-NOTICE.txt",
+        "to": "voice/licenses/SenseVoice-NOTICE.txt"
+      },
+      {
+        "from": "node_modules/koffi/LICENSE.txt",
+        "to": "licenses/koffi-LICENSE.txt"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Covekin",
+      "uninstallDisplayName": "Covekin",
+      "displayLanguageSelector": false,
+      "include": "build/installer.nsh",
+      "deleteAppDataOnUninstall": false
+    }
   }
 }

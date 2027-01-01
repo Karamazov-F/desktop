@@ -1,0 +1,67 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#stage-food img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#stage, #stage-travel-smoke {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+#stage {
+  display: block;
+  touch-action: none;
+}
+
+#stage-travel-smoke { pointer-events: none; }
+
+#stage-nest-pet {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+#stage-listen-dot {
+  position: fixed;
+  z-index: 3;
+  width: 10px;
+  height: 10px;
+  margin: 0 0 0 -5px;
+  border-radius: 50%;
+  background: #f19c86;
+  opacity: 0;
+  pointer-events: none;
+}
+#stage-listen-dot.on {
+  opacity: 1;
+  animation: stage-listening-pulse 1s ease-in-out infinite;
+}
+@keyframes stage-listening-pulse { 50% { box-shadow: 0 0 0 5px rgba(241, 156, 134, 0.18); } }
+@media (prefers-reduced-motion: reduce) { #stage-listen-dot.on { animation: none; } }
+
+#food-dock:not([data-nest-return]) > .food-control:not([aria-expanded="true"]):not([aria-disabled="true"]) {
+  border-color: rgba(30, 36, 33, 0.14);
+  background: rgba(255, 254, 252, 0.97);
+  color: #515c56;
+  box-shadow: 0 6px 16px rgba(18, 28, 24, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.75) inset;
+}
+#food-dock:not([data-nest-return]) > .food-control:not([aria-expanded="true"]):not([aria-disabled="true"]):hover {
+  background: #ffffff;
+  border-color: #e56d34;
+  color: #b24815;
+}

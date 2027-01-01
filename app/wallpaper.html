@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' file:; media-src 'self' file:; object-src 'none'; base-uri 'none'">
+  <title data-i18n="wallpaper.window_title"></title>
+  <link rel="stylesheet" href="renderer/night-lamp.css">
+    <link rel="stylesheet" href="renderer/wallpaper.css">
+  <link rel="stylesheet" href="renderer/expression-view.css">
+<link rel="stylesheet" href="./renderer/appearance.css">
+<script src="./renderer/appearance.js"></script>
+</head>
+<body>
+  <img id="scene-background" alt="">
+  <video id="scene-environment" muted loop playsinline hidden></video>
+  <canvas id="scene-effects" width="0" height="0" hidden></canvas>
+  <img id="scene-character" alt="">
+  <span id="scene-press" aria-hidden="true" hidden></span>
+  <span id="scene-floating-text" aria-hidden="true" hidden></span>
+  <canvas id="scene-travel-smoke" width="0" height="0" aria-hidden="true" hidden></canvas>
+  <script src="renderer/error-report.js"></script>
+  <script src="lib/i18n.js"></script>
+  <script src="locales/zh.js"></script>
+  <script src="lib/animation-transitions.js"></script>
+  <script src="lib/capability-catalog.js"></script>
+  <script src="lib/pet-life/autonomous-move.js"></script>
+  <script src="lib/pet-motion.js"></script>
+  <script src="lib/wallpaper-transition-smoke.js"></script>
+  <script src="lib/scene-ground.js"></script>
+  <script src="lib/scene-playback.js"></script>
+  <script src="lib/scene-image.js"></script>
+  <script src="lib/scene-environment.js"></script>
+  <script src="lib/expression-catalog.js"></script><script src="lib/attached-anchor.js"></script><script src="lib/expression-slot.js"></script><script src="renderer/expression-view.js"></script>
+  <script src="renderer/wallpaper.js"></script>
+</body>
+</html>

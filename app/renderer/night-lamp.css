@@ -1,0 +1,79 @@
+/* Covekin「米白蜜橘」统一配色。边界、文字和强调填充分开取色。 */
+:root {
+  color-scheme: light;
+  --c-bg: #FDF8F0;
+  --c-nav: #FAF2E7;
+  --c-surface: #FFFFFF;
+  --c-raised: #F6EDDF;
+  --c-border: #EDE2D0;
+  --c-line: var(--c-border);
+  --c-line-strong: #8C7863;
+  --c-hover: #F7E8D6;
+  --c-press: #EFDBC1;
+  --c-selected: #F9E2C4;
+  --c-scrim: rgb(47 34 20 / .32);
+  --c-fg: #2F2A25;
+  --c-fg-2: #685C50;
+  --c-fg-off: #827569;
+  --c-accent: #F6A646;
+  --c-accent-hover: #F8B963;
+  --c-on-accent: #2B1904;
+  --c-accent-text: #985612;
+  --c-ok: #31634D;
+  --c-warn: #83560C;
+  --c-bad: #9E352C;
+  --c-info: #3A6280;
+  --c-rec: #A7382E;
+  --c-rec-soft: #FAE6DF;
+  --c-focus: #6B3B12;
+  --c-expr: #A56A16;
+  --c-expr-text: #864C10;
+  --c-r-green: #367859;
+  --c-r-blue: #3A6280;
+  --c-r-purple: #875289;
+  --c-r-orange: #985612;
+  --c-bubble-bg: var(--c-surface);
+  --c-bubble-line: var(--c-line-strong);
+  --c-bubble-me: var(--c-raised);
+
+  /* ── 字体与字号阶梯 ── */
+  --font-ui: "Microsoft YaHei UI", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-voice: "LXGW WenKai", "霞鹜文楷", "Microsoft YaHei UI", serif;   /* 角色话语、日记 */
+  --font-display: "Segoe UI Variable Display", "Microsoft YaHei UI", system-ui, sans-serif;                                          /* 页面标题 */
+  --fs-1: 12px; --lh-1: 16px;   /* 说明、角标 */
+  --fs-2: 14px; --lh-2: 20px;   /* 正文、控件 */
+  --fs-3: 16px; --lh-3: 22px;   /* 对话文字、输入条 */
+  --fs-4: 20px; --lh-4: 28px;   /* 页面标题 */
+  --fs-5: 28px; --lh-5: 36px;   /* 仅封面/大数字，常规窗口不用 */
+  --fw-regular: 400; --fw-strong: 600;
+
+  /* ── 间距（4pt 网格）── */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+
+  /* ── 形状 ── */
+  --r-s: 4px;      /* 控件内部元素、角标 */
+  --r-m: 6px;      /* 按钮、输入框、分组容器、菜单 */
+  --r-l: 10px;     /* 对话框、悬浮输入条、气泡 */
+  --r-pill: 999px; /* 胶囊、开关 */
+  --stroke: 1px;
+  --stroke-strong: 2px;   /* 焦点环、稀有度边框 */
+
+  /* ── 阴影：只给浮层 ── */
+  --sh-pop: 0 8px 24px rgb(88 53 22 / .17);
+  --sh-dialog: 0 16px 48px rgb(88 53 22 / .24);
+
+  /* ── 动效 ── */
+  --dur-fast: 120ms; --dur-med: 200ms; --dur-slow: 320ms;
+  --ease: cubic-bezier(.2, .0, .0, 1);
+
+  /* ── 尺寸 ── */
+  --ctl-h: 32px; --ctl-h-lg: 40px; --hit-min: 32px;
+  --nav-w: 208px; --nav-w-rail: 72px; --titlebar-h: 32px; --content-max: 720px;
+  --icon: 20px; --icon-stroke: 1.5;
+
+  /* ── 皮肤质感（默认皆为“无”）── */
+  --bg-pattern: radial-gradient(560px 340px at 10% -10%, rgb(246 166 70 / .15), transparent 70%);        /* 窗口底纹理，候选风格可填渐变/噪点 */
+  --nav-pattern: none;
+  --ctl-border: var(--stroke) solid var(--c-line-strong);
+  --ctl-bg: var(--c-surface);
+}

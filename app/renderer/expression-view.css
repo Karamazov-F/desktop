@@ -1,0 +1,47 @@
+.pet-expression {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  box-sizing: content-box;
+  width: var(--expression-size, 48px);
+  height: var(--expression-size, 48px);
+  padding: 5px 6px 2px;
+  animation: expression-hover 2.4s ease-in-out infinite alternate;
+  transition: opacity 180ms ease;
+}
+.pet-expression::before, .pet-expression::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid #a97143;
+  border-radius: 50%;
+  background: #fff0cc;
+  box-shadow: 0 1px 3px rgba(90, 48, 42, 0.34);
+}
+.pet-expression::before {
+  top: 100%;
+  inset-inline-start: 5px;
+  width: 5px;
+  height: 5px;
+}
+.pet-expression::after {
+  bottom: 2px;
+  inset-inline-start: 11px;
+  width: 7px;
+  height: 7px;
+}
+.pet-expression.mirrored { direction: rtl; }
+.pet-expression.leaving { opacity: 0; }
+.pet-expression canvas, .expression-message canvas {
+  display: block;
+  image-rendering: pixelated;
+  width: var(--expression-size, 48px);
+  height: var(--expression-size, 48px);
+}
+.pet-expression canvas {
+  filter: drop-shadow(1px 0 #7a4c34) drop-shadow(-1px 0 #7a4c34)
+    drop-shadow(0 1px #7a4c34) drop-shadow(0 -1px #7a4c34) drop-shadow(0 0 3px rgba(255, 238, 211, 0.95));
+}
+.expression-message { width: fit-content; }
+@keyframes expression-hover { to { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .pet-expression { animation: none; } }

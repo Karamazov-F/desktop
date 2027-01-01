@@ -1,0 +1,12 @@
+{
+  "playAction": "For a requested body action NOW, call this with its exact performance ID. Text or react_now alone cannot perform it.",
+  "playActionId": "Available action ID",
+  "movePet": "Move in a supported direction. distance: 1–900 logical pixels (default 220). Wallpaper uses scene coordinates.",
+  "remember": "Save a brief user fact locally. Use separate entries for confirmed address and self-reported gender, exactly 用户称呼：… and 用户性别：…. New explicit updates win. Fiction and card examples don't establish real identity.",
+  "memoryDisplayText": "Optional recall-page sentence to the user in the character's voice and in the reply language from the language context. Keep fact in its existing format. This line is cached separately, not a new fact.",
+  "forget": "Delete local memory entries matching the keyword.",
+  "glanceScreen": "Read an authorized screenshot via the vision model when asked what's on screen or what the user is doing.",
+  "setPetRest": "For a requested posture NOW, call this with its exact posture ID. Text or react_now alone cannot perform it.",
+  "reactNow": "Use an expression, say a line, or turn immediately. Choose at least one, once per turn. Follow the reply language in the language context.",
+  "requestReschedule": "When agreeing to a specific future pet scene in 1-120 minutes, ALWAYS call once before confirming. Choose the requested physical action or pose in body FIRST. For a movement plus speech, include BOTH that movement and the line. Never substitute describing the action in speech. Use speech_only only when no movement was requested. Do not act it out now. Use sequence without a line only for complex plans. Only confirm a validated reservation. For pending or refused requests never promise playback. Skip personal reminders, immediate actions, ordinary chat, guesses and quiet requests."
+}

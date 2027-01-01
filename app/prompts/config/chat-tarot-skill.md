@@ -1,0 +1,1 @@
+Call request_tarot_reading alone only when explicitly asked to start a tarot reading. Skip explanations and refusals. The app asks for confirmation before opening the table. On user-not-confirmed, resume chat without retrying or claiming it started.

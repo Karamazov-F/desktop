@@ -1,0 +1,18 @@
+#stage-dialogue { z-index:4; }
+/* What the user just sent: a soft misty slate-blue bubble stacked over the reply, matching chat user bubbles. */
+#stage-echo { position:absolute; z-index:4; box-sizing:border-box; max-width:min(260px,calc(100vw - 24px)); padding:6px 12px; border-radius:15px 15px 4px 15px; background:rgba(232,242,247,.94); color:#1f333d; box-shadow:0 3px 10px rgba(18,28,34,.10), 0 1px 2px rgba(18,28,34,.06), 0 0 0 1px rgba(255,255,255,.78) inset; border:1px solid rgba(56,102,124,.22); backdrop-filter:blur(8px); font:12.5px/1.45 "HarmonyOS Sans SC","MiSans","PingFang SC","Microsoft YaHei UI","Segoe UI",system-ui,sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(45,88,108,.22) transparent; pointer-events:auto; user-select:text; animation:stage-dialogue-in 160ms cubic-bezier(.22,1,.36,1) both; }
+#stage-echo::-webkit-scrollbar { width:5px; }
+#stage-echo::-webkit-scrollbar-thumb { background:rgba(45,88,108,.22); border-radius:999px; }
+#stage-echo[hidden] { display:none; }
+/* The wait for the reply: three dots in the reply's own bubble, which then becomes the reply. */
+#stage-dialogue-wait { display:none; gap:6px; align-items:center; justify-content:center; padding:4px 6px; }
+#stage-dialogue-wait i { width:7px; height:7px; border-radius:50%; background:#9c9286; animation:stage-wait-dot 1.2s ease-in-out infinite; }
+#stage-dialogue-wait i:nth-child(2) { animation-delay:.2s; }
+#stage-dialogue-wait i:nth-child(3) { animation-delay:.4s; }
+#stage-dialogue[data-phase="waiting"] { width:auto; min-width:0; padding:12px 18px; }
+#stage-dialogue[data-phase="waiting"] #stage-dialogue-wait { display:flex; }
+#stage-dialogue[data-phase="waiting"] #stage-dialogue-text, #stage-dialogue[data-phase="waiting"] #stage-dialogue-extras { display:none; }
+#stage-dialogue[data-phase="waiting"] #stage-dialogue-close { display:none; }
+@keyframes stage-dialogue-in { from { opacity:0; transform:translateY(4px) scale(.96); } to { opacity:1; transform:none; } }
+@keyframes stage-wait-dot { 0%,80%,100%{opacity:.35;transform:translateY(0)} 40%{opacity:1;transform:translateY(-3px)} }
+@media(prefers-reduced-motion:reduce) { #stage-echo { animation:none; } #stage-dialogue-wait i { animation:none; opacity:.8; } }

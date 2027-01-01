@@ -1,0 +1,387 @@
+/* Pet Context / Tray Menu — Wave 4A Warm Porcelain Floating Menu.
+   Preserves exact window placement & flyout geometry (#wrap padding 6px,
+   #menu width min(230px, 54vw), data-side/data-edge, #sub offsets) verified
+   against app/main/pet-menu-placement.js and test/pet-menu-*.test.js. */
+
+:root {
+  --pm-surface: rgba(255, 253, 249, 0.97);
+  --pm-card: #F6F3EE;
+  --pm-ink: #1F1D1A;
+  --pm-ink-2: #57514B;
+  --pm-ink-3: #6E675F;
+  --pm-ink-off: #8E867D;
+  --pm-line: rgba(40, 34, 28, 0.08);
+  --pm-edge: rgba(40, 34, 28, 0.12);
+  --pm-hover: rgba(217, 104, 50, 0.085);
+  --pm-accent: #D96832;
+  --pm-accent-ink: #B34B1B;
+  --pm-ok: #3E6B52;
+  --pm-ok-soft: #E6EFE8;
+  --pm-danger: #A8321F;
+  --pm-danger-soft: rgba(168, 50, 31, 0.085);
+  --pm-primary: #26231F;
+  --pm-primary-hover: #3A3530;
+  --pm-ui-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --pm-display-font: "LXGW WenKai", "Microsoft YaHei UI", serif;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  font: 13.5px/1.35 var(--pm-ui-font);
+  color: var(--pm-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+#wrap {
+  direction: ltr; /* data-side is a physical edge calculated by the main process. */
+  position: relative;
+  box-sizing: border-box;
+  padding: 6px;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+html[dir="rtl"] :is(#menu, #sub-panel) { direction: rtl; }
+#menu,
+#sub-panel {
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid var(--pm-edge);
+  border-radius: 15px;
+  background: var(--pm-surface);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 2px 6px rgba(24, 20, 16, 0.07),
+    0 5px 12px rgba(24, 20, 16, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: var(--pm-ink);
+  max-height: calc(100vh - 12px);
+  overflow: auto;
+}
+
+#menu::-webkit-scrollbar,
+#menu-body::-webkit-scrollbar,
+#sub-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+#menu::-webkit-scrollbar-track,
+#menu-body::-webkit-scrollbar-track,
+#sub-panel::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 8px 0;
+}
+
+#menu::-webkit-scrollbar-thumb,
+#menu-body::-webkit-scrollbar-thumb,
+#sub-panel::-webkit-scrollbar-thumb {
+  background: rgba(124, 116, 106, 0.22);
+  border-radius: 999px;
+}
+
+#menu::-webkit-scrollbar-thumb:hover,
+#menu-body::-webkit-scrollbar-thumb:hover,
+#sub-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 102, 92, 0.42);
+}
+
+#menu {
+  width: min(230px, 54vw);
+}
+
+/* Only the tray has a footer. Keep the pet menu and flyouts on their original scroll path. */
+#menu:has(> #menu-footer:not(:empty)) {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+
+#menu:has(> #menu-footer:not(:empty)) > #menu-body {
+  overflow: auto;
+}
+
+/* Reclaim vertical whitespace before scrolling so pinning Quit doesn't push Settings off screen. */
+#menu:has(> #menu-footer:not(:empty)) #items button.item {
+  min-height: 28px;
+  padding-block: 4px;
+}
+
+#menu:has(> #menu-footer:not(:empty)) #items .divider {
+  margin-block: 3px;
+}
+
+#menu-footer {
+  flex: none;
+}
+
+#wrap[data-side="left"],
+#wrap[data-side="right"] {
+  display: flex;
+  align-items: flex-start;
+}
+
+#wrap[data-side="right"] {
+  justify-content: flex-end;
+}
+
+#wrap[data-edge="bottom"] {
+  align-items: flex-end;
+}
+
+#wrap[data-side="right"] #sub {
+  left: 6px;
+  right: min(236px, calc(54vw + 6px));
+  padding: 0 6px 0 0;
+}
+
+/* ── Pet identity header ── */
+.menu-head {
+  display: grid;
+  gap: 2px;
+  padding: 7px 10px;
+  margin: 1px 1px 6px;
+  border-radius: 10px;
+  background: var(--pm-card);
+  border: 1px solid rgba(40, 34, 28, 0.06);
+  overflow-wrap: anywhere;
+}
+
+#pet-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 400 15px/1.3 var(--pm-display-font);
+  letter-spacing: 0.015em;
+  color: var(--pm-ink);
+}
+
+#pet-name:not(:empty)::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--pm-accent);
+  box-shadow: 0 0 0 2.5px rgba(217, 104, 50, 0.16);
+}
+
+#pet-context {
+  padding-left: 14px;
+  color: var(--pm-ink-3);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.divider {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--pm-line);
+}
+
+/* ── Menu rows ── */
+button.item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pm-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+button.item:hover:not([aria-disabled="true"]),
+button.item[aria-expanded="true"] {
+  background: var(--pm-hover);
+}
+
+button.item[aria-expanded="true"] .icon {
+  color: var(--pm-accent-ink);
+}
+
+button.item:focus-visible {
+  outline: 2px solid var(--pm-accent);
+  outline-offset: -2px;
+  background: var(--pm-hover);
+}
+
+button.item[aria-disabled="true"] {
+  color: var(--pm-ink-off);
+  cursor: default;
+}
+
+button.item[aria-disabled="true"] .icon {
+  color: var(--pm-ink-off);
+  opacity: 0.52;
+}
+
+button.item[aria-checked="true"] {
+  color: var(--pm-ok);
+  background: var(--pm-ok-soft);
+  font-weight: 550;
+}
+
+button.item[aria-checked="true"] .icon {
+  color: var(--pm-ok);
+}
+
+button.item[aria-checked="true"]::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--pm-ok);
+  mask: url("./menu-icons/check.svg") center / contain no-repeat;
+}
+
+/* Restrained brick-red tint for Quit action */
+button.item[data-id="quit"]:hover:not([aria-disabled="true"]),
+button.item[data-id="quit"]:focus-visible:not([aria-disabled="true"]) {
+  background: var(--pm-danger-soft);
+  color: var(--pm-danger);
+}
+
+button.item[data-id="quit"]:hover:not([aria-disabled="true"]) .icon,
+button.item[data-id="quit"]:focus-visible:not([aria-disabled="true"]) .icon {
+  color: var(--pm-danger);
+}
+
+button.item .label {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.item small {
+  display: block;
+  margin-top: 1px;
+  color: var(--pm-ink-off);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.hint {
+  max-width: 86px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(40, 34, 28, 0.045);
+  color: var(--pm-ink-3);
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: var(--pm-ink-2);
+  mask: center / contain no-repeat;
+  background: currentColor;
+  transition: color 120ms ease;
+}
+
+button.item[aria-haspopup="menu"] > .icon:last-child {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+  color: var(--pm-ink-3);
+}
+
+.icon:not([style]) {
+  background: transparent;
+}
+
+#sub {
+  position: absolute;
+  left: min(236px, calc(54vw + 6px));
+  right: 6px;
+  padding-left: 6px;
+  z-index: 2;
+}
+
+/* ── Inline status & setup prompt ── */
+#menu-status {
+  margin: 6px 2px 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FCF2EF;
+  border: 1px solid rgba(168, 50, 31, 0.16);
+  color: var(--pm-danger);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+#menu-status:empty {
+  display: none;
+}
+
+#menu-status:has(.setup-action) {
+  background: var(--pm-card);
+  border-color: rgba(40, 34, 28, 0.10);
+  color: var(--pm-ink);
+}
+
+.setup-action {
+  margin: 7px 6px 0 0;
+  height: 28px;
+  padding: 0 11px;
+  font: 500 12px/1 var(--pm-ui-font);
+  color: var(--pm-ink);
+  background: #FFFFFF;
+  border: 1px solid rgba(40, 34, 28, 0.14);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.setup-action:first-of-type {
+  background: var(--pm-primary);
+  border-color: transparent;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.setup-action:first-of-type:hover {
+  background: var(--pm-primary-hover);
+}
+
+.setup-action:not(:first-of-type):hover {
+  background: #F4F1EB;
+  border-color: rgba(40, 34, 28, 0.22);
+}
+
+.setup-action:focus-visible {
+  outline: 2px solid var(--pm-accent);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.item,
+  .icon,
+  .setup-action {
+    transition: none;
+  }
+}

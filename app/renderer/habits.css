@@ -1,0 +1,143 @@
+/* 习惯 — Wave 3A 改版（2026-12-03）：温润瓷白浮卡设置纸 + 柔和分组角标 + 滑块进度 + 键盘快捷键帽。
+   色板与共用组件在 page-tokens.css、page-components.css；本文件仅放习惯页专属样式（--habits-* 与 .habits-*），不重定义共用变量与规则。 */
+body.habits-page {
+  --habits-card-bg: #FFFFFF;
+  --habits-card-head-bg: #FFFDF9;
+  --habits-card-border: rgba(40, 34, 28, 0.075);
+  --habits-card-shadow: 0 2px 8px rgba(40, 34, 28, 0.032), 0 1px 2px rgba(40, 34, 28, 0.022);
+  --habits-range-pct: 33.33%;
+}
+
+/* ── 页头搜索框：柔和放大镜图标与浮层边框 ── */
+.habits-page .habits-search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 14px; height: 14px; pointer-events: none; opacity: 0.75;
+  background: var(--ink-3); mask: url("compose-icons/search.svg") center/contain no-repeat;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+.habits-page .habits-search:focus-within .habits-search-icon { background: var(--accent-ink); opacity: 1; }
+.habits-page #settings-search.habits-search-field { padding-left: 34px; padding-right: 14px; }
+.habits-page .habits-search-popover { border: 1px solid var(--line); }
+.habits-page .habits-search-popover li + li { margin-top: 2px; }
+.habits-page .habits-search-popover button { font-weight: 500; }
+
+/* ── 卡片栈与温润瓷白卡片 ── */
+.habits-page .habits-stack {
+  display: flex; flex-direction: column; gap: 14px; margin-top: 14px;
+}
+.habits-page .habits-card {
+  background: var(--habits-card-bg);
+  border: 1px solid var(--habits-card-border);
+  border-radius: 17px;
+  box-shadow: var(--habits-card-shadow);
+}
+.habits-page .habits-card-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 22px 11px;
+  background: var(--habits-card-head-bg);
+  border-bottom: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+}
+.habits-page .habits-card-icon {
+  flex: none; width: 26px; height: 26px; border-radius: 8px;
+  display: grid; place-items: center;
+}
+.habits-page .habits-card-icon svg { width: 14px; height: 14px; }
+.habits-page .habits-tone-accent { background: rgba(217, 104, 50, 0.11); color: var(--accent-ink); }
+.habits-page .habits-tone-info { background: var(--info-soft); color: var(--info); }
+.habits-page .habits-tone-ok { background: var(--ok-soft); color: var(--ok); }
+.habits-page .habits-tone-neutral { background: var(--off); color: var(--ink-2); }
+.habits-page .habits-card-title {
+  flex: 1; min-width: 0; margin: 0;
+  font-size: 13.5px; font-weight: 600; letter-spacing: 0.015em; color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.habits-page .habits-card-body { padding: 2px 22px 4px; }
+
+/* ── 卡片内部行分隔：首行不画线，支持 fieldset ── */
+.habits-page .habits-card-body > .row { border-top: 1px solid var(--line); }
+.habits-page .habits-card-body > .row:first-child { border-top: 0; }
+.habits-page fieldset { border: 0; border-top: 1px solid var(--line); padding: 0; margin: 0; min-width: 0; }
+.habits-page fieldset > .row { border-top: 1px solid var(--line); }
+.habits-page fieldset > .row:first-child { border-top: 0; }
+.habits-page fieldset:disabled { opacity: 0.55; }
+.habits-page fieldset:disabled, .habits-page fieldset:disabled * { cursor: not-allowed; }
+
+/* ── 壁纸显示器子面板 ── */
+.habits-page .habits-subpanel {
+  margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+  background: var(--paper); border: 1px solid var(--line);
+}
+
+/* ── 桌宠大小滑块与数值徽章 ── */
+.habits-page .habits-scale-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 1px 8px; border-radius: var(--r-pill);
+  background: var(--tip); border: 1px solid var(--line);
+  font-size: 12px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums;
+}
+.habits-page .habits-range {
+  display: block; width: 280px; max-width: 100%; height: 24px; margin: 2px 0 0;
+  appearance: none; background: transparent; cursor: pointer;
+}
+.habits-page .habits-range::-webkit-slider-runnable-track {
+  height: 6px; border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--habits-range-pct, 33.33%), #EAE5DD var(--habits-range-pct, 33.33%), #EAE5DD 100%);
+}
+.habits-page .habits-range::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%;
+  background: var(--accent); border: 2.5px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(40, 34, 28, 0.28), 0 0 0 1px rgba(217, 104, 50, 0.25);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.habits-page .habits-range:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.08);
+  box-shadow: 0 2px 6px rgba(40, 34, 28, 0.30), 0 0 0 3px var(--accent-soft);
+}
+.habits-page .habits-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); }
+.habits-page fieldset:disabled .habits-range { cursor: not-allowed; }
+
+/* ── 权限说明、旧版规则选择卡、即时状态 ── */
+.habits-page .habits-live-note { color: var(--ink-2); font-weight: 500; }
+.habits-page .habits-live-note:empty { display: none; }
+.habits-page .permission-choice {
+  margin-top: 12px; padding: 14px 16px; border-radius: 12px;
+  background: #FDF7F2; border: 1px solid rgba(217, 104, 50, 0.24);
+}
+.habits-page .permission-choice h3 { font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.habits-page .permission-choice p { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); margin-top: 6px; overflow-wrap: anywhere; }
+.habits-page .habits-effective-card {
+  margin-top: 10px; padding: 10px 13px; border-radius: 10px;
+  background: var(--paper); border: 1px solid var(--line); color: var(--ink-2);
+}
+.habits-page .habits-effective-card:empty { display: none; }
+
+/* ── 保存结果（出现在控件下方） ── */
+.habits-page .field-status { font-size: 12.5px; line-height: 1.55; color: var(--ink-3); margin-top: 6px; overflow-wrap: anywhere; }
+.habits-page .field-status:empty { display: none; }
+.habits-page .field-status[data-error="true"] { color: var(--danger); }
+.habits-page .page-status[data-error="true"] { color: var(--danger); }
+
+/* ── 快捷键输入帽 ── */
+.habits-page .hotkey-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.habits-page .hotkey {
+  width: 220px; min-width: 0; flex: 0 1 220px; height: 36px; padding: 0 12px;
+  font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+}
+.habits-page .habits-foot {
+  margin-top: 0; padding: 10px 0 14px; border-top: 1px solid var(--line);
+}
+
+/* ── 最窄窗口 740×560（页面宽 532） ── */
+@media (max-width: 692px) {
+  .habits-page .habits-stack { gap: 12px; margin-top: 12px; }
+  .habits-page .habits-card { border-radius: 14px; }
+  .habits-page .habits-card-head { padding: 11px 16px 9px; border-radius: 13px 13px 0 0; }
+  .habits-page .habits-card-body { padding: 2px 16px 4px; }
+  .habits-page .habits-foot { padding: 9px 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habits-page .habits-search-icon,
+  .habits-page .habits-range::-webkit-slider-thumb { transition: none; }
+}

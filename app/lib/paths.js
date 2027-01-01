@@ -9,13 +9,39 @@ function appDir() {
   return path.join(__dirname, "..");
 }
 
+function isPackaged() {
+  return Boolean(process.versions && process.versions.electron) && !process.defaultApp;
+}
+
+function resolveBundledPacksDir(packaged, resourcesPath, root) {
+  return path.join(packaged && resourcesPath ? resourcesPath : root, "packs");
+}
+
 function bundledPacksDir() {
-  return path.join(repoRoot(), "packs");
+  return resolveBundledPacksDir(isPackaged(), process.resourcesPath, repoRoot());
+}
+
+// Character cards ship beside packs via extraResources (resources/characters).
+// Dev uses the repo directory that extraResources copies. Never userData.
+function resolveBundledCharacterCardsDir(packaged, resourcesPath, root) {
+  if (packaged && resourcesPath) return path.join(resourcesPath, "characters");
+  return path.join(root, "characters");
+}
+
+function bundledCharacterCardsDir() {
+  return resolveBundledCharacterCardsDir(isPackaged(), process.resourcesPath, repoRoot());
+}
+
+function voiceRuntimeDir() {
+  if (isPackaged() && process.resourcesPath) {
+    return path.join(process.resourcesPath, "voice");
+  }
+  return path.join(appDir(), "vendor", "voice");
 }
 
 function userDataDir(electronApp) {
   if (electronApp && typeof electronApp.getPath === "function") {
-    return path.join(electronApp.getPath("userData"), "desktop-pet-custom");
+    return electronApp.getPath("userData");
   }
   if (process.env.PET_USER_DATA) return process.env.PET_USER_DATA;
   return path.join(repoRoot(), ".user-data");
@@ -25,16 +51,20 @@ function importedPacksDir(userData) {
   return path.join(userData, "imported-packs");
 }
 
-function packCacheDir(userData) {
-  return path.join(userData, "pack-cache");
+function packCacheDir(sessionData) {
+  return path.join(sessionData, "pack-cache");
 }
 
 function memoryDir(userData) {
   return path.join(userData, "memory");
 }
 
-function depsRoot(_userData) {
-  return path.join(repoRoot(), ".deps");
+function diariesDir(userData) {
+  return path.join(userData, "diaries");
+}
+
+function schedulesDir(userData) {
+  return path.join(userData, "schedules");
 }
 
 function ensureDir(dir) {
@@ -45,11 +75,17 @@ function ensureDir(dir) {
 module.exports = {
   repoRoot,
   appDir,
+  isPackaged,
   bundledPacksDir,
+  resolveBundledPacksDir,
+  resolveBundledCharacterCardsDir,
+  bundledCharacterCardsDir,
+  voiceRuntimeDir,
   userDataDir,
   importedPacksDir,
   packCacheDir,
   memoryDir,
-  depsRoot,
+  diariesDir,
+  schedulesDir,
   ensureDir,
 };

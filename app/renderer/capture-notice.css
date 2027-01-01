@@ -1,0 +1,85 @@
+/* Screen Capture Notice — Wave 4A Trustworthy Warm-Porcelain Banner.
+   Passive non-interactive top banner inside 460x76 transparent window
+   (app/main/capture-notice.js). */
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+#banner {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  max-width: calc(100vw - 24px);
+  height: 50px;
+  padding: 0 18px 0 11px;
+  border-radius: 15px;
+  border: 1px solid rgba(40, 34, 28, 0.12);
+  background: rgba(255, 253, 249, 0.96);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 3px 9px rgba(24, 20, 16, 0.08),
+    0 7px 14px rgba(24, 20, 16, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  color: #1F1D1A;
+  font: 500 13.5px/1.4 "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Soft misty slate-blue informational badge */
+#dot {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 10px;
+  background: #E4ECF2;
+  border: 1px solid rgba(58, 98, 128, 0.18);
+  color: #3A6280;
+}
+
+#dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("./menu-icons/monitor.svg") center / contain no-repeat;
+}
+
+#dot::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #3A6280;
+  border: 1.5px solid #FFFDF9;
+  animation: capture-notice-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes capture-notice-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(58, 98, 128, 0.28); }
+  50% { box-shadow: 0 0 0 3.5px rgba(58, 98, 128, 0.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dot::after {
+    animation: none;
+  }
+}

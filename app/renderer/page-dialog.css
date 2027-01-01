@@ -1,0 +1,6 @@
+/* 白纸页面共用对话框：角色页（清空导入）、设置页（清除确认）。需要先引入 page-tokens.css，页面 <body> 带 class="paper-page"。
+   单独一个文件，因为角色页只用色板、不引入 page-components.css。页面样式表在本文件之后引入，
+   只写本页独有的（标题、说明、输入框的间距）；不改写这里已经定下的属性（npm test 检查）。 */
+.paper-page .modal-back { position:fixed; inset:0; display:grid; place-items:center; z-index:10; background:rgba(31,29,26,.28); backdrop-filter:blur(4px); padding:20px; }
+.paper-page .modal-card { width:min(100%,440px); max-height:100%; overflow:auto; padding:24px 26px; background:var(--sheet); border-radius:var(--r-xl, 18px); box-shadow:var(--sh-pop); }
+.paper-page .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }

@@ -1,0 +1,4 @@
+{
+  "requestTarotReading": "Only on explicit request to start a tarot reading, open the table for confirmation without drawing. Skip explanations and refusals. Call alone.",
+  "question": "The user's question, preserving its intent."
+}

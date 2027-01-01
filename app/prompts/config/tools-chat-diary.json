@@ -1,0 +1,8 @@
+{
+  "getLocalTime": "Get the client's local date, time, and time zone.",
+  "searchDiary": "Search a few excerpts in this character's private diary only.",
+  "dateFrom": "YYYY-MM-DD",
+  "dateTo": "YYYY-MM-DD",
+  "readDiaryExcerpt": "Read within a diary search hit.",
+  "openDiary": "Open this character's read-only diary only on an explicit request to view it this turn."
+}

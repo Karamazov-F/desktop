@@ -1,0 +1,98 @@
+name: Windows installer
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'Karamazov-F/desktop'
+    runs-on: windows-2025
+    timeout-minutes: 60
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Check release identity
+        shell: pwsh
+        run: |
+          $version = (Get-Content app/package.json -Raw | ConvertFrom-Json).version
+          if ($version -cnotmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$' -or $env:GITHUB_REF_NAME -cne "v$version") { throw 'Invalid version tag' }
+          foreach ($dir in 'packs','characters') {
+            if (Test-Path $dir) {
+              $items = @(Get-ChildItem -LiteralPath $dir -Force)
+              if ($items.Count -gt 1 -or ($items.Count -and ($items[0].Name -cne 'keep.txt' -or $items[0].PSIsContainer -or $items[0].LinkType))) { throw 'Unexpected bundled content' }
+            }
+          }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.13.1'
+      - run: npm ci
+      - run: node scripts/fetch-vendor.js
+      - run: npm ci
+        working-directory: app
+      - run: npm exec --offline -- install-electron
+        working-directory: app
+      - name: Build Windows x64 installer
+        working-directory: app
+        run: npm exec --offline -- electron-builder --win nsis --x64 --publish never
+      - run: node scripts/assert-packaged-notices.js
+      - run: node scripts/assert-packaged-deps.js
+      - run: node scripts/update-release.cjs --dist app/dist
+      - run: node scripts/build-customer.js --generic --out portable-dist
+      - name: Stage exact release files
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $exe = "Covekin-Setup-$version.exe"
+          New-Item -ItemType Directory -Path release-files -ErrorAction Stop | Out-Null
+          foreach ($file in "app/dist/$exe","app/dist/$exe.blockmap",'app/dist/latest.yml','app/dist/desktop-pet-release.json',"portable-dist/Covekin-$version-win-x64.zip") {
+            $item = Get-Item -LiteralPath $file -ErrorAction Stop
+            if (!$item.Length -or $item.PSIsContainer -or $item.LinkType) { throw 'Invalid artifact' }
+            Copy-Item -LiteralPath $file -Destination release-files -ErrorAction Stop
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows-x64-${{ github.run_attempt }}
+          path: release-files/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+  draft:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: windows-x64-${{ github.run_attempt }}
+          path: release-files/
+      - name: Create a new draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="${tag#v}"
+          exe="Covekin-Setup-$version.exe"
+          files=("$exe" "$exe.blockmap" latest.yml desktop-pet-release.json "Covekin-$version-win-x64.zip")
+          cd release-files
+          [[ "$(find . -mindepth 1 -printf x | wc -c)" == 5 ]]
+          for file in "${files[@]}"; do
+            [[ -f "$file" && -s "$file" && ! -L "$file" ]]
+          done
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq -- "$tag" <<<"$existing"; then
+            echo "Release or draft already exists" >&2
+            exit 1
+          fi
+          gh release create "$tag" "${files[@]}" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "Covekin $version" --notes ""

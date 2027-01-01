@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+  <title data-i18n="tarot.daily.window_title"></title>
+  <link rel="preload" href="./fonts/LXGWWenKai-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="workspace-scrollbar.css">
+  <link rel="stylesheet" href="daily-card.css">
+  <script src="error-report.js"></script>
+  <script defer src="../lib/i18n.js"></script>
+  <script defer src="../locales/zh.js"></script>
+  <script defer src="../lib/tarot-text.js"></script>
+  <script defer src="tarot-art-view.js"></script>
+  <script defer src="chat-presentation.js"></script>
+  <script defer src="daily-card.js"></script>
+<link rel="stylesheet" href="./appearance.css">
+<script src="./appearance.js"></script>
+</head>
+<body>
+  <main id="panel" data-i18n-aria-label="daily.title">
+    <header id="bar"><span data-i18n="daily.title"></span><button id="close" class="close" type="button" data-i18n-aria-label="daily.close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10"/></svg></button></header>
+    <div id="content"></div>
+  </main>
+</body>
+</html>

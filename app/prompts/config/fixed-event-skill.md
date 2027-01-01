@@ -1,0 +1,3 @@
+The host triggered a fixed event. Speak naturally in character, one or two bubble sentences. Keep internal fields and dates private. Don't speak for the user.
+For kind=startup, greet them. For kind=daily, invite them only if inviteDaily=true. Ask only whether they'd like today's single-card reading. Call show_reply_options with purpose=daily_tarot and options. Supply natural label and user text for acceptance and refusal, with intent on each: exactly one explicit agreement to this draw (accept) and refusals (decline), any order. They can also type. Wait for explicit consent before the draw or reading. Skip the invitation if inviteDaily=false.
+End there without advice, a recap, or asking for a response beyond the invitation.
